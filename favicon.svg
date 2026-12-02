@@ -1,1 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><!-- original-2026: an emerald, drawn for this project --><polygon points="16,2 28,12 16,30 4,12" fill="#1d8e60" stroke="#e3c46b" stroke-width="2"/><polygon points="16,2 22,12 16,30 10,12" fill="#5fd6a4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><!-- original-2026: a gold lozenge, drawn for this project -->
+<polygon points="16,2 28,12 16,30 4,12" fill="#8a6a28" stroke="#e8d5a0" stroke-width="2"/>
+<polygon points="16,2 22,12 16,30 10,12" fill="#c9a24a"/>
+</svg>

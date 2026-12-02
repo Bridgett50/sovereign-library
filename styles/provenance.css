@@ -1,12 +1,11 @@
 /* Provenance and Credits panels. System serif stack only, no external fonts. */
 :root {
-  --bg: #0b1512;
-  --panel: #14201b;
-  --text: #f1e8d2;
-  --muted: #cfc5ab;
-  --gold: #e3c46b;
-  --emerald: #5fd6a4;
-  --focus: #ffd86b;
+  --bg: #100c08;
+  --panel: #1a1410;
+  --text: #f3ead4;
+  --muted: #d4c4a0;
+  --gold: #c9a24a;
+  --focus: #e8c56a;
 }
 
 * { box-sizing: border-box; }
@@ -65,7 +64,7 @@ a {
 .provenance-panel h2, .provenance-panel h3, .provenance-panel h4 { color: var(--gold); margin: 0.75rem 0 0.25rem; }
 .provenance-panel .layers { margin: 0; }
 .layer-entry { margin: 0 0 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--muted); }
-.layer-label { font-weight: 700; color: var(--emerald); }
+.layer-label { font-weight: 700; color: var(--gold); }
 .layers dd { margin: 0.25rem 0 0 0; }
 .field-name { color: var(--muted); }
 .notes { padding-left: 1.25rem; }
@@ -75,7 +74,7 @@ a {
   display: inline-block;
   padding: 0 0.5rem;
   font-weight: 700;
-  border: 1px solid var(--emerald);
+  border: 1px solid var(--gold);
   border-radius: 0.25rem;
 }
 .modern-reading { font-style: italic; color: var(--muted); }

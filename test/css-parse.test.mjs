@@ -64,7 +64,7 @@ test("resolveUrl resolves relative to the stylesheet", () => {
 
 test("real styles/library.css: finds --night and .sheet, lists urls, ignores comments", () => {
   const css = readRepoFile("styles/library.css");
-  assert.equal(declValue(css, "--night"), "#070b0a");
+  assert.equal(declValue(css, "--night"), "#100c08");
   assert.ok(ruleBody(css, ".sheet"), ".sheet rule found");
   const urls = urlsIn(css);
   assert.ok(Array.isArray(urls));
