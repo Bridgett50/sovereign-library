@@ -26,6 +26,41 @@ the **Emerald Tablet** (*Tabula Smaragdina*) as a living parchment scroll in a n
    - **"As above, so below" does not occur** in either witness. The text says what is below is *like* what is above.
 5. **Deep study** (one toggle): Newton's own Latin copy beside the 1541 print, verified variants, full citations.
 
+## Cite and link
+- **Deep links.** `#passage-N` (N from 1 to 15, no leading zero) opens that passage, revealed. Selecting a passage updates
+  the address and adds one history entry; Back and Forward re-select the passage. An invalid hash such as `#passage-99`
+  is ignored and LUMINA's "Even ghosts get lost in the stacks" line appears. Going Back to an address with no hash leaves
+  the current selection as it is.
+- **Copy link** (projector toolbar, enabled once a passage is selected) copies the full address, for example
+  `https://sovereign-library.onrender.com/#passage-3`.
+- **Citations.** *Examine* a passage, open **Full provenance and rights**, and find **Cite this passage**. It gives a
+  Chicago-style or MLA-style citation (simplified, not a full style-guide check) for all four layers: the 1541 Latin, Newton's
+  English, Newton's Latin copy and the modern rendering. **Copy citation** copies all four entries. Chicago is the
+  default on every load and the choice is not stored.
+- **Fill in the date yourself.** Each entry for a printed or manuscript source ends with the literal `accessed [date]`.
+  The app never writes a date for you. If the clipboard is blocked, the link or citation appears in a text box,
+  already selected, so you can copy it by hand.
+
+## For teachers and learners
+A **suggested** lesson flow, about 15 minutes. It was written from how the app works. It has **not** been tried with
+students or teachers, and we make no claim about learning outcomes.
+
+1. **Find passage 3.** Open the app, type `3` in the Passage box and press **Go** (or select it on the scroll), then press **Reveal**.
+2. **Read the layers.** Read the 1541 Latin, Newton's English and the modern rendering aloud. Ask what is the same and
+   what looks different.
+3. **Compare *meditatione* and *mediation*.** Press **Compare**, keep "Two layers of the selected passage" with
+   *Latin, as printed in 1541* and *Newton's English*, then **Project the comparison**. The Latin has *meditatione*
+   ("by meditation"); Newton's English has "mediation". The *Translation note* in the sources says exactly that and
+   adds that whether Newton read a source with *mediatione* is not documented, so learners should not claim it.
+4. **Cite it.** Press **Examine**, open **Full provenance and rights**, choose **Chicago**, then **Copy citation**. Paste it
+   into a document and replace `accessed [date]` with the day you looked. Switch to **MLA** and compare the two layouts.
+5. **Share the link.** Press **Copy link** and send the address ending `#passage-3`. Whoever opens it lands on passage 3.
+6. **Keep fact and opinion apart.** Ask LUMINA what passage 3 might mean. Her answers are labelled **Documented**,
+   **Translation note** or **Interpretation**. Ask learners to say which kind of statement each one is.
+
+Every citation is built only from the shelf's own sources (see [research/sources.md](research/sources.md)). Check it
+against your teacher's or publisher's style guide before you hand it in.
+
 ## Run it locally
 No build, no dependencies, no keys.
 ```bash

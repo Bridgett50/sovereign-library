@@ -74,7 +74,7 @@ export function renderCitations(allowList) {
   ]);
 }
 
-export function createProvenancePanel(container, data = null) {
+export function createProvenancePanel(container, data = null, { citationBlock } = {}) {
   let tabletData = data ? data.tabletData : null;
   let allowList = data ? data.allowList : null;
   const heading = el("h2", { attrs: { id: "provenance-heading" }, text: "Provenance" });
@@ -104,6 +104,10 @@ export function createProvenancePanel(container, data = null) {
       el("h3", { text: `Passage ${prov.passage}` }),
       el("dl", { attrs: { class: "layers" } }, records.map(renderLayerEntry)),
     ];
+    if (citationBlock) {
+      citationBlock.show(passageNumber); // same block in everyday and deep-study mode
+      nodes.push(citationBlock.element);
+    }
     if (prov.notes.length) {
       nodes.push(el("h4", { text: "Notes" }), el("ul", { attrs: { class: "notes" } }, prov.notes.map(renderNote)));
     }

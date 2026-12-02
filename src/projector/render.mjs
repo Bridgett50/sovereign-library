@@ -7,6 +7,8 @@ import { renderImageFigure } from "../credits/credits-panel.mjs";
 import { renderVerified } from "../provenance/provenance-panel.mjs";
 import * as vm from "./view-models.mjs";
 import { COMPARE_LAYERS, PASSAGE_COUNT } from "./projector-state.mjs";
+import { formatDeepLink } from "./deep-link.mjs";
+import { copyText } from "../shared/clipboard.mjs";
 
 // Every screen-reader label for projector and scroll controls, in one place.
 // Each one starts with the control's visible text (WCAG 2.5.3, label in name).
@@ -22,6 +24,8 @@ export const LABELS = Object.freeze({
   reveal: "Reveal the selected passage as a hologram",
   examine: "Examine the selected passage: sources, notes and the 1541 page",
   compare: "Compare two layers or two passages",
+  copyLink: "Copy link to the selected passage",
+  copyLinkBox: "Link to the selected passage, ready to copy",
   zoomOut: "Smaller projected text",
   zoomIn: "Larger projected text",
   mode: "Deep study mode",
@@ -348,9 +352,61 @@ function buildCompareForm(onCompare) {
   };
 }
 
+// ---------- Copy link ----------
+
+export const COPY_LINK_REASON = "Select a passage first";
+export const LINK_COPIED = "Link copied";
+export const LINK_FROM_BOX = "Copy the link from the box";
+
+// The toolbar's Copy link control. Disabled (with its reason as the accessible description) until a
+// passage is selected. When the clipboard is missing or blocked, the link appears in a read-only,
+// pre-selected box instead. Messages go out through `announce` (the polite status line).
+export function createCopyLink({ win, baseUrl, announce }) {
+  let selected = null;
+  const reason = el("span", { attrs: { id: "copy-link-reason", class: "visually-hidden" }, text: COPY_LINK_REASON });
+  const button = el("button", { attrs: { type: "button", id: "ctl-copy-link", class: "btn btn-holo copy-link", "aria-label": LABELS.copyLink }, text: "Copy link" });
+  const box = el("input", { attrs: { type: "text", class: "copy-link-box", readonly: "", hidden: "", "aria-label": LABELS.copyLinkBox } });
+  const group = el("div", { attrs: { class: "tool-group link" } }, [button, reason, box]);
+
+  function sync() {
+    if (selected === null) {
+      button.setAttribute("disabled", "");
+      button.setAttribute("aria-describedby", reason.getAttribute("id"));
+    } else {
+      button.removeAttribute("disabled");
+      button.removeAttribute("aria-describedby");
+    }
+  }
+
+  button.addEventListener("click", async () => {
+    if (selected === null) return;
+    const link = formatDeepLink(baseUrl, selected);
+    const { ok } = await copyText(win, link);
+    if (ok) {
+      announce(LINK_COPIED);
+      return;
+    }
+    box.value = link;
+    setHidden(box, false);
+    box.focus();
+    box.select();
+    announce(LINK_FROM_BOX);
+  });
+
+  sync();
+  return {
+    group,
+    update(state) {
+      if (state.selectedPassage !== selected) setHidden(box, true); // a link for another passage is stale
+      selected = state.selectedPassage;
+      sync();
+    },
+  };
+}
+
 // ---------- the whole shelf ----------
 
-export function createShelfUI({ doc, win, nodes, tabletData, allowList, projector, modeStore, reducedMotion, provenancePanel, onAssetError, onModeChange }) {
+export function createShelfUI({ doc, win, nodes, baseUrl, tabletData, allowList, projector, modeStore, reducedMotion, provenancePanel, onAssetError, onModeChange }) {
   const rows = new Map();
   let lastStageKey = null;
   const behavior = reducedMotion ? "auto" : "smooth";
@@ -437,6 +493,13 @@ export function createShelfUI({ doc, win, nodes, tabletData, allowList, projecto
     const s = projector.select(n);
     if (s.status === "ok") rows.get(n)?.li.scrollIntoView({ behavior, block: "nearest" });
   });
+  const announce = (message) => {
+    nodes.status.textContent = message;
+    nodes.status.classList.remove("is-ghost");
+  };
+  const copyLink = nodes.toolbar && baseUrl !== undefined ? createCopyLink({ win, baseUrl, announce }) : null;
+  if (copyLink) c.reveal.parentNode.after(copyLink.group);
+
   c.reveal.addEventListener("click", () => projector.reveal());
   c.examine.addEventListener("click", () => projector.examine());
   c.zoomIn.addEventListener("click", () => projector.enlarge("in"));
@@ -529,6 +592,7 @@ export function createShelfUI({ doc, win, nodes, tabletData, allowList, projecto
     c.prev.setAttribute("aria-disabled", s.selectedPassage === 1 ? "true" : "false");
     c.next.setAttribute("aria-disabled", s.selectedPassage === PASSAGE_COUNT ? "true" : "false");
     compareForm.syncPassage(s.selectedPassage);
+    copyLink?.update(s);
   }
 
   // Only a short line goes to the polite status region, never a whole view or LUMINA's answer.

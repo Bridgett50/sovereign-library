@@ -39,7 +39,7 @@ citation block UI, then the page wiring, then final verification. Vanilla ES mod
 
 ## Tasks
 
-- [ ] 1. Record the baseline and write the failing `test/citation-model.test.mjs`
+- [x] 1. Record the baseline and write the failing `test/citation-model.test.mjs`
   - Run `node --test` first and note the pass count in the task result (Req 7.5).
   - Structure and locators: for passages 1 to 15 x `chicago`, `mla`, four entries in the order `latin1541`,
     `newtonEnglish`, `newtonLatin`, `modern`; locators p. 363, f. 2r–v, f. 6r read from each passage's own
@@ -68,7 +68,7 @@ citation block UI, then the page wiring, then final verification. Vanilla ES mod
   - Confirm the file fails now because `src/provenance/citation-model.mjs` does not exist.
   - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.3, 5.4, 7.1, 7.4, 7.5_
 
-- [ ] 2. Write the failing `test/deep-link.test.mjs` and `test/clipboard.test.mjs`
+- [x] 2. Write the failing `test/deep-link.test.mjs` and `test/clipboard.test.mjs`
   - `deep-link.test.mjs`, parsing: round trip `parsePassageHash(formatPassageHash(n))` for 1 to 15 against the real
     passage numbers. `{kind:'invalid'}` for `#passage-99`, `#passage-0`, `#passage-16`, `#passage-01`, `#passage-07`,
     `#passage-+3`, `#passage--3`, `#passage-3x`, `#passage-abc`, `#passage- 3`, `#foo`, `passage-3`, and non-string
@@ -98,7 +98,7 @@ citation block UI, then the page wiring, then final verification. Vanilla ES mod
     `src/shared/clipboard.mjs` do not exist.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 3.3, 6.3, 6.4, 7.1, 7.4_
 
-- [ ] 3. Implement `src/provenance/citation-model.mjs`
+- [x] 3. Implement `src/provenance/citation-model.mjs`
   - Export frozen `CITATION_STYLES`, `TEMPLATE_TOKENS`, `SOURCE_CONSTANTS` (the eleven glossary strings, no more) and
     `buildCitation(passageNumber, style, ctx)` with `ctx = { tabletData, allowList, deepLink }`. Read layers through the
     existing `getProvenance` in the order `latin1541`, `newtonEnglish`, `newtonLatin`, `modern`.
@@ -111,7 +111,7 @@ citation block UI, then the page wiring, then final verification. Vanilla ES mod
   - Turns `test/citation-model.test.mjs` green; run it, then the full suite.
   - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.3, 5.4, 7.1_
 
-- [ ] 4. Implement `deep-link.mjs`, `hash-controller.mjs` and `clipboard.mjs`
+- [x] 4. Implement `deep-link.mjs`, `hash-controller.mjs` and `clipboard.mjs`
   - `src/projector/deep-link.mjs` (pure): `parsePassageHash` with `/^#passage-([1-9][0-9]?)$/` plus a 1 to 15 range
     check, `formatPassageHash`, `formatDeepLink(baseUrl, n)`. Import `PASSAGE_COUNT` from `projector-state.mjs`.
   - `src/projector/hash-controller.mjs`: `createHashController({ win, projector, onInvalid })` returning
@@ -126,7 +126,7 @@ citation block UI, then the page wiring, then final verification. Vanilla ES mod
   - Turns `test/deep-link.test.mjs` and `test/clipboard.test.mjs` green; run them, then the full suite.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 7.1_
 
-- [ ] 5. Build the citation block, mount it in the provenance panel, and style it
+- [x] 5. Build the citation block, mount it in the provenance panel, and style it
   - `src/provenance/citation-block.mjs`: `createCitationBlock({ tabletData, allowList, baseUrl, announce, win })`
     returns `{ element, show(passageNumber) }`, built with `el()` only. It has a labelled Chicago / MLA radio group
     that starts on Chicago on every load and is never written to `localStorage`, `sessionStorage`, cookies or the URL,
@@ -149,7 +149,7 @@ citation block UI, then the page wiring, then final verification. Vanilla ES mod
     `security-scan.test.mjs` and the existing panel tests must still pass.
   - _Requirements: 5.1, 5.2, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7.2, 7.3, 7.4, 7.5_
 
-- [ ] 6. Wire hash sync, the citation block and Copy link into `src/main.mjs` and `src/projector/render.mjs`
+- [x] 6. Wire hash sync, the citation block and Copy link into `src/main.mjs` and `src/projector/render.mjs`
   - `src/main.mjs`: read `baseUrl = location.origin + location.pathname + location.search` once; create the citation
     block and pass it as `createProvenancePanel(null, { tabletData, allowList }, { citationBlock })`; after the shelf
     is ready call `createHashController({ win: window, projector, onInvalid }).attach()`, where `onInvalid` writes
@@ -171,7 +171,7 @@ citation block UI, then the page wiring, then final verification. Vanilla ES mod
     `src/main.mjs` imports the controller and the citation block, no `innerHTML`, no new inline script, CSP unchanged.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 2.1, 2.4, 3.1, 3.2, 3.3, 3.4, 6.1, 6.5, 6.6, 7.2, 7.3, 7.5_
 
-- [ ] 7. Final verification and README note
+- [x] 7. Final verification and README note
   - Run the full `node --test` and `node scripts/validate.mjs`; both must pass, with the task 1 baseline count plus the
     new tests (Req 7.5). Run `git status` to confirm only the files named in tasks 1 to 6, `README.md` and this spec
     changed.

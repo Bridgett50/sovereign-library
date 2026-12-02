@@ -67,3 +67,27 @@ test("the render layer never builds markup from strings", () => {
   }
   assert.match(render, /from "\.\.\/shared\/dom\.mjs"/);
 });
+
+// cite-and-link Requirements 1.4, 3, 7.2, 7.3: page-level checks for the deep link, Copy link and citation wiring.
+test("the toolbar gets a labelled Copy link control and main.mjs wires the hash controller and citation block", () => {
+  assert.match(render, /export function createCopyLink/);
+  assert.match(render, /LABELS\.copyLink/);
+  assert.match(render, /toolbar/);
+  assert.equal(LABELS.copyLink.startsWith("Copy link"), true);
+  assert.match(main, /import \{ createHashController \} from "\.\/projector\/hash-controller\.mjs"/);
+  assert.match(main, /import \{ createCitationBlock \} from "\.\/provenance\/citation-block\.mjs"/);
+  assert.match(main, /createProvenancePanel\(null, \{ tabletData, allowList \}, \{ citationBlock \}\)/);
+  assert.match(main, /createHashController\(\{\s*win: window,\s*projector,\s*onInvalid[\s\S]*?\}\)\.attach\(\)/);
+  assert.match(main, /UNKNOWN_PASSAGE/);
+  assert.match(main, /is-ghost/);
+  assert.match(main, /location\.origin \+ location\.pathname \+ location\.search/);
+});
+
+test("this feature adds no inline script and leaves the CSP meta tag as it was", () => {
+  const csp = /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(html)?.[1];
+  assert.equal(csp, "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'");
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/i);
+  for (const file of ["src/projector/deep-link.mjs", "src/projector/hash-controller.mjs", "src/shared/clipboard.mjs", "src/provenance/citation-model.mjs", "src/provenance/citation-block.mjs"]) {
+    assert.doesNotMatch(readRepoFile(file), /innerHTML|outerHTML|insertAdjacentHTML|\beval\s*\(|new Function/, file);
+  }
+});
