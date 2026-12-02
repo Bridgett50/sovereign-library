@@ -27,6 +27,8 @@ export const LABELS = Object.freeze({
   mode: "Deep study mode",
   credits: "Credits for every image and source",
   begin: "Begin with passage 1",
+  jumpLumina: "Jump to LUMINA, the guide",
+  path: "Where to start",
   compareSubmit: "Project the comparison",
   openPage: "Open the full 1541 page image",
 });
@@ -92,15 +94,45 @@ function viewHeading(text, extraClass = "") {
   return el("h3", { attrs: { id: "view-heading", class: `view-heading ${extraClass}`.trim(), tabindex: "-1" }, text });
 }
 
-function idleNode(onBegin) {
-  const begin = el("button", { attrs: { type: "button", class: "btn btn-primary", "aria-label": LABELS.begin }, text: "Begin with passage 1" });
-  begin.addEventListener("click", onBegin);
+function idleNode() {
   return el("div", { attrs: { class: "holo holo-idle" } }, [
     el("p", { attrs: { class: "holo-kicker" }, text: "The projector is dark" }),
     viewHeading("Choose a passage on the scroll"),
-    el("p", { attrs: { class: "holo-hint" }, text: "Select any of the 15 passages. Then Reveal it as a hologram, Examine where its words come from, or Compare two layers side by side." }),
-    begin,
+    el("p", { attrs: { class: "holo-hint" }, text: "Press Begin, or select any of the 15 passages. Then Reveal it as a hologram, Examine where its words come from, or Compare two layers side by side." }),
   ]);
+}
+
+// The one clear path. Before a selection: the cue and the single primary action.
+// After: a small progress cue (Choose -> LUMINA explains -> Examine the 1541 page).
+function pathBlock(host, onBegin) {
+  const cue = el("p", { attrs: { class: "path-cue" }, text: vm.PATH_CUE });
+  const begin = el("button", { attrs: { type: "button", id: "begin-btn", class: "btn btn-primary btn-begin", "aria-label": LABELS.begin }, text: "Begin with passage 1" });
+  begin.addEventListener("click", onBegin);
+  const items = vm.PATH_STEPS.map((text, i) =>
+    el("li", { attrs: { class: "path-step", "data-step": i + 1 } }, [
+      el("span", { attrs: { class: "step-num", "aria-hidden": "true" }, text: String(i + 1) }),
+      el("span", { attrs: { class: "step-text" }, text }),
+      el("span", { attrs: { class: "visually-hidden step-state" } }),
+    ]),
+  );
+  const progress = el("ol", { attrs: { class: "path-progress", hidden: "" } }, items);
+  host.replaceChildren(begin, cue, progress);
+  return {
+    update(model) {
+      setHidden(begin, !model.showBegin);
+      setHidden(cue, !model.showBegin);
+      setHidden(progress, model.showBegin);
+      if (model.progressText) progress.setAttribute("aria-label", model.progressText);
+      else progress.removeAttribute("aria-label");
+      items.forEach((li, i) => {
+        const step = model.steps[i];
+        li.setAttribute("data-status", step.status);
+        if (step.status === "current") li.setAttribute("aria-current", "step");
+        else li.removeAttribute("aria-current");
+        li.querySelector(".step-state").textContent = step.status === "done" ? " (done)" : step.status === "current" ? " (you are here)" : "";
+      });
+    },
+  };
 }
 
 function holoLayer(c) {
@@ -329,12 +361,12 @@ export function createShelfUI({ doc, win, nodes, tabletData, allowList, projecto
       projector.select(n);
       if (which === "lumina") return askLumina();
       if (which === "reveal") projector.reveal();
-      else projector.examine();
-      bringStageIntoView(true);
+      else projector.examine(); // update() brings the stage into view and moves focus to its heading
     },
   };
 
   // The guide answers on select (src/lumina); this brings her into view and moves focus to her name.
+  // Her answer is never a live region: focus lands on her name and the status line stays short.
   function askLumina() {
     const guide = doc.getElementById("lumina-mount");
     if (!guide) return;
@@ -414,9 +446,9 @@ export function createShelfUI({ doc, win, nodes, tabletData, allowList, projecto
     const n = projector.getState().selectedPassage;
     const s = projector.compare(request.mode === "layers" ? { ...request, passage: n } : request);
     if (s.status === "ok") {
+      // update() has already moved focus to the comparison heading
       setHidden(compareForm.form, true);
       c.compare.setAttribute("aria-expanded", "false");
-      doc.getElementById("view-heading")?.focus({ preventScroll: true });
     }
   });
   nodes.compareHost.replaceChildren(compareForm.form);
@@ -438,7 +470,11 @@ export function createShelfUI({ doc, win, nodes, tabletData, allowList, projecto
     applyMode();
     renderScroll();
     lastStageKey = null;
-    update(projector.getState());
+    const s = projector.getState();
+    update(s, { focus: false });
+    nodes.status.textContent = vm.modeAnnouncement(next);
+    nodes.status.classList.remove("is-ghost");
+    if (s.view !== "none") bringStageIntoView(true);
     onModeChange(next);
   });
 
@@ -477,11 +513,7 @@ export function createShelfUI({ doc, win, nodes, tabletData, allowList, projecto
       const cm = vm.compareViewModel(tabletData, allowList, s);
       if (cm) node = compareNode(cm);
     }
-    if (!node) node = idleNode(() => {
-      projector.select(1);
-      projector.reveal();
-      doc.getElementById("view-heading")?.focus({ preventScroll: true });
-    });
+    if (!node) node = idleNode();
     if (!reducedMotion && s.view !== "none") node.classList.add("materialize");
     nodes.stage.replaceChildren(node);
   }
@@ -499,24 +531,45 @@ export function createShelfUI({ doc, win, nodes, tabletData, allowList, projecto
     compareForm.syncPassage(s.selectedPassage);
   }
 
+  // Only a short line goes to the polite status region, never a whole view or LUMINA's answer.
   function updateStatus(s) {
     const problem = vm.statusMessage(s);
-    let text = problem ?? "";
-    if (!problem && s.lastAction === "select" && s.view === "none") {
-      text = `Passage ${s.selectedPassage} is lit. Reveal it, or Examine its sources.`;
-    }
-    nodes.status.textContent = text;
+    nodes.status.textContent = vm.announcement(s);
     nodes.status.classList.toggle("is-ghost", Boolean(problem));
     if (s.status === "select-rejected" && doc.activeElement !== c.passageInput) {
       c.passageInput.value = s.selectedPassage === null ? "" : String(s.selectedPassage);
     }
   }
 
-  function update(s) {
+  // Every view change (reveal, examine, compare) moves focus to the new view's heading.
+  const FOCUS_ACTIONS = new Set(["reveal", "examine", "compare"]);
+
+  const path = nodes.path ? pathBlock(nodes.path, () => {
+    projector.select(1);
+    projector.reveal();
+  }) : null;
+  if (nodes.jump) {
+    nodes.jump.setAttribute("aria-label", LABELS.jumpLumina);
+    nodes.jump.addEventListener("click", (event) => {
+      event.preventDefault();
+      askLumina();
+    });
+  }
+
+  function updatePath(s) {
+    const model = vm.pathViewModel(s);
+    doc.body.setAttribute("data-selection", model.chosen ? "chosen" : "none");
+    path?.update(model);
+    if (nodes.jump) setHidden(nodes.jump, !model.chosen);
+  }
+
+  function update(s, { focus = true } = {}) {
     updateSelection(s);
     renderStage(s);
     updateStatus(s);
+    updatePath(s);
     doc.body.setAttribute("data-view", s.view);
+    if (focus && s.status === "ok" && FOCUS_ACTIONS.has(s.lastAction) && s.view !== "none") bringStageIntoView(true);
   }
 
   renderScroll();

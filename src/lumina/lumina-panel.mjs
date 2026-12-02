@@ -96,7 +96,7 @@ export function toRenderModel(response, { reducedMotion = false } = {}) {
   const showPassage = new Set(response.statements.map((s) => s.passage).filter((n) => n != null)).size > 1;
   const items = response.statements.map((s) => itemModel(s, showPassage));
   const model = {
-    ariaLive: "polite",
+    ariaLive: "off",
     type: response.type,
     isError,
     animate: !reducedMotion,
@@ -120,7 +120,7 @@ export function toRenderModel(response, { reducedMotion = false } = {}) {
 
 export function aboutPanelRenderModel() {
   return {
-    ariaLive: "polite",
+    ariaLive: "off",
     type: "about",
     isError: false,
     animate: false,
@@ -258,7 +258,9 @@ export function createLuminaPanel({ projector, modeStore, tabletData, allowList,
   ]);
 
   const context = el("p", { attrs: { class: "lumina-context" } });
-  const body = el("div", { attrs: { class: "lumina-body", "aria-live": "polite", "aria-atomic": "true" } });
+  // Not a live region: the answer can be long. The projector's status line announces a short
+  // "Passage N revealed"; LUMINA's name takes focus when the visitor asks her (Ask LUMINA, Jump to LUMINA).
+  const body = el("div", { attrs: { class: "lumina-body" } });
   const actionButtons = new Map();
   const actionRow = el(
     "div",

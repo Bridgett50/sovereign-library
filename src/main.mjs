@@ -35,6 +35,8 @@ const nodes = {
   stage: $("stage"),
   status: $("projector-status"),
   compareHost: $("compare-host"),
+  path: $("path"),
+  jump: $("jump-lumina"),
   credits: $("credits-button"),
   controls: {
     prev: $("ctl-prev"),
@@ -97,7 +99,11 @@ async function start() {
     onModeChange: (mode) => emit(mount, EVENTS.mode, { mode }),
   });
 
-  const creditsPanel = createCreditsPanel(tabletData, allowList);
+  const announce = (message) => {
+    nodes.status.textContent = message;
+    nodes.status.classList.remove("is-ghost");
+  };
+  const creditsPanel = createCreditsPanel(tabletData, allowList, { announce });
   creditsPanel.element.querySelector(".credits-list").after(creditsSourcesNode(creditsViewModel(tabletData, allowList)));
   document.body.appendChild(creditsPanel.element);
   nodes.credits.addEventListener("click", () => creditsPanel.open(nodes.credits));

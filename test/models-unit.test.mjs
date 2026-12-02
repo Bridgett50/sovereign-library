@@ -57,8 +57,8 @@ test("the two seeded images carry their credit, rights and extra caption sentenc
   assert.match(petreius.extraCaption, /does not use/);
   assert.equal(petreius.source.id, "petreius-1541");
   assert.equal(petreius.source.whereVerified, allow.sources[0].whereVerified);
-  assert.match(khunrath.credit, /Houghton Library/);
-  assert.equal(khunrath.rightsStatus, "Public domain");
+  assert.match(khunrath.credit, /Typ 620\.09\.482, Houghton Library, Harvard University/);
+  assert.equal(khunrath.rightsStatus, "Public domain in the United States (per Houghton Library, via Wikimedia Commons)");
   assert.equal(khunrath.role, "context");
   assert.match(khunrath.extraCaption, /^Context image only\./);
   assert.match(khunrath.extraCaption, /Houghton Library/);

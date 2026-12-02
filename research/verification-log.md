@@ -2,6 +2,27 @@
 
 Verifier: Sovereign Library source verifier. Scope: `research/sources.md` against the sources named below. Nothing else was edited.
 
+## Summary (current after Pass 2)
+
+**Verified**
+
+- **Newton layers** (Pass 1, Indiana transcription of Keynes MS 28). Latin f. 6r: 15 of 15 MATCH. English f. 2r–v: 11 MATCH, 4 MINOR (passages 2, 4, 5, 14; punctuation and capitalisation only). No MISMATCH.
+- **1541 Latin layer** (Pass 2, my own reading of the local image of p. 363). Passages: 11 MATCH, 4 MINOR (passages 3, 8, 9, 10), 0 MISMATCH, 0 UNREADABLE. The preface quoted in `sources.md` is MINOR (capital "S" in "Secretorum" on the page). The MINOR items are punctuation, capitalisation or a dropped accent mark, never a different word.
+- **Documented differences 1 to 6, 8 and 9** are confirmed on both sides (Newton by Pass 1, the 1541 page by Pass 2). Difference 7 ("(or process)") is a Newton-only claim: the words are confirmed, the "above the line" detail is not.
+- **(a)** Passage 3 on the 1541 page reads **meditatione** (printed "meditatiōe"). It does not read "mediatione".
+- **(b)** The phrase "as above, so below" and any equivalent ("sicut supra, sic infra" or similar) are absent from p. 363 and from the Newton text read in Pass 1.
+- **Commons rights statements** as seen in Pass 1 (see the section at the end of Pass 1 material).
+
+**Not verified**
+
+- `sources.md` says the 1541 page "ends with the start of a commentary headed 'Hortula-'". The image does not show that. It shows only a signature "Z" and the word "Hortula=" at the foot, with no commentary text. See Pass 2, "Other statements".
+- That the local file is byte-identical to the Commons file. I compared content only, not hashes.
+- "ZB Zürich" as the holding library (still inferred from the viewer host name in Pass 1). The page number 363 is now confirmed from the image itself.
+- Newton items still open from Pass 1: "inserted above the line" for "(or process)", the spelling "ffrench", "Zetzner", "Charles Angot", "1672", and the transcription credit line.
+- All original-2026 text (modern rendering, plain sense, interpretation). It has no external source.
+- The Pass 2 readings come from one reader (me) looking at a 1412 x 1924 JPEG, with no zoomed crops and no second reader. The least certain readings are listed in Pass 2, "Readings I am least sure of".
+- The "no as above, so below" check covers p. 363 only, not the rest of *De Alchemia*.
+
 ## Sources opened
 
 | Source | URL | Result |
@@ -11,6 +32,8 @@ Verifier: Sovereign Library source verifier. Scope: `research/sources.md` agains
 | Commons file page, Khunrath 1609 | https://commons.wikimedia.org/wiki/File:Houghton_Typ_620.09.482_Heinrich_Khunrath,_Amphitheatrvm_sapientiae_aeternae.jpg | Reached. |
 
 ## Not verified
+
+_Pass 1 status. The first bullet is superseded by Pass 2 below; the Summary at the top is current._
 
 - The **petreius-1541 Latin layer** (all 15 passages). The Commons page is an image page and carries no transcription. I did not open or read the page image, so every "Latin (petreius-1541)" line in `sources.md` is unchecked. This also leaves the 1541 side of documented differences 1, 2, 3, 4, 6 and 8 unchecked.
 - The **modern rendering, plain sense and interpretation** lines. They are original-2026 and have no external source.
@@ -99,6 +122,155 @@ Documented difference 9 (the phrase is in neither witness) is confirmed for the 
 
 ## Follow-ups for the owner
 
-1. Read the 1541 page image (or e-rara) to verify the Petreius Latin layer. Until then, documented differences 1, 2, 3, 4, 6, 8 and 9 are half-verified.
+1. Read the 1541 page image (or e-rara) to verify the Petreius Latin layer. Until then, documented differences 1, 2, 3, 4, 6, 8 and 9 are half-verified. _(Done in Pass 2.)_
 2. Decide whether the app should print the Houghton citation string and describe the Khunrath rights as "believed public domain in the United States (Houghton Library)".
 3. Optionally open the diplomatic transcription (`/text/ALCH00017/diplomatic`) to confirm "ffrench" and the above-the-line insertion of "(or process)".
+
+---
+
+## Pass 2: the 1541 page
+
+Date: not recorded. This session has no clock, and I did not want to invent one. `sources.md` is dated Dec 2, 2026.
+
+Source opened: `assets/sources/tabula-smaragdina-petreius-1541.jpg` (JPEG, 1412 x 1924 px), viewed with the read tool. The image displayed and is legible. No network source was used in this pass. Only this file was edited.
+
+### Method
+
+- I read the whole page, line by line, and wrote down what is printed, keeping the printer's marks as I saw them (tilde or bar over a vowel, "q̄", "&").
+- I then compared each Latin (petreius-1541) line in `sources.md` with that reading.
+- Allowed without penalty: expansion of abbreviation marks, "&" to "et", long s to s, u to v where consonantal, and the ligatures œ and æ written out as "oe" and "ae". `sources.md` lists the first four; it does not list ligatures (see follow-ups).
+- MATCH: same words, same spelling after those expansions, same punctuation and capitalisation.
+- MINOR: same words, but punctuation, capitalisation or an accent mark differs.
+- MISMATCH: a word differs.
+- UNREADABLE: I cannot read the printed words well enough to judge.
+- Expanded forms are my inference from the standard meaning of the mark and from the Latin sense. The image shows the mark, not the expansion.
+
+### What is printed on the page (my reading)
+
+Page number at top right: "363" (old-style figures). Heading in capitals over three lines, with the hyphens at line ends as printed:
+
+- `TABVLA SMA-` / `RAGDINA HERMETIS TRIS-` / `megisti` [a Greek phrase of two words] `. Incerto interprete.`
+
+I did not transcribe the Greek phrase because I am not confident of its letters. `sources.md` elides it with "...", and the app does not use it.
+
+Body, 22 lines, then the foot. A decorated woodcut initial V (an engraved figure scene) opens line 1 and the first word reads "Verba". "↵" marks printed line ends; "-" or "=" is the printed hyphen.
+
+| Line | Reading |
+|---|---|
+| 1 | [V] Erba Secretorū Hermetis, q̄ scripta erāt |
+| 2 | in tabula Smaragdi, inter manus eius in- |
+| 3 | uenta, in obscuro antro, in q̄ humatum |
+| 4 | corpus eius repertū est. Verū sine men- |
+| 5 | dacio, certū, & uerissimū. Quod est infe- |
+| 6 | rius, est sicut qd̄ est superius. Et qd̄ est |
+| 7 | supius, est sicut qd̄ est inferius, ad ppetrāda miracula rei |
+| 8 | unius. Et sicut oēs res fuerūt ab uno, meditatiōe unius. |
+| 9 | Sic oēs res natae fuerūt ab hac una re, adaptatiōe. Pater |
+| 10 | eius est Sol, mater eius Luna. Portauit illud uentus in |
+| 11 | uētre suo. Nutrix eius terra est. Pater omnis telesmi to- |
+| 12 | tius mūdi est hic. Vis eius integra est, si uersa fuerit in |
+| 13 | terrā. Separabis terrā ab igne, subtile à spisso, suauit' cū |
+| 14 | magno ingenio. Ascendit à terra in cœlū, iterumq̄ de- |
+| 15 | scēdit in terrā, & recipit uim superiorū & inferiorū. Sic |
+| 16 | habebis gloriā totius mundi. Ideo fugiet à te omnis ob- |
+| 17 | scuritas. Hic est totius fortitudinis fortitudo fortis, qa |
+| 18 | uincet omnem rem subtilem, omnemq̄ solidam pene- |
+| 19 | trabit. Sic mundus creatus est. Hinc erunt adaptationes |
+| 20 | mirabiles, quarū modus hic est. Itaq̄ uocatus sum Her- |
+| 21 | mes Trismegistus, habens tres partes philosophiae toti- |
+| 22 | us mundi. Completū est, qd̄ dixi de operatiōe Solis. |
+| foot | `Z` (centre-left) and `Hortula=` (right) |
+
+Printer's conventions seen: long s throughout; "u" for consonantal v ("uerissimū", "uentus", "uim", "uincet", "uocatus", "uersa"); capital "V" at word start in "Verū" and "Vis"; "&" for "et"; tilde or bar over vowels for omitted m or n; "q̄" and "qd̄" for "quae/quo" and "quod"; a stroke on "p" in "supius" and "ppetrāda" (the usual mark for "per"); the word "suauit'" with a raised mark after the t.
+
+### Preface and heading (quoted in the Witnesses section of `sources.md`)
+
+| Item in `sources.md` | Page | Verdict |
+|---|---|---|
+| Heading "Tabula Smaragdina Hermetis Trismegisti ... Incerto interprete" | Same words in capitals and lower case, with a Greek phrase in the "..." position | MATCH |
+| Preface "Verba secretorum Hermetis, quae scripta erant in tabula Smaragdi, inter manus eius inventa, in obscuro antro, in quo humatum corpus eius repertum est." | Lines 1 to 4: "[V]Erba **S**ecretorū Hermetis, q̄ scripta erāt in tabula Smaragdi, inter manus eius inuenta, in obscuro antro, in q̄ humatum corpus eius repertū est." | **MINOR.** The page has a capital S in "Secretorum"; `sources.md` has lower case. Both "q̄" marks expand to "quae" and "quo" only from the grammar, since the mark is the same. `sources.md` lists "quae/quod" for "q̄" and does not list "quo". |
+| Page number p. 363 | "363" at top right | MATCH (confirmed from the image) |
+
+### Passage by passage
+
+| # | What the page shows | Verdict | Notes |
+|---|---|---|---|
+| 1 | L4–5: "Verū sine mendacio, certū, & uerissimū." | MATCH | "&" expands to "et" by the stated convention. The page has no "est" after "Verū". |
+| 2 | L5–8: "Quod est inferius, est sicut qd̄ est superius. Et qd̄ est supius, est sicut qd̄ est inferius, ad ppetrāda miracula rei unius." | MATCH | Punctuation and capitals agree. "supius" and "ppetrāda" carry a stroke on the p that I read as "per". See the readings I am least sure of. |
+| 3 | L8–9: "Et sicut oēs res fuerūt ab uno, meditatiōe unius. Sic oēs res natae fuerūt ab hac una re, adaptatiōe." | **MINOR** | The words agree. `sources.md` has a colon after "unius" and lower-case "sic". The page has a full stop and capital "Sic". "natae" appears to have an æ ligature. "meditatiōe" has the letters m-e-d-i-t-a-t-i-ō-e. There is no "et consilio". |
+| 4 | L10: "Pater eius est Sol, mater eius Luna." | MATCH | "Pater" starts at the end of L9. |
+| 5 | L10–11: "Portauit illud uentus in uētre suo. Nutrix eius terra est." | MATCH | "illud" (not "illum"), as in `sources.md`. |
+| 6 | L11–12: "Pater omnis telesmi totius mūdi est hic." | MATCH | "telesmi" is clear: t-e-l-e-s-m-i with a long s. Word order and wording differ from Newton's "perfectionis" as stated in difference 4. |
+| 7 | L12–13: "Vis eius integra est, si uersa fuerit in terrā." | MATCH | |
+| 8 | L13–14: "Separabis terrā ab igne, subtile à spisso, suauit' cū magno ingenio." | **MINOR** | The page prints "à" with an accent where `sources.md` has "a". "suauit'" expands to "suaviter" from the raised mark; this is an inference. Word order "cum magno ingenio" agrees with `sources.md` (Newton has "magno cum"). |
+| 9 | L14–15: "Ascendit à terra in cœlū, iterumq̄ descēdit in terrā, & recipit uim superiorū & inferiorū." | **MINOR** | Accent on "à" again. "cœlū" has an œ ligature and expands to "coelum", which agrees with `sources.md`. |
+| 10 | L15–17: "Sic habebis gloriā totius mundi. Ideo fugiet à te omnis obscuritas." | **MINOR** | Accent on "à te". Otherwise identical. |
+| 11 | L17–18: "Hic est totius fortitudinis fortitudo fortis, qa uincet omnem rem subtilem, omnemq̄ solidam penetrabit." | MATCH | The one inferred expansion: the page shows "qa" at the end of L17, and `sources.md` has "quia". I could not make out a clear abbreviation mark on it at this size. I take "qa" as the contracted "quia". `sources.md` does not list this expansion. |
+| 12 | L19: "Sic mundus creatus est." | MATCH | |
+| 13 | L19–20: "Hinc erunt adaptationes mirabiles, quarū modus hic est." | MATCH | "mirabiles" has a small ink flaw in the middle (one letter slightly blotted). The word is still readable. |
+| 14 | L20–22: "Itaq̄ uocatus sum Hermes Trismegistus, habens tres partes philosophiae totius mundi." | MATCH | "philosophiae" appears to have an æ ligature. "Trismegistus" has an ink blot on the long s. |
+| 15 | L22: "Completū est, qd̄ dixi de operatiōe Solis." | MATCH | The "t" in "Completū" is smudged. Read as "Completū". |
+
+Totals for the 1541 layer: 11 MATCH (passages 1, 2, 4, 5, 6, 7, 11, 12, 13, 14, 15), 4 MINOR (passages 3, 8, 9, 10), 0 MISMATCH, 0 UNREADABLE. Preface: MINOR.
+
+### The two specific checks
+
+**(a) Passage 3: "meditatione", not "mediatione". Confirmed.**
+
+- Page, L8: "Et sicut oēs res fuerūt ab uno, **meditatiōe** unius."
+- I read the letters m-e-d-i-t-a-t-i, then a tilde over the "o", then e. The "t" after "di" is present, so the word is not "mediatione". Expanded, it is "meditatione".
+- The same page, L9, has "adaptatiōe" ("adaptatione"), with the tilde mark over the o.
+- The page has no "et consilio" after "meditatione unius". That confirms the second half of difference 2 on the 1541 side.
+
+**(b) "As above, so below". Refuted for the page. The phrase does not occur.**
+
+- The only passage that pairs upper and lower is passage 2 (L5–8): "Quod est inferius, est sicut qd̄ est superius. Et qd̄ est supius, est sicut qd̄ est inferius". It says "sicut" ("like"), with no "sic" and no "supra" or "infra".
+- "Sic" appears three times on the page, at L9 ("Sic oēs res natae…"), L15 ("Sic habebis gloriā…") and L19 ("Sic mundus creatus est."). None is joined to "superius", "inferius", "supra" or "infra".
+- "superiorū & inferiorū" (L15) is passage 9 ("the force of things superior and inferior"). It is not the phrase.
+- Newton: Pass 1 found no such phrase either. See "Requested word checks in the Newton transcription".
+- Scope: this covers p. 363 and the Newton pages I read. I did not read the rest of *De Alchemia* or any other witness.
+
+### Documented differences, checked against the page
+
+| # | Claim in `sources.md` | 1541 side on the page | Result |
+|---|---|---|---|
+| 1 | 1541 "Verum sine mendacio" | L4–5 "Verū sine mendacio" | Confirmed. |
+| 2 | Both Latin witnesses read "meditatione"; Newton's Latin adds "et consilio" | L8 "meditatiōe unius", no "et consilio" | Confirmed on both sides. |
+| 3 | 1541 "sic omnes res natae fuerunt ... adaptatione" | L9 "Sic oēs res natae fuerūt ab hac una re, adaptatiōe" | Confirmed. The page has a capital "Sic" after a full stop; `sources.md` has "sic" after a colon (see passage 3). |
+| 4 | 1541 "Pater omnis telesmi" | L11 "Pater omnis telesmi" | Confirmed. |
+| 5 | Both read "Vis" | L12 "Vis eius integra est" | Confirmed for the 1541 side. |
+| 6 | 1541 "Hic est ... quia vincet" | L17–18 "Hic est … qa uincet" | Confirmed, with the "qa" to "quia" expansion inferred. |
+| 7 | Newton only ("(or process)") | Not on the 1541 page | No 1541 component. Unchanged from Pass 1. |
+| 8 | 1541 "de operatione Solis" | L22 "de operatiōe Solis" | Confirmed. |
+| 9 | "As above, so below" in neither witness | See check (b) | Confirmed for p. 363 and for Newton. |
+
+### Other statements in `sources.md` checked against the image
+
+| Statement | Result |
+|---|---|
+| Page is p. 363 of *De Alchemia* | "363" printed top right. The book title and the Nuremberg imprint are not on this page, so they are not checked here. |
+| "The page heading says the translator is unknown ('Incerto interprete')" | Confirmed. |
+| "The page ends with the start of a commentary headed 'Hortula-' (Hortulanus)" | **Not supported as worded.** The foot of the page shows a "Z" and the word "Hortula=" with a hyphen mark, and there is no commentary text on the page. By printing convention these are a signature letter and a catchword (the first syllable of the next page). The image does not show what the next page holds. Suggest rewording to what the page shows. |
+| "Passage division into 15 is ours" | Consistent. The page is one continuous block of prose with no passage markers. |
+| "Newton runs passages 4–5 together as one sentence" | Pass 1 confirmed this on the Newton side. The 1541 page puts a full stop between "Luna" and "Portauit", so it does not run them together. |
+| Abbreviation list ("Verū", "q̄", "oēs", "&", long s, u/v) | All these marks and conventions are present on the page. Not on the list but present: the ligatures œ and æ, the accent in "à", the stroked p, "suauit'", "qa", and "q̄" read as "quo". |
+| Image carries "Public domain" and an e-rara source | Not testable from the image file. See Pass 1 for the Commons page. |
+
+### Readings I am least sure of
+
+These depend on tiny marks that I read at the supplied resolution. A second reader, or a zoomed crop or the e-rara scan, would settle them.
+
+1. Passage 11, L17: "qa" at line end and whether it carries an abbreviation mark. The expansion to "quia" is inferred.
+2. Passage 8, L13: the raised mark after "suauit" read as "-er".
+3. Passage 2, L7: the stroke on the p in "supius" and "ppetrāda" read as "per". Without that stroke the words would not be the Latin words in `sources.md`.
+4. Passage 3, L9, and passage 14, L21: whether "natae" and "philosophiae" are printed with æ ligatures or plain "ae". It does not change the words.
+5. Ink flaws in "mirabiles" (L20), "Trismegistus" (L21) and "Completū" (L22). I could read each word, but a sceptical reader should look at them.
+6. The faint lines of text above the heading and in the margins are show-through from the other side of the leaf. I did not read them and they are not part of this page.
+
+### Follow-ups for the owner (Pass 2)
+
+1. Reword the `sources.md` sentence about "Hortula-" to say that the foot of the page carries a signature "Z" and the catchword "Hortula=", with no commentary text on this page.
+2. Add to the abbreviation list in `sources.md`: the ligatures œ and æ, the dropped accent in "à", "q̄" read as "quo", "qa" read as "quia", and "suauit'" read as "suaviter". Today the Latin layer silently relies on them.
+3. Decide whether the 1541 Latin layer should keep the page's full stop and capital in passage 3 ("unius. Sic") or keep the project's colon. The words are the same. Either choice is fine if the choice is stated.
+4. Settle the six least-certain readings above against the e-rara scan if an exact transcription is going to be cited as a source for scholars.
+5. Compare the local JPEG with the Commons file (for example by hash) if the app is going to claim the two are the same image.

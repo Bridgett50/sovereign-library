@@ -1,6 +1,8 @@
 // Credits_Panel: a dialog listing every image with its credit and rights status.
 // Built with el() / textContent only. Keyboard: focus moves in on open, Tab is trapped,
 // Escape or the close button closes and returns focus to the control that opened it.
+// On open, focus moves to the dialog's heading (tabindex -1) and a short status is announced from
+// inside the dialog; on close, `announce` (the page's polite status region) says "Credits closed".
 
 import { el } from "../shared/dom.mjs";
 import { OFFLINE_ASSET } from "../shared/ghost-messages.mjs";
@@ -49,14 +51,20 @@ function collectFocusable(root, out = []) {
   return out;
 }
 
-export function createCreditsPanel(tabletData, allowList) {
+export const CREDITS_OPENED = "Credits opened";
+export const CREDITS_CLOSED = "Credits closed";
+
+export function createCreditsPanel(tabletData, allowList, { announce = () => {} } = {}) {
   const records = getCredits(tabletData, allowList);
+  const statusLine = el("p", { attrs: { class: "visually-hidden", role: "status", "aria-live": "polite" } });
+  const heading = el("h2", { attrs: { id: "credits-heading", tabindex: "-1" }, text: "Image credits" });
   const closeButton = el("button", { attrs: { type: "button", class: "credits-close" }, text: "Close" });
   const element = el(
     "div",
     { attrs: { class: "credits-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "credits-heading", tabindex: "-1", hidden: "" } },
     [
-      el("div", { attrs: { class: "credits-header" } }, [el("h2", { attrs: { id: "credits-heading" }, text: "Image credits" }), closeButton]),
+      el("div", { attrs: { class: "credits-header" } }, [heading, closeButton]),
+      statusLine,
       el("div", { attrs: { class: "credits-list" } }, records.map(renderImageFigure)),
     ],
   );
@@ -68,6 +76,8 @@ export function createCreditsPanel(tabletData, allowList) {
     if (!isOpen) return;
     isOpen = false;
     element.setAttribute("hidden", "");
+    statusLine.textContent = "";
+    announce(CREDITS_CLOSED);
     if (returnFocusEl && typeof returnFocusEl.focus === "function") returnFocusEl.focus();
   }
 
@@ -75,8 +85,8 @@ export function createCreditsPanel(tabletData, allowList) {
     returnFocusEl = opener ?? null;
     isOpen = true;
     element.removeAttribute("hidden");
-    const first = collectFocusable(element)[0] ?? element;
-    first.focus();
+    statusLine.textContent = CREDITS_OPENED;
+    heading.focus();
   }
 
   element.addEventListener("keydown", (event) => {

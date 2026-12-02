@@ -235,3 +235,55 @@ export function creditsViewModel(tabletData, allowList) {
 export function statusMessage(state) {
   return STATUS_MESSAGES[state?.status] ?? null;
 }
+
+// ---------- the one clear path (QC pass 1) ----------
+
+export const PATH_CUE = "1 Choose a passage, 2 LUMINA explains, 3 Examine the 1541 page";
+export const PATH_STEPS = Object.freeze(["Choose a passage", "LUMINA explains", "Examine the 1541 page"]);
+
+// Where is the visitor on Choose -> LUMINA explains -> Examine?
+// Nothing selected: step 0 and the Begin button is the one primary action.
+// A passage is selected (LUMINA explains on select): step 2. The examine view: step 3.
+export function pathViewModel(state) {
+  const chosen = state?.selectedPassage != null;
+  const current = !chosen ? 0 : state.view === "examine" ? 3 : 2;
+  const steps = PATH_STEPS.map((text, i) => {
+    const n = i + 1;
+    const status = current === 0 ? "todo" : n < current ? "done" : n === current ? "current" : "todo";
+    return { n, text, status };
+  });
+  return {
+    chosen,
+    current,
+    showBegin: !chosen,
+    steps,
+    progressText: chosen ? `Step ${current} of ${PATH_STEPS.length}: ${PATH_STEPS[current - 1]}` : null,
+  };
+}
+
+// The short line for the polite status region. Never the LUMINA answer, never a whole view.
+export function announcement(state) {
+  const problem = statusMessage(state);
+  if (problem) return problem;
+  const n = state?.selectedPassage;
+  if (n == null) return "";
+  switch (state.lastAction) {
+    case "reveal":
+      return `Passage ${n} revealed`;
+    case "examine":
+      return `Passage ${n} examined`;
+    case "compare":
+      return "Comparison projected";
+    case "select":
+      if (state.view === "hologram") return `Passage ${n} revealed`;
+      if (state.view === "examine") return `Passage ${n} examined`;
+      if (state.view === "none") return `Passage ${n} is lit. Reveal it, or Examine its sources.`;
+      return `Passage ${n} selected`;
+    default:
+      return ""; // enlarge: the zoom <output> already announces the new size
+  }
+}
+
+export function modeAnnouncement(mode) {
+  return `Deep study ${mode === "deep" ? "on" : "off"}`;
+}

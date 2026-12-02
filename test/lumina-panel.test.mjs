@@ -42,7 +42,7 @@ test("render model: polite live region, a visible text label on every content it
   ];
   for (const r of responses) {
     const m = toRenderModel(r);
-    assert.equal(m.ariaLive, "polite");
+    assert.equal(m.ariaLive, "off");
     assert.equal(m.isError, false);
     assert.ok(m.items.length > 0);
     for (const item of m.items) assert.equal(typeof item.labelText, "string");
@@ -51,14 +51,14 @@ test("render model: polite live region, a visible text label on every content it
   assert.equal(ERROR_TYPES.length, 4);
   for (const type of ERROR_TYPES) {
     const m = toRenderModel(makeGhostError(type));
-    assert.equal(m.ariaLive, "polite");
+    assert.equal(m.ariaLive, "off");
     assert.equal(m.isError, true);
     assert.equal(m.openingLine, null);
     assert.equal(m.items[0].text, GHOST_ERRORS[type]);
   }
   const about = aboutPanelRenderModel();
   assert.equal(about.items[0].text, ABOUT_TEXT);
-  assert.equal(about.ariaLive, "polite");
+  assert.equal(about.ariaLive, "off");
 });
 
 test("render model: reduced motion switches the entrance animation off", () => {
@@ -117,8 +117,8 @@ test("selecting passage 3 makes LUMINA explain and feature the Documented truth 
   const { projector, panel, text } = setup();
   projector.select(3);
   const body = find(panel.element, ".lumina-body");
-  assert.equal(body.getAttribute("aria-live"), "polite");
-  assert.equal(body.getAttribute("aria-atomic"), "true");
+  assert.equal(body.hasAttribute("aria-live"), false, "the LUMINA answer is not a live region");
+  assert.equal(body.hasAttribute("aria-atomic"), false);
   assert.match(text(), /Passage 3 of 15/);
   const card = findAll(panel.element, "section.truth-note");
   assert.equal(card.length, 1);

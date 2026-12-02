@@ -54,7 +54,7 @@ test("every Interpretation is labelled and cites only original-2026; the psychol
 
 test("both images are present with credit and rights status", () => {
   const byRole = Object.fromEntries(tablet.images.map((i) => [i.sourceId, i]));
-  for (const id of ["petreius-1541", "khunrath-1609"]) {
-    assert.ok(byRole[id].credit && byRole[id].rightsStatus === "Public domain", id);
-  }
+  assert.ok(byRole["petreius-1541"].credit && byRole["petreius-1541"].rightsStatus === "Public domain");
+  assert.ok(byRole["khunrath-1609"].credit);
+  assert.equal(byRole["khunrath-1609"].rightsStatus, "Public domain in the United States (per Houghton Library, via Wikimedia Commons)");
 });

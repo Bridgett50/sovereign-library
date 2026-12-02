@@ -497,6 +497,82 @@ body {
   .cells { display: contents; }
 }
 
+/* ---------- the one clear path (QC pass 1) ---------- */
+
+.path { display: grid; justify-items: center; gap: 0.6rem; margin: 1.1rem auto 0; }
+.btn-begin {
+  min-height: 3.4rem;
+  padding: 0.7rem 2rem;
+  font-size: 1.3rem;
+  box-shadow: 0 0 1.6rem var(--glow-gold), 0 0 0 0.25rem rgba(227, 196, 107, 0.2);
+  animation: begin-pulse 3.2s ease-in-out infinite;
+}
+@keyframes begin-pulse {
+  0%, 100% { box-shadow: 0 0 1.2rem var(--glow-gold), 0 0 0 0.2rem rgba(227, 196, 107, 0.18); }
+  50% { box-shadow: 0 0 2.4rem var(--glow-gold), 0 0 0 0.45rem rgba(227, 196, 107, 0.3); }
+}
+.path-cue { margin: 0; max-width: 34rem; font-size: 0.98rem; font-style: italic; color: var(--muted); }
+.path-cue[hidden], .path-progress[hidden], .btn-begin[hidden] { display: none; }
+.path-progress {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 0.6rem;
+  margin: 0; padding: 0; list-style: none; font-size: 0.9rem;
+}
+.path-step {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.2rem 0.7rem 0.2rem 0.3rem;
+  color: var(--muted);
+  border: 1px solid rgba(207, 197, 171, 0.35);
+  border-radius: 2rem;
+}
+.step-num {
+  display: inline-grid; place-items: center;
+  width: 1.4rem; height: 1.4rem;
+  font-size: 0.8rem;
+  color: var(--text);
+  border: 1px solid rgba(207, 197, 171, 0.5);
+  border-radius: 50%;
+}
+.path-step[data-status="done"] .step-num { color: var(--emerald); border-color: var(--emerald); }
+.path-step[data-status="current"] { color: var(--text); border-color: var(--gold); box-shadow: 0 0 0.9rem var(--glow-gold); }
+.path-step[data-status="current"] .step-num { color: #1d1406; background: var(--gold); border-color: var(--gold); font-weight: 700; }
+
+/* Until a passage is chosen the secondary routes step back: quieter, flat, smaller.
+   Text stays at AA contrast and every control stays reachable by keyboard. */
+body[data-selection="none"] .toolbar .actions .btn,
+body[data-selection="none"] .toolbar .zoom .btn,
+body[data-selection="none"] .toolbar .mode .btn,
+body[data-selection="none"] .lumina-pick {
+  color: var(--muted);
+  font-size: 0.9rem;
+  background: transparent;
+  border-color: rgba(207, 197, 171, 0.35);
+  box-shadow: none;
+}
+body[data-selection="none"] .toolbar .actions .btn:hover,
+body[data-selection="none"] .toolbar .zoom .btn:hover,
+body[data-selection="none"] .toolbar .mode .btn:hover,
+body[data-selection="none"] .lumina-pick:hover { color: var(--text); border-color: var(--gold); }
+body[data-selection="none"] .lumina-idle .lumina-intro { font-size: 0.9rem; color: var(--muted); }
+body[data-selection="none"] .lumina-pick .pick-short { font-size: 0.95rem; }
+
+.jump-link {
+  display: none;
+  min-height: var(--touch-target-min);
+  margin: 0 auto 0.6rem;
+  padding: 0.5rem 1.1rem;
+  align-items: center; justify-content: center;
+  color: var(--gold);
+  border: 1px solid rgba(227, 196, 107, 0.65);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.jump-link:hover { box-shadow: 0 0 1rem var(--glow-gold); }
+@media (max-width: 1099px) {
+  .jump-link:not([hidden]) { display: flex; width: fit-content; }
+}
+.credits-header h2:focus { outline: none; }
+.credits-header h2:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
 /* ---------- the Projector ---------- */
 
 .projector {
@@ -972,7 +1048,7 @@ body:not([data-view="none"]) .beam { opacity: 0.85; }
 
 @media (prefers-reduced-motion: reduce) {
   .sheet, .roller-top, .roller-bottom .rod, .materialize { animation: none !important; max-height: none; }
-  .flame, .candle::before, .motes, .lens, .lumina-orb, .truth-note, .lumina-enter, .beam, .stage::after, .region-box, .passage.is-selected::before { animation: none !important; }
+  .btn-begin, .flame, .candle::before, .motes, .lens, .lumina-orb, .truth-note, .lumina-enter, .beam, .stage::after, .region-box, .passage.is-selected::before { animation: none !important; }
   .stage::after { display: none; }
   .library { transition: none; }
 }

@@ -93,7 +93,8 @@ test("credits captions: Petreius and Khunrath sentences", () => {
   assert.match(petreius.textContent, /does not use/);
   assert.match(khunrath.textContent, /Context image only/);
   assert.match(khunrath.textContent, /Houghton Library/);
-  assert.match(khunrath.textContent, /Public domain/);
+  assert.match(khunrath.textContent, /Public domain in the United States \(per Houghton Library, via Wikimedia Commons\)/);
+  assert.match(khunrath.textContent, /Typ 620\.09\.482, Houghton Library, Harvard University/);
   assert.match(find(petreius, "img").getAttribute("alt"), /Tabula Smaragdina/);
 });
 
@@ -124,7 +125,7 @@ test("open moves focus in, Tab is trapped, Escape closes and returns focus", () 
   panel.open(opener);
   assert.equal(panel.element.hasAttribute("hidden"), false);
   const close = find(panel.element, "button");
-  assert.equal(document.activeElement, close);
+  assert.equal(document.activeElement, find(panel.element, "h2[id=credits-heading]"), "focus lands on the dialog heading");
 
   const focusables = [close, ...findAll(panel.element, "a[href]")];
   const last = focusables.at(-1);

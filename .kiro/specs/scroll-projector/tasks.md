@@ -198,3 +198,44 @@ the repo: tests live in `test/` (node --test default), styles in `styles/`, proj
 - Tasks 1.*, 9.* and 12.2 are visual/behavioral and were verified manually in a real browser, not by
   `node --test`.
 - The sibling `lumina-guide` spec owns everything rendered inside `#lumina-mount`.
+
+## QC pass 1 fixes
+
+Source: `docs/qc-report.md` (independent judge, pass 1), Design and rights defects. Each item has tests in
+`test/qc-pass1-path-focus.test.mjs` or `test/khunrath-rights.test.mjs`.
+
+- [x] 13. One clear path
+  - [x] 13.1 "Begin with passage 1" is the single primary action on first load: a larger gold button in the
+        intro (`#path`, first tab stop after Credits) with the one-line cue "1 Choose a passage, 2 LUMINA
+        explains, 3 Examine the 1541 page" beneath it (`pathBlock` in `render.mjs`, `PATH_CUE` in `view-models.mjs`)
+  - [x] 13.2 Until a passage is selected, the toolbar actions (Reveal, Examine, Compare), zoom, Deep study and
+        the LUMINA truth-note picks are visually demoted by `body[data-selection="none"]` rules (flat, smaller,
+        muted text at AA contrast). Nothing is hidden or disabled, so all stay keyboard reachable
+  - [x] 13.3 After selection the Begin button and cue give way to a three-step progress cue
+        (`pathViewModel`: done / current / todo, `aria-current="step"`, "(done)" and "(you are here)" for
+        screen readers)
+- [x] 14. Focus and live regions
+  - [x] 14.1 Reveal, examine, compare and Deep study move focus to the new view's heading
+        (`#view-heading`, `tabindex="-1"`); the credits dialog moves focus to its own heading
+        (`#credits-heading`, `tabindex="-1"`) on open and returns it to the Credits button on close
+        (standard modal pattern, so the opener, not the previous view's heading, receives focus on close)
+  - [x] 14.2 Only short lines reach the polite status region (`announcement`, `modeAnnouncement`):
+        "Passage 3 revealed", "Passage 3 examined", "Comparison projected", "Deep study on", "Credits closed".
+        The credits dialog announces "Credits opened" from a status line inside the dialog
+  - [x] 14.3 `aria-live` removed from `#stage` and from the LUMINA body; LUMINA is no longer a live region
+        (`ariaLive: "off"` in the render model). The only live regions are the status line, the zoom
+        output and the credits dialog's status line
+- [x] 15. Mobile 375px
+  - [x] 15.1 "Jump to LUMINA" link (`#jump-lumina`) appears under the status line once a passage is selected,
+        below the 1100px two-column breakpoint; it focuses LUMINA's name
+  - [x] 15.2 Checked in headless Chrome at 375x812 for idle, Begin, examine, jump, compare form and credits:
+        `scrollWidth` equals `clientWidth` in every state and no element extends past the viewport. The
+        toolbar wraps into rows. Not covered: a real screen-reader pass and a real touch device
+- [x] 16. Khunrath rights wording
+  - [x] 16.1 `data/rights-allowlist.json` row, `IMAGES` in `scripts/build-data.mjs` and the rebuilt
+        `data/tablet.json` read "Public domain in the United States (per Houghton Library, via Wikimedia
+        Commons)" with the citation "Typ 620.09.482, Houghton Library, Harvard University"; README table
+        updated; allow-list parity with `.kiro/steering/rights-allowlist.md` still passes
+  - [x] 16.2 Existing tests that pinned the old wording (`models-unit`, `panels-unit`, `tablet-data`, and the
+        credits-dialog focus test) updated to the new behaviour
+- [x] 17. `node --test` (240 tests) and `node scripts/validate.mjs` pass
