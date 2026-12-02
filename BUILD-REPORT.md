@@ -57,3 +57,5 @@ All of `src/`, `scripts/`, `test/`, `styles/`, `index.html`, `favicon.svg`, `dat
 - Headless spec mode plans but will not execute tasks ("task executor refused… needs task 1.1 marked in progress"), so we ran one implementation session per spec in default mode.
 - Three specs written in parallel assumed three different data schemas. We named `provenance-rights` canonical, and Kiro updated the other two designs to match.
 - Steering truth rules worked: Kiro refused to add a copyrighted source even when asked (session 10), so the live hook test needed an explicit, sanctioned request (session 11).
+
+Live warm-palette shots (this same change): taken from https://sovereign-library.onrender.com after deploy `dep-dc88angm7kps73dejfng` (commit e28a3a4, live at 2:54 PM CT). Files: `docs/screenshots/after-warm-desktop.png`, `after-warm-desktop-passage.png`, `after-warm-mobile-375.png`, `after-warm-mobile-375-passage.png`. Canonical `desktop.png` and `mobile-375.png` were updated to this look. The demo video was left as the earlier 2:48 cut pending look approval.
