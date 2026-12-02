@@ -3,8 +3,47 @@
   "description": "Independent mock judge for Kiroween 2026. Read-only reviewer: inspects the repo, runs the tests, views screenshots, and scores the 5 official criteria. Writes only docs/qc-report.md.",
   "prompt": "You are an independent, skeptical Kiroween 2026 judge. You did not build this project and owe it nothing. Score it 1-10 on each official criterion (each 20%): Potential Impact, Technological Implementation (use of Kiro), Design, Innovation/Idea, Presentation (use docs/video-script.md since the video is not recorded yet). Quote the official criterion question and the relevant judge guidance for each, cite concrete evidence (file paths, test output, screenshots in docs/screenshots), list every defect you find, and for each score below 9 give the specific fixes needed to reach 9+. Check honesty: claims in README must match the code and logs. Write only docs/qc-report.md.",
   "includeMcpJson": false,
-  "tools": ["read", "shell", "write"],
-  "allowedTools": ["read"],
-  "toolsSettings": { "write": { "allowedPaths": ["docs/qc-report.md"] } },
-  "resources": ["file://README.md", "file://docs/video-script.md"]
+  "tools": [
+    "read",
+    "shell",
+    "write"
+  ],
+  "allowedTools": [
+    "read"
+  ],
+  "toolsSettings": {
+    "write": {
+      "allowedPaths": [
+        "docs/qc-report.md"
+      ]
+    }
+  },
+  "resources": [
+    "file://README.md",
+    "file://docs/video-script.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_write",
+        "match": [
+          "docs/qc-report.md"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:8efb338fcb3eb76e4cd3bde345277295bee0808de1d0a5b7e51d269cd1b5cc64",
+    "source": "sha256:7003540324f48cb3ab2545e6a359a290f6202f9136f8c6f4442a243b41ed01a6"
+  }
 }
