@@ -2,7 +2,9 @@
 
 Verifier: Sovereign Library source verifier. Scope: `research/sources.md` against the sources named below. Nothing else was edited.
 
-## Summary (current after Pass 2)
+## Summary (current as of Dec 2, 2026, after Pass 2 and the QC-driven fixes; history is in the appendix)
+
+Status of earlier follow-ups: the Petreius caption, the "ZB Zürich" credit and the Houghton citation/US-only wording are all fixed in `research/sources.md`, `data/rights-allowlist.json`, `data/tablet.json` and the app (see `test/source-wording.test.mjs`, `test/khunrath-rights.test.mjs`). Only the open limits listed under "Not verified" remain.
 
 **Verified**
 
@@ -113,9 +115,9 @@ Documented difference 9 (the phrase is in neither witness) is confirmed for the 
 - Description: "Engraved image of the "emerald tablet" from *Amphitheatrvm sapientiae aeternae, solivs verae*, 1609, by Heinrich Khunrath (1560-1605)." Date 1609. Current version uploaded 20 April 2020 by Catablogger (higher resolution).
 - Match to allowlist row `khunrath-1609` ("Public domain (Commons, Houghton Library)"): **partly matches**. The wording is "believes to be in the public domain of the United States", which is a US-only statement made by the holding library and is weaker than a plain "Public domain". The page also requests a credit. The app's image credit should carry the exact citation "Typ 620.09.482, Houghton Library, Harvard University". `sources.md` and the allowlist do not mention this credit request.
 
-## Follow-ups for the owner (still open from Pass 1)
+## Follow-ups for the owner (still open)
 
-1. Decide whether the app should print the Houghton citation string and describe the Khunrath rights as "believed public domain in the United States (Houghton Library)".
+1. ~~Houghton citation and US-only wording~~ Done: the app prints "Typ 620.09.482, Houghton Library, Harvard University" and the US-only wording.
 2. Optionally open the diplomatic transcription (`/text/ALCH00017/diplomatic`) to confirm "ffrench" and the above-the-line insertion of "(or process)".
 
 ---
@@ -259,7 +261,7 @@ These depend on tiny marks that I read at the supplied resolution. A second read
 5. Ink flaws in "mirabiles" (L20), "Trismegistus" (L21) and "Completū" (L22). I could read each word, but a sceptical reader should look at them.
 6. The faint lines of text above the heading and in the margins are show-through from the other side of the leaf. I did not read them and they are not part of this page.
 
-### Follow-ups for the owner (Pass 2)
+### Follow-ups for the owner (Pass 2; items 1 done, 2 to 5 optional and still open)
 
 1. ~~Reword the `sources.md` sentence about "Hortula-"~~ Done Dec 2, 2026: `sources.md`, the data and the app now say only that the foot carries the signature "Z" and the catchword "Hortula=".
 2. Add to the abbreviation list in `sources.md`: the ligatures œ and æ, the dropped accent in "à", "q̄" read as "quo", "qa" read as "quia", and "suauit'" read as "suaviter". Today the Latin layer silently relies on them.

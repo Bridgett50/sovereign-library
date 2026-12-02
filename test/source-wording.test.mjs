@@ -71,10 +71,10 @@ test("unverified catalogue details are labelled UNVERIFIED in sources.md and nev
   for (const f of userFacing()) assert.doesNotMatch(readRepoFile(f), /ffrench|Charles Angot|Angot|\b1672\b|Zetzner/, f);
 });
 
-test("source-verifier agent: write is declared, allowed and limited to the single verification log", () => {
+test("source-verifier agent: write is declared and allowed only through a path-limited rule on to the single verification log", () => {
   const a = JSON.parse(readRepoFile(".kiro/agents/source-verifier.json"));
   assert.ok(a.tools.includes("write"));
-  assert.ok(a.allowedTools.includes("write"), "write is explicitly allowed");
+  assert.ok(!a.allowedTools.includes("write"), "write is not blanket-allowed: only the path-limited fs_write rule allows it");
   assert.deepEqual(a.toolsSettings.write.allowedPaths, ["research/verification-log.md"]);
   const writeRules = a.permissions.rules.filter((r) => r.capability === "fs_write");
   assert.deepEqual(writeRules.map((r) => r.match), [["research/verification-log.md"]]);

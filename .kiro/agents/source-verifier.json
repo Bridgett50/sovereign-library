@@ -10,7 +10,6 @@
   ],
   "allowedTools": [
     "read",
-    "write",
     "@fetch"
   ],
   "toolsSettings": {
