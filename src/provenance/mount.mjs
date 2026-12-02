@@ -7,9 +7,20 @@ import { createProvenancePanel } from "./provenance-panel.mjs";
 import { createCreditsPanel } from "../credits/credits-panel.mjs";
 
 async function loadJson(url) {
-  const response = await fetch(url, { credentials: "same-origin" });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  return response.json();
+  // Hand fix (BUILD-REPORT.md): retry twice so a cold CDN edge or a flaky mobile network
+  // doesn't leave the scroll dark on first load.
+  let lastErr;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await fetch(url, { credentials: "same-origin" });
+      if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+      return await response.json();
+    } catch (err) {
+      lastErr = err;
+      if (attempt < 2) await new Promise((r) => setTimeout(r, 400 * (attempt + 1) ** 2));
+    }
+  }
+  throw lastErr;
 }
 
 // Shared loader for the whole page (scroll-projector uses it too), so every fetch stays here.
