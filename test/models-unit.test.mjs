@@ -53,7 +53,7 @@ test("the two seeded images carry their credit, rights and extra caption sentenc
   assert.equal(petreius.credit, "Wikimedia Commons, marked Public domain, source e-rara (ZB Zürich)");
   assert.equal(petreius.rightsStatus, "Public domain");
   assert.equal(petreius.role, "source-page");
-  assert.match(petreius.extraCaption, /ends with the start of a Hortulanus commentary/);
+  assert.match(petreius.extraCaption, /the start of a Hortulanus commentary/);
   assert.match(petreius.extraCaption, /does not use/);
   assert.equal(petreius.source.id, "petreius-1541");
   assert.equal(petreius.source.whereVerified, allow.sources[0].whereVerified);

@@ -985,7 +985,7 @@
         {
           "id": "p13-tn-7",
           "kind": "Translation note",
-          "text": "Newton's English adds his own parenthesis \"(or process)\" (inserted above the line in the manuscript) — the only place he offers two words for one.",
+          "text": "Newton's English adds his own parenthesis \"(or process)\" (compare passage 7, \"force or power\"). The diplomatic transcription marks it as an insertion (‸).",
           "sourceIds": [
             "newton-keynes-28"
           ]
@@ -1201,7 +1201,7 @@
       "credit": "Wikimedia Commons, marked Public domain, source e-rara (ZB Zürich)",
       "rightsStatus": "Public domain",
       "role": "source-page",
-      "extraCaption": "The page ends with the start of a Hortulanus commentary (headed \"Hortula-\"), which this build does not use."
+      "extraCaption": "At the foot of the page stands the word \"Hortula=\", the start of a Hortulanus commentary, which this build does not use."
     },
     {
       "id": "khunrath-engraving-1609",

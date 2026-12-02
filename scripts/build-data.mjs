@@ -74,7 +74,7 @@ export const IMAGES = [
     rightsStatus: "Public domain",
     role: "source-page",
     extraCaption:
-      "The page ends with the start of a Hortulanus commentary (headed \"Hortula-\"), which this build does not use.",
+      "At the foot of the page stands the word \"Hortula=\", the start of a Hortulanus commentary, which this build does not use.",
   },
   {
     id: "khunrath-engraving-1609",

@@ -8,8 +8,8 @@ permitted source of facts for the app. If a fact is not here, the app must not s
   (Nuremberg: Johannes Petreius, 1541), p. 363. Page image: `assets/sources/tabula-smaragdina-petreius-1541.jpg`
   (Wikimedia Commons, Public domain; source e-rara / ZB Zürich). The page heading says the translator is unknown
   ("Incerto interprete"). The page opens with a preface: "Verba secretorum Hermetis, quae scripta erant in tabula
-  Smaragdi, inter manus eius inventa, in obscuro antro, in quo humatum corpus eius repertum est." The page ends
-  with the start of a commentary headed "Hortula-" (Hortulanus), which this build does not use.
+  Smaragdi, inter manus eius inventa, in obscuro antro, in quo humatum corpus eius repertum est." At the foot of the page
+  stands the word "Hortula=" (the start of the next text, a Hortulanus commentary, which this build does not use).
   Our Latin layer is a transcription of this page made Dec 2, 2026: printer's abbreviations expanded
   (e.g. "Verū"→"Verum", "q̄"→"quae/quod", "oēs"→"omnes", "&"→"et", long s→s, u/v normalized to modern v where
   consonantal). Passage division into 15 is ours (Newton runs passages 4–5 together as one sentence).
@@ -39,8 +39,7 @@ permitted source of facts for the app. If a fact is not here, the app must not s
 5. Passage 7: both read "Vis" (force/power); Newton's English doubles it: "Its force or power".
 6. Passage 11: 1541 "Hic est ... quia vincet"; Newton's Latin "Haec est enim ... Nam vincet"; Newton's English
    compresses it to "Its force is above all force."
-7. Passage 13: Newton's English adds his own parenthesis "(or process)" (inserted above the line in the
-   manuscript) — the only place he offers two words for one.
+7. Passage 13: Newton's English adds his own parenthesis "(or process)" (compare passage 7, "force or power"). The diplomatic transcription marks it as an insertion (‸).
 8. Passage 15: 1541 "de operatione Solis" ("the operation of the Sun"); Newton's Latin "de opere solari" ("the
    solar work").
 9. "As above, so below" — this popular phrase does not occur in either witness; passage 2 says what is below is
