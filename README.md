@@ -6,7 +6,7 @@ Long before screens, the scroll was how knowledge travelled. This project brings
 the **Emerald Tablet** (*Tabula Smaragdina*) as a living parchment scroll in a night-time library, with a working
 **holographic projector** and **LUMINA**, a ghost guide who always tells you which part is fact and which part is legend.
 
-**Live app:** https://sovereign-library.onrender.com  ·  **Repo:** https://github.com/Bridgett50/sovereign-library  ·  **Demo video:** [docs/demo/sovereign-library-demo.mp4](docs/demo/sovereign-library-demo.mp4) (2:49, captioned, no audio; YouTube link added at submission)  ·  **License:** MIT
+**Live app:** https://sovereign-library.onrender.com  ·  **Repo:** https://github.com/Bridgett50/sovereign-library  ·  **Demo video:** [docs/demo/sovereign-library-demo.mp4](docs/demo/sovereign-library-demo.mp4) (2:48, captioned, no audio; YouTube link added at submission)  ·  **License:** MIT
 
 **Who it's for:** curious everyday readers who have met the Emerald Tablet only as a quote ("as above, so below") and want to see what the old texts actually say, plus students and researchers who need the witnesses side by side with sources. **The problem:** ancient texts circulate online as unsourced fragments, with legend and fact blurred together.
 

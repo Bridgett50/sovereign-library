@@ -19,11 +19,11 @@ The delivered MP4 is captions-only, with no narration or music.
 
 Recording checklist: hard refresh before recording; reduced-motion OFF; zoom browser 110%; hide bookmarks bar; terminal pre-typed commands run via history (no live typing on camera).
 
-## As delivered (final cut, 2:49, captions only)
-The MP4 was re-recorded on Dec 2, 2026 (after QC pass 3) from the live site, so it shows the current build.
+## As delivered (final cut, 2:48, captions only)
+The MP4 was re-recorded on Dec 2, 2026 (after the papyrus-room restyle went live) from https://sovereign-library.onrender.com, so it shows the brass lantern, papyrus scroll and limestone-room night look. Same tools as before (`docs/demo/tools/`). Captions only, no narration or music.
 | Segment | What is on screen |
 |---|---|
 | 0:00-1:15 | Live app: Begin, projector reveal, select passage 3, Enlarge, Examine (1541 page), LUMINA, the *meditatione* / "mediation" and "as above, so below" truth notes, Compare, Deep study |
 | 1:15-1:40 | New: open `#passage-3` directly, Copy link, Examine, Chicago/MLA citation block, Copy citation (with the clipboard-blocked fallback box) |
-| 1:40-2:49 | Kiro on screen: spec card (4 specs), the cite-and-link spec card, steering, hook refusal, custom agent + MCP, verification log, 318 tests passing, end card with live URL, repo and MIT |
+| 1:40-2:48 | Kiro on screen: spec card (5 specs), the cite-and-link spec card, the papyrus-room-restyle spec card, steering, hook refusal, custom agent + MCP, verification log, 373 tests passing, end card with live URL, repo and MIT |
 Tools used to record and assemble it are in `docs/demo/tools/`.
