@@ -50,11 +50,11 @@ test("passage 6 carries the telesmi/perfectionis Translation note with both sour
 
 test("the two seeded images carry their credit, rights and extra caption sentences", () => {
   const [petreius, khunrath] = getCredits(tablet, allow);
-  assert.equal(petreius.credit, "Wikimedia Commons, marked Public domain, source e-rara (ZB Zürich)");
+  assert.equal(petreius.credit, "Wikimedia Commons, marked Public domain, source e-rara (the Commons page does not name the holding library)");
   assert.equal(petreius.rightsStatus, "Public domain");
   assert.equal(petreius.role, "source-page");
-  assert.match(petreius.extraCaption, /the start of a Hortulanus commentary/);
-  assert.match(petreius.extraCaption, /does not use/);
+  assert.match(petreius.extraCaption, /signature "Z" and the catchword "Hortula="/);
+  assert.match(petreius.extraCaption, /does not use the following text/);
   assert.equal(petreius.source.id, "petreius-1541");
   assert.equal(petreius.source.whereVerified, allow.sources[0].whereVerified);
   assert.match(khunrath.credit, /Typ 620\.09\.482, Houghton Library, Harvard University/);

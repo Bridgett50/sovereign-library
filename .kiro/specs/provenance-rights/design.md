@@ -372,10 +372,10 @@ re-typing it.
       "file": "assets/sources/tabula-smaragdina-petreius-1541.jpg",
       "title": "Tabula Smaragdina, De Alchemia (1541), p. 363",
       "sourceId": "petreius-1541",
-      "credit": "Wikimedia Commons, marked Public domain, source e-rara (ZB Zürich)",
+      "credit": "Wikimedia Commons, marked Public domain, source e-rara (the Commons page does not name the holding library)",
       "rightsStatus": "Public domain",
       "role": "source-page",
-      "extraCaption": "The page ends with the start of a Hortulanus commentary, not used in this build."
+      "extraCaption": "The foot of the page carries the signature \"Z\" and the catchword \"Hortula=\". This build does not use the following text."
     },
     {
       "id": "khunrath-engraving-1609",

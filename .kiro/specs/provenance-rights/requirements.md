@@ -159,7 +159,7 @@ The user asked not to be questioned, so these assumptions were made. The design 
 2. THE Credits_Panel SHALL list every Image_Entry in Tablet_Data, with the credit and rights status of each.
 3. WHEN the Library_App displays an image anywhere in the UI, THE Library_App SHALL show that image's credit and rights status in a caption next to the image.
 4. THE Credits_Panel SHALL be reachable from the main page by keyboard, so that the credits are available at all times and not only after a passage is selected.
-5. WHEN the Credits_Panel shows the Petreius 1541 page, THE Credits_Panel SHALL state that the source is Wikimedia Commons, marked Public domain, from e-rara (ZB Zürich), and that the page ends with the start of a Hortulanus commentary that this build does not use.
+5. WHEN the Credits_Panel shows the Petreius 1541 page, THE Credits_Panel SHALL state that the source is Wikimedia Commons, marked Public domain, from e-rara (the Commons page does not name the holding library), and that the foot of the page carries the signature "Z" and the catchword "Hortula="; this build does not use the following text.
 6. WHEN the Credits_Panel shows the Khunrath 1609 engraving, THE Credits_Panel SHALL state that it is a context image only and that it is from Houghton Library.
 7. IF an Image_Entry lacks a `credit` or a `rightsStatus`, THEN THE Validator SHALL report a Violation.
 8. IF an image file fails to load, THEN THE Library_App SHALL show the message "The candle flickered and a page didn't load. Refresh and I'll relight it." in place of the image, and SHALL keep the image's credit text visible.

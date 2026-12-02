@@ -4,7 +4,9 @@ Rules: app on screen by 0:05. No spinners, no live typing, already loaded. On-sc
 Music: none, or a track Bridgett owns/has licensed (rules forbid unlicensed music). No third-party logos except Kiro as required.
 Narration: Bridgett's voice (or AI voice clearly disclosed). Recording: 1920x1080 browser at the live URL.
 
-| Time | Picture | Narration (spoken) | Caption |
+The delivered MP4 is captions-only, with no narration or music.
+
+| Time | Picture | Caption copy (burned in; the video has no audio) | Caption |
 |---|---|---|---|
 | 0:00–0:05 | Live app already open: library at night, the scroll unrolls, emerald projector glows. | "Long before screens, knowledge travelled on scrolls. Tonight, we bring one back to life." | The Sovereign Library: First Working Shelf |
 | 0:05–0:20 | Click passage II on the scroll. Projector beam lights; Reveal shows the hologram of the passage. | "The Emerald Tablet: fifteen short lines, printed in Nuremberg in 1541, and copied and translated by Isaac Newton himself. Pick a line and the projector lights it up." | Select → Reveal |

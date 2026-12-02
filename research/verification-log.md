@@ -31,13 +31,6 @@ Verifier: Sovereign Library source verifier. Scope: `research/sources.md` agains
 | Commons file page, Petreius 1541 | https://commons.wikimedia.org/wiki/File:Emerald_Tablet_Johannes_Petreius.jpg | Reached. |
 | Commons file page, Khunrath 1609 | https://commons.wikimedia.org/wiki/File:Houghton_Typ_620.09.482_Heinrich_Khunrath,_Amphitheatrvm_sapientiae_aeternae.jpg | Reached. |
 
-## Not verified
-
-_Pass 1 status. The first bullet is superseded by Pass 2 below; the Summary at the top is current._
-
-- The **petreius-1541 Latin layer** (all 15 passages). The Commons page is an image page and carries no transcription. I did not open or read the page image, so every "Latin (petreius-1541)" line in `sources.md` is unchecked. This also leaves the 1541 side of documented differences 1, 2, 3, 4, 6 and 8 unchecked.
-- The **modern rendering, plain sense and interpretation** lines. They are original-2026 and have no external source.
-
 ## Method and verdicts
 
 - MATCH: words, spelling, punctuation and capitalisation equal the source. Line breaks and double spaces in the web transcription were ignored.
@@ -120,11 +113,10 @@ Documented difference 9 (the phrase is in neither witness) is confirmed for the 
 - Description: "Engraved image of the "emerald tablet" from *Amphitheatrvm sapientiae aeternae, solivs verae*, 1609, by Heinrich Khunrath (1560-1605)." Date 1609. Current version uploaded 20 April 2020 by Catablogger (higher resolution).
 - Match to allowlist row `khunrath-1609` ("Public domain (Commons, Houghton Library)"): **partly matches**. The wording is "believes to be in the public domain of the United States", which is a US-only statement made by the holding library and is weaker than a plain "Public domain". The page also requests a credit. The app's image credit should carry the exact citation "Typ 620.09.482, Houghton Library, Harvard University". `sources.md` and the allowlist do not mention this credit request.
 
-## Follow-ups for the owner
+## Follow-ups for the owner (still open from Pass 1)
 
-1. Read the 1541 page image (or e-rara) to verify the Petreius Latin layer. Until then, documented differences 1, 2, 3, 4, 6, 8 and 9 are half-verified. _(Done in Pass 2.)_
-2. Decide whether the app should print the Houghton citation string and describe the Khunrath rights as "believed public domain in the United States (Houghton Library)".
-3. Optionally open the diplomatic transcription (`/text/ALCH00017/diplomatic`) to confirm "ffrench" and the above-the-line insertion of "(or process)".
+1. Decide whether the app should print the Houghton citation string and describe the Khunrath rights as "believed public domain in the United States (Houghton Library)".
+2. Optionally open the diplomatic transcription (`/text/ALCH00017/diplomatic`) to confirm "ffrench" and the above-the-line insertion of "(or process)".
 
 ---
 
@@ -274,3 +266,20 @@ These depend on tiny marks that I read at the supplied resolution. A second read
 3. Decide whether the 1541 Latin layer should keep the page's full stop and capital in passage 3 ("unius. Sic") or keep the project's colon. The words are the same. Either choice is fine if the choice is stated.
 4. Settle the six least-certain readings above against the e-rara scan if an exact transcription is going to be cited as a source for scholars.
 5. Compare the local JPEG with the Commons file (for example by hash) if the app is going to claim the two are the same image.
+
+---
+
+## Appendix: superseded pass-1 notes (kept for history)
+
+These notes are kept as written in Pass 1. Pass 2 above superseded them. Do not quote them as current; the Summary at the top is current.
+
+### Pass 1 "Not verified" section
+
+_Pass 1 status. The first bullet is superseded by Pass 2 below; the Summary at the top is current._
+
+- The **petreius-1541 Latin layer** (all 15 passages). The Commons page is an image page and carries no transcription. I did not open or read the page image, so every "Latin (petreius-1541)" line in `sources.md` is unchecked. This also leaves the 1541 side of documented differences 1, 2, 3, 4, 6 and 8 unchecked.
+- The **modern rendering, plain sense and interpretation** lines. They are original-2026 and have no external source.
+
+### Pass 1 follow-up completed by Pass 2
+
+1. Read the 1541 page image (or e-rara) to verify the Petreius Latin layer. Until then, documented differences 1, 2, 3, 4, 6, 8 and 9 are half-verified. _(Done in Pass 2.)_

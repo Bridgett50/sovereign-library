@@ -89,7 +89,7 @@ See [BUILD-REPORT.md](BUILD-REPORT.md) for exactly what Kiro wrote and what a hu
 Only allow-listed public-domain sources are used, and the validator and hook enforce it.
 | Source | Rights | Credit |
 |---|---|---|
-| *Tabula Smaragdina*, *De Alchemia* (Nuremberg: Petreius, 1541), p. 363 | Public domain | Wikimedia Commons, source e-rara / ZB Zürich |
+| *Tabula Smaragdina*, *De Alchemia* (Nuremberg: Petreius, 1541), p. 363 | Public domain | Wikimedia Commons, marked Public domain, source e-rara (the Commons page does not name the holding library) |
 | Isaac Newton, Keynes MS 28 (English f. 2r–v; Latin f. 6r) | Public domain text | Transcription: *The Chymistry of Isaac Newton*, ed. W. R. Newman, Indiana University (2010), http://purl.dlib.indiana.edu/iudl/newton/ALCH00017 |
 | Heinrich Khunrath, *Amphitheatrum sapientiae aeternae* (1609), engraving | Public domain in the United States (per Houghton Library, via Wikimedia Commons) | Typ 620.09.482, Houghton Library, Harvard University |
 | Modern rendering, plain-sense lines, interpretations, code | Ours (MIT) | This project |

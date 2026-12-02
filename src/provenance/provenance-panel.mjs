@@ -78,7 +78,7 @@ export function createProvenancePanel(container, data = null, { citationBlock } 
   let tabletData = data ? data.tabletData : null;
   let allowList = data ? data.allowList : null;
   const heading = el("h2", { attrs: { id: "provenance-heading" }, text: "Provenance" });
-  const body = el("div", { attrs: { class: "provenance-body", "aria-live": "polite" } });
+  const body = el("div", { attrs: { class: "provenance-body" } });
   const element = el("section", { attrs: { class: "provenance-panel", "aria-labelledby": "provenance-heading" } }, [heading, body]);
   if (container) container.appendChild(element);
 

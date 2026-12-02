@@ -201,7 +201,7 @@ the repo: tests live in `test/` (node --test default), styles in `styles/`, proj
 
 ## QC pass 1 fixes
 
-Source: `docs/qc-report.md` (independent judge, pass 1), Design and rights defects. Each item has tests in
+Source: `docs/qc-report-pass1.md` (independent judge, pass 1), Design and rights defects. Each item has tests in
 `test/qc-pass1-path-focus.test.mjs` or `test/khunrath-rights.test.mjs`.
 
 - [x] 13. One clear path

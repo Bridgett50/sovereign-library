@@ -208,9 +208,10 @@ uses `node --test` with zero dependencies, per `tech.md`.
 
 ## Notes
 
-- The 1541 side of the two truth notes: `research/verification-log.md` records that the verifier did not read the
+- The 1541 side of the two truth notes: the verifier's first pass in `research/verification-log.md` did not read the
   1541 page image, so the 1541 half of differences 2 and 9 was "half-verified" there. On the implementation pass the
   page image (`assets/sources/tabula-smaragdina-petreius-1541.jpg`, p. 363) was read directly: it prints
   "meditatione unius" (abbreviated "meditatiōe") and "Quod est inferius, est sicut qd est superius", with no "as
-  above, so below". The verification log itself has not been updated.
+  above, so below". The verification log now has a pass-2 section that records the same reading of the page image,
+  and its Summary confirms differences 1 to 6, 8 and 9 on both sides.
 - Tasks marked "property test" use the seeded `repeat()` helper; re-run a failure with `TEST_SEED=<seed> node --test`.

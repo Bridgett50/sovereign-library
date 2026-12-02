@@ -1,4 +1,4 @@
-# Accessibility audit (Dec 2, 2026, 12:05 PM CT)
+# Scripted accessibility audit (Dec 2, 2026, 12:05 PM CT)
 
 Method: scripted headless Chrome (Chrome DevTools Protocol) against the local build, at 1440x900 and 375x812. Tool: `tools/shoot.mjs` in the project workspace (not part of the app). Results:
 
@@ -12,8 +12,10 @@ Method: scripted headless Chrome (Chrome DevTools Protocol) against the local bu
 | Focus after Examine | heading "Examine passage 3"; status "Passage 3 examined" |
 | Focus after Compare | first control of the compare form (radio "Two layers of the selected passage") |
 | Focus after Credits | dialog heading "Image credits" |
-| Live regions | one short polite status line; the LUMINA answer is not one big live region |
+| Live regions | one short polite status line (plus the zoom output); neither the LUMINA answer nor the provenance panel body is a live region |
 | 375 px layout | controls wrap, no horizontal clipping, "Jump to LUMINA" link after selection |
 | Reduced motion | `prefers-reduced-motion` disables the unroll and beam animations (tested in `test/projector-page.test.mjs`) |
+
+**Fix after this audit:** the provenance panel body (`.provenance-body`) had `aria-live="polite"`, which made a second large live region that this audit had not mentioned. It is removed. The view is announced by the short status line and the focus move to the view heading; a unit test checks that the provenance body carries no `aria-live`. This fix is covered by the scripted tests only, not by a screen-reader run.
 
 **Not done (stated plainly):** no session with a real screen reader (NVDA, JAWS or VoiceOver) and no test with disabled users. Those are the next accessibility step.

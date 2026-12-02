@@ -6,10 +6,10 @@ permitted source of facts for the app. If a fact is not here, the app must not s
 ## Witnesses
 - **petreius-1541** — *Tabula Smaragdina Hermetis Trismegisti ... Incerto interprete*, in *De Alchemia*
   (Nuremberg: Johannes Petreius, 1541), p. 363. Page image: `assets/sources/tabula-smaragdina-petreius-1541.jpg`
-  (Wikimedia Commons, Public domain; source e-rara / ZB Zürich). The page heading says the translator is unknown
+  (Wikimedia Commons, marked Public domain, source e-rara; the Commons page does not name the holding library). The page heading says the translator is unknown
   ("Incerto interprete"). The page opens with a preface: "Verba secretorum Hermetis, quae scripta erant in tabula
-  Smaragdi, inter manus eius inventa, in obscuro antro, in quo humatum corpus eius repertum est." At the foot of the page
-  stands the word "Hortula=" (the start of the next text, a Hortulanus commentary, which this build does not use).
+  Smaragdi, inter manus eius inventa, in obscuro antro, in quo humatum corpus eius repertum est." The foot of the
+  page carries the signature "Z" and the catchword "Hortula="; this build does not use the following text.
   Our Latin layer is a transcription of this page made Dec 2, 2026: printer's abbreviations expanded
   (e.g. "Verū"→"Verum", "q̄"→"quae/quod", "oēs"→"omnes", "&"→"et", long s→s, u/v normalized to modern v where
   consonantal). Passage division into 15 is ours (Newton runs passages 4–5 together as one sentence).
@@ -18,8 +18,11 @@ permitted source of facts for the app. If a fact is not here, the app must not s
   headed "Hermetis Trismegisti Opera Chemica. Tabula Smaragdina", followed by his Latin "Commentarium".
   Transcription: The Chymistry of Isaac Newton, ed. William R. Newman, transcriber John A. Johnson, Indiana
   University, June 2010, normalized text, http://purl.dlib.indiana.edu/iudl/newton/ALCH00017 .
-  The catalogue notes Newton's English is followed by references to the "ffrench Bibliotheque" (Bibliothèque des
-  philosophes chymiques, Paris: Charles Angot, 1672) and Zetzner's Theatrum Chemicum.
+  UNVERIFIED, not used in the app: the catalogue note that Newton's English is followed by references to the
+  "ffrench Bibliotheque" (Bibliothèque des philosophes chymiques, Paris: Charles Angot, 1672) and Zetzner's
+  Theatrum Chemicum. The page read in verification (research/verification-log.md) shows "See the French
+  Bibliotheque. Theatrum Chemicum vol. 6. p.715."; the spelling "ffrench" and the details "Charles Angot", "1672" and
+  "Zetzner" were not found there.
 - **khunrath-1609** — engraving of the Emerald Tablet in Heinrich Khunrath, *Amphitheatrum sapientiae aeternae*
   (1609), Houghton Library Typ 620.09.482. Context image only: `assets/sources/khunrath-amphitheatrum-1609.jpg`.
 - **original-2026** — the modern rendering below was written for this project on Nov 6, 2026 (earlier

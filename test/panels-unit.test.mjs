@@ -88,9 +88,9 @@ function credits() {
 test("credits captions: Petreius and Khunrath sentences", () => {
   const { panel } = credits();
   const [petreius, khunrath] = findAll(panel.element, "figure");
-  assert.match(petreius.textContent, /Wikimedia Commons, marked Public domain, source e-rara \(ZB Zürich\)/);
-  assert.match(petreius.textContent, /Hortulanus commentary/);
-  assert.match(petreius.textContent, /does not use/);
+  assert.match(petreius.textContent, /Wikimedia Commons, marked Public domain, source e-rara \(the Commons page does not name the holding library\)/);
+  assert.match(petreius.textContent, /signature "Z" and the catchword "Hortula="/);
+  assert.match(petreius.textContent, /does not use the following text/);
   assert.match(khunrath.textContent, /Context image only/);
   assert.match(khunrath.textContent, /Houghton Library/);
   assert.match(khunrath.textContent, /Public domain in the United States \(per Houghton Library, via Wikimedia Commons\)/);
@@ -186,4 +186,13 @@ test("mountProvenance shows the offline ghost message when a fetch fails", async
   } finally {
     globalThis.fetch = realFetch;
   }
+});
+
+test("the provenance body is not a live region (the short status line and focus move announce the view)", () => {
+  const { host, panel } = provenance();
+  const body = find(host, ".provenance-body");
+  assert.equal(body.hasAttribute("aria-live"), false);
+  panel.show(3);
+  assert.equal(body.hasAttribute("aria-live"), false);
+  assert.equal(findAll(host, "[aria-live]").length, 0);
 });
