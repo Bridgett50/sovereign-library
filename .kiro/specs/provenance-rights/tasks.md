@@ -30,23 +30,23 @@ Decisions made while planning that the implementer should keep:
 
 ## Tasks
 
-- [ ] 1. Allow-list data and shared constants
-  - [ ] 1.1 Create `data/rights-allowlist.json`
+- [x] 1. Allow-list data and shared constants
+  - [x] 1.1 Create `data/rights-allowlist.json`
     - Shape `{"version": 1, "sources": [{id, what, rights, whereVerified}]}` with the four Sources in
       Steering_Table order (`petreius-1541`, `newton-keynes-28`, `khunrath-1609`, `original-2026`).
     - Copy each `what`, `rights` and `whereVerified` cell from `.kiro/steering/rights-allowlist.md` verbatim,
       with Markdown emphasis markers removed and surrounding whitespace trimmed.
     - _Requirements: 1.1, 1.2, 1.3, 1.4_
 
-  - [ ] 1.2 Create `src/shared/ghost-messages.mjs` and `src/shared/dom.mjs`
+  - [x] 1.2 Create `src/shared/ghost-messages.mjs` and `src/shared/dom.mjs`
     - `ghost-messages.mjs` exports the four fixed LUMINA strings as `UNKNOWN_PASSAGE`, `GHOST_ERROR`,
       `EMPTY_COMPARE` and `OFFLINE_ASSET`, with the exact text from `lumina-voice.md`.
     - `dom.mjs` exports `el(tag, { attrs = {}, text } = {}, children = [])`. It sets attributes with
       `setAttribute` and text with `textContent` only. It never touches `innerHTML` or any HTML-parsing API.
     - _Requirements: 5.5, 7.8, 8.3, 13.3, 13.5_
 
-- [ ] 2. Data builder and `data/tablet.json`
-  - [ ] 2.1 Implement `scripts/build-data.mjs`
+- [x] 2. Data builder and `data/tablet.json`
+  - [x] 2.1 Implement `scripts/build-data.mjs`
     - Export pure `parseSourcesDoc(markdownText)` and `buildTabletData(parsed)`.
     - `parseSourcesDoc` reads each `### Passage N` section's four bullets (`Latin (petreius-1541)`,
       `Latin (newton-keynes-28, f. 6r)`, `English (newton-keynes-28, f. 2r–v, normalized)`,
@@ -62,39 +62,39 @@ Decisions made while planning that the implementer should keep:
       stderr when a section or line is missing. No network access.
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 3.1, 3.2, 4.1, 4.6, 7.5, 7.6_
 
-  - [ ] 2.2 Generate `data/tablet.json` from the real `research/sources.md`
+  - [x] 2.2 Generate `data/tablet.json` from the real `research/sources.md`
     - Run the builder CLI and commit the output. Confirm it holds 15 passages, four Layers each, and the two
       images, and that a second run is byte-identical.
     - _Requirements: 2.2, 2.3, 2.4, 2.5, 3.1_
 
-  - [ ]* 2.3 Write property test for sources.md extraction fidelity
+  - [x]* 2.3 Write property test for sources.md extraction fidelity
     - Create `test/fixtures/repeat.mjs` (a `repeat(100, fn)` helper with a printed seed) and
       `test/fixtures/gen-sources-md.mjs`. Put the test in `test/build-data-fidelity.test.mjs`.
     - **Property 3: Sources.md extraction fidelity**
     - **Validates: Requirements 2.2, 2.3, 2.4**
 
-  - [ ]* 2.4 Write property test for Data_Builder idempotence
+  - [x]* 2.4 Write property test for Data_Builder idempotence
     - In `test/build-data-idempotence.test.mjs`.
     - **Property 4: Data_Builder idempotence**
     - **Validates: Requirements 2.5**
 
-  - [ ]* 2.5 Write property test for missing-item reporting
+  - [x]* 2.5 Write property test for missing-item reporting
     - In `test/build-data-missing.test.mjs`. Remove a random passage section or Layer line and assert exit
       status 2 with the removed passage and/or Layer named on stderr.
     - **Property 5: Data_Builder reports the exact missing item**
     - **Validates: Requirements 2.6**
 
-  - [ ]* 2.6 Write unit tests for the real build
+  - [x]* 2.6 Write unit tests for the real build
     - In `test/build-data-real.test.mjs`. Build the real `research/sources.md` into a temp directory and assert
       15 passages, the literal locators (`p. 363`, `f. 6r`, `f. 2r–v`, `this project, 2026`), text equal to the
       source lines, the nine Documented/Translation notes, and three Interpretation notes per passage.
     - _Requirements: 2.2, 2.3, 2.4, 3.1, 4.1, 15.2_
 
-- [ ] 3. Checkpoint - Ensure all tests pass
+- [x] 3. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 4. Validator core and CLI
-  - [ ] 4.1 Implement the shared validator foundations
+- [x] 4. Validator core and CLI
+  - [x] 4.1 Implement the shared validator foundations
     - `scripts/checks/file-source.mjs`: `createFsSource(rootDir)` (reads only inside the root, rejects paths that
       escape after `..` and symlink resolution, no network) and `createOverlaySource(base, overrides)` (a `null`
       override means deleted).
@@ -104,14 +104,14 @@ Decisions made while planning that the implementer should keep:
       when there are no Violations.
     - _Requirements: 8.3, 8.6, 8.7, 8.8_
 
-  - [ ] 4.2 Implement `scripts/checks/allow-list.mjs`
+  - [x] 4.2 Implement `scripts/checks/allow-list.mjs`
     - Check the four fixed ids, the four string fields, no duplicate ids, and parity with the Steering_Table.
       Parse the table with a small purpose-built row splitter. Normalize cells by stripping Markdown emphasis
       markers and trimming whitespace. Skip the parity check if the Steering_Table file does not exist.
     - Report a Violation for a missing file, invalid JSON, or a missing field. Never throw.
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 8.5_
 
-  - [ ] 4.3 Implement `scripts/checks/tablet-schema.mjs`
+  - [x] 4.3 Implement `scripts/checks/tablet-schema.mjs`
     - Check shape and reference integrity: Layer and Image `sourceId` present and on the Allow_List; Layer
       `locator` present; Note `kind` is one of the three values with non-empty `text` and a non-empty
       `sourceIds`; Interpretation Notes cite `original-2026`; Image `credit` and `rightsStatus` present;
@@ -120,20 +120,20 @@ Decisions made while planning that the implementer should keep:
       checked. Missing or invalid JSON yields one Violation naming `data/tablet.json`.
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 4.1, 4.2, 4.3, 7.7, 9.6, 9.7, 9.8_
 
-  - [ ] 4.4 Implement `scripts/checks/source-rules.mjs`
+  - [x] 4.4 Implement `scripts/checks/source-rules.mjs`
     - Fixed Layer-key to source mapping (`latin1541`→`petreius-1541`, `newtonLatin` and
       `newtonEnglish`→`newton-keynes-28`, `modern`→`original-2026`). No Layer or Note may cite `khunrath-1609`.
       An Image citing `khunrath-1609` needs `role: "context"`. An Image citing `petreius-1541` needs
       `role: "source-page"`. An Image citing `original-2026` is accepted as original art.
     - _Requirements: 3.5, 3.6, 3.7, 3.8, 9.5_
 
-  - [ ] 4.5 Implement `scripts/checks/assets.mjs`
+  - [x] 4.5 Implement `scripts/checks/assets.mjs`
     - Every file under `assets/` is named by some `images[].file` and vice versa. No `file` is absolute,
       outside `assets/`, or contains a `..` segment. No duplicate image `id` or `file`. Report a Violation for
       any symbolic link under `assets/`.
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.9_
 
-  - [ ] 4.6 Implement `scripts/checks/index.mjs` and the `scripts/validate.mjs` CLI
+  - [x] 4.6 Implement `scripts/checks/index.mjs` and the `scripts/validate.mjs` CLI
     - `runAllChecks(fileSource)` loads the Allow_List and Tablet_Data once, treats an unreadable one as empty so
       the other checks still run, runs the four check modules in a fixed order, and returns `Violation[]`.
     - `scripts/validate.mjs` exports the same function for tests and has a thin CLI. It builds
@@ -142,81 +142,81 @@ Decisions made while planning that the implementer should keep:
     - Run the CLI against the real repo and confirm exit 0.
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.6, 8.7, 8.8, 9.6_
 
-  - [ ]* 4.7 Write property test for allow-list schema oracle equivalence
+  - [x]* 4.7 Write property test for allow-list schema oracle equivalence
     - In `test/allow-list-schema.test.mjs`, with an independent reference predicate.
     - **Property 1: Allow-list schema oracle equivalence**
     - **Validates: Requirements 1.1, 1.2, 1.4, 1.6**
 
-  - [ ]* 4.8 Write property test for allow-list text normalization
+  - [x]* 4.8 Write property test for allow-list text normalization
     - In `test/allow-list-normalize.test.mjs`.
     - **Property 2: Allow-list text normalization equivalence**
     - **Validates: Requirements 1.3**
 
-  - [ ]* 4.9 Write unit tests for allow-list parity
+  - [x]* 4.9 Write unit tests for allow-list parity
     - In `test/allow-list-parity.test.mjs`. The real file matches the Steering_Table. Add failing cases for an
       added Source, a removed Source and an edited cell. Add an absent Steering_Table case that skips parity.
       Use temp directories.
     - _Requirements: 1.3, 1.5, 1.6, 8.5, 15.3, 15.10_
 
-  - [ ]* 4.10 Write property test for tablet-data shape and reference integrity
+  - [x]* 4.10 Write property test for tablet-data shape and reference integrity
     - Create `test/fixtures/gen-tablet.mjs` (a clean-fixture generator, plus one-fault injection from the
       families listed in the design). Add a unit assertion that a clean fixture yields zero Violations. Put the
       test in `test/validator-schema.test.mjs`.
     - **Property 6: Tablet-data shape and reference-integrity oracle equivalence**
     - **Validates: Requirements 3.2, 3.3, 3.4, 4.1, 4.2, 7.7, 9.7**
 
-  - [ ]* 4.11 Write property test for the layer-to-source mapping
+  - [x]* 4.11 Write property test for the layer-to-source mapping
     - In `test/validator-layer-mapping.test.mjs`.
     - **Property 7: Layer-to-source mapping invariant**
     - **Validates: Requirements 3.5**
 
-  - [ ]* 4.12 Write property test for source-specific role constraints
+  - [x]* 4.12 Write property test for source-specific role constraints
     - In `test/validator-roles.test.mjs`.
     - **Property 8: Source-specific role constraints**
     - **Validates: Requirements 3.6, 3.7, 3.8**
 
-  - [ ]* 4.13 Write property test for Interpretation notes citing the modern source
+  - [x]* 4.13 Write property test for Interpretation notes citing the modern source
     - In `test/validator-interpretation.test.mjs`.
     - **Property 9: Interpretation notes must cite the modern source**
     - **Validates: Requirements 4.3**
 
-  - [ ]* 4.14 Write property test for asset and Image_Entry correspondence
+  - [x]* 4.14 Write property test for asset and Image_Entry correspondence
     - In `test/validator-assets-correspondence.test.mjs`, using temp directories.
     - **Property 21: Asset-file and Image_Entry correspondence**
     - **Validates: Requirements 9.1, 9.2, 9.4**
 
-  - [ ]* 4.15 Write property test for asset path containment
+  - [x]* 4.15 Write property test for asset path containment
     - In `test/validator-asset-paths.test.mjs`.
     - **Property 22: Asset paths cannot escape `assets/`**
     - **Validates: Requirements 9.3**
 
-  - [ ]* 4.16 Write property test that the Validator never throws
+  - [x]* 4.16 Write property test that the Validator never throws
     - In `test/validator-no-throw.test.mjs`.
     - **Property 23: The Validator never throws on malformed input**
     - **Validates: Requirements 9.8**
 
-  - [ ]* 4.17 Write property test for exit status tracking fixture validity
+  - [x]* 4.17 Write property test for exit status tracking fixture validity
     - In `test/validator-exit-status.test.mjs`. Spawn the CLI against temp-directory fixtures.
     - **Property 19: Validator exit status tracks fixture validity**
     - **Validates: Requirements 8.1, 8.2**
 
-  - [ ]* 4.18 Write property test for stderr structure
+  - [x]* 4.18 Write property test for stderr structure
     - In `test/validator-stderr-format.test.mjs`.
     - **Property 20: Stderr structure is Ghost_Error plus one line per violation**
     - **Validates: Requirements 8.3, 10.6**
 
-  - [ ]* 4.19 Write unit tests for the Validator on real and failing fixtures
+  - [x]* 4.19 Write unit tests for the Validator on real and failing fixtures
     - In `test/validator-unit.test.mjs`. Run the CLI on the real repo and assert exit 0. Add one failing
       fixture for each rule in Requirements 3, 4, 7 and 9, asserting exit 2 and the exact Ghost_Error as the
       first stderr line. Add a symlink-under-`assets/` fixture, a missing `tablet.json` fixture, and a
       missing-file Allow_List fixture.
     - _Requirements: 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 4.2, 4.3, 7.7, 8.1, 8.2, 8.3, 9.1, 9.2, 9.3, 9.4, 9.6, 9.9, 15.4, 15.5_
 
-- [ ] 5. Checkpoint - Ensure all tests pass
+- [x] 5. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 6. Hook scripts and Kiro hook files
-  - [ ] 6.1 Implement `scripts/hooks/guard-write.mjs`
+- [x] 6. Hook scripts and Kiro hook files
+  - [x] 6.1 Implement `scripts/hooks/guard-write.mjs`
     - Export `decide(payloadJsonText, rootDir) -> { exitCode, stderr }`. Empty or invalid JSON gives exit 1 with
       a diagnostic. A missing `tool_input.path` gives exit 0 with no output.
     - Resolve the path against the root with the same containment and symlink normalization as
@@ -230,12 +230,12 @@ Decisions made while planning that the implementer should keep:
       1 on an unexpected throw.
     - _Requirements: 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11_
 
-  - [ ] 6.2 Implement `scripts/hooks/run-tests.mjs`
+  - [x] 6.2 Implement `scripts/hooks/run-tests.mjs`
     - Spawn `node --test`, pass stdout and stderr through unchanged, exit with the child's exit code, and write
       no file. A top-level `try/catch` logs and exits 1.
     - _Requirements: 11.3, 11.4_
 
-  - [ ] 6.3 Create `.kiro/hooks/rights-guard.json` and `.kiro/hooks/run-tests.json`
+  - [x] 6.3 Create `.kiro/hooks/rights-guard.json` and `.kiro/hooks/run-tests.json`
     - `rights-guard.json`: one `PreToolUse` hook, `matcher` `^(fs_write|write)$`, command
       `node scripts/hooks/guard-write.mjs`, `timeout` 30, `enabled` true.
     - `run-tests.json`: a `PostToolUse` hook with the same `write` matcher and a `PostFileSave` hook with
@@ -245,49 +245,49 @@ Decisions made while planning that the implementer should keep:
       file is listed in `.gitignore` (edit `.gitignore` if it is).
     - _Requirements: 10.1, 11.1, 11.2, 12.1, 12.2, 12.3, 12.4, 12.5_
 
-  - [ ]* 6.4 Write property test for the Write_Guard allowing unrelated paths
+  - [x]* 6.4 Write property test for the Write_Guard allowing unrelated paths
     - In `test/write-guard-outside.test.mjs`.
     - **Property 24: Write_Guard allows anything outside `data/` and `assets/`**
     - **Validates: Requirements 10.2**
 
-  - [ ]* 6.5 Write property test for Write_Guard and Validator verdict equivalence
+  - [x]* 6.5 Write property test for Write_Guard and Validator verdict equivalence
     - In `test/write-guard-equivalence.test.mjs`.
     - **Property 25: Write_Guard verdicts match the Validator on the same overlay content**
     - **Validates: Requirements 10.3, 10.4**
 
-  - [ ]* 6.6 Write property test for the Write_Guard asset-write mapping check
+  - [x]* 6.6 Write property test for the Write_Guard asset-write mapping check
     - In `test/write-guard-assets.test.mjs`.
     - **Property 26: Write_Guard asset-write mapping check**
     - **Validates: Requirements 10.5**
 
-  - [ ]* 6.7 Write property test for Write_Guard path normalization
+  - [x]* 6.7 Write property test for Write_Guard path normalization
     - In `test/write-guard-paths.test.mjs`, including symlink spellings in temp directories.
     - **Property 27: Write_Guard path normalization is equivalence-preserving**
     - **Validates: Requirements 10.8**
 
-  - [ ]* 6.8 Write property test for unparsable stdin
+  - [x]* 6.8 Write property test for unparsable stdin
     - In `test/write-guard-stdin.test.mjs`.
     - **Property 28: Write_Guard treats unparsable stdin as exit 1**
     - **Validates: Requirements 10.9**
 
-  - [ ]* 6.9 Write unit tests for the eight Write_Guard scenarios
+  - [x]* 6.9 Write unit tests for the eight Write_Guard scenarios
     - In `test/write-guard-unit.test.mjs`, piping JSON to the real CLI with stdin. Cases: 0 for an unrelated
       path; 0 for a valid `tablet.json`; 2 for an unknown `sourceId`; 2 for a missing `sourceId`; 2 for an
       unmapped `assets/` path; 2 for an altered Allow_List; 1 for invalid JSON on stdin; 0 for a payload with
       no path. Assert the Ghost_Error is the first stderr line on every exit 2.
     - _Requirements: 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.9, 10.10, 15.6_
 
-  - [ ]* 6.10 Write unit tests for the hook files
+  - [x]* 6.10 Write unit tests for the hook files
     - In `test/hooks-format.test.mjs`. Valid JSON, `version` `v1`, non-empty `hooks`, required fields, valid
       `matcher` regexes, the `rights-guard.json` and `run-tests.json` entries, commands point to scripts that
       exist, no network or secret use in commands, and neither file is excluded by `.gitignore`.
     - _Requirements: 10.1, 11.1, 11.2, 12.1, 12.2, 12.3, 12.4, 12.5, 15.7_
 
-- [ ] 7. Checkpoint - Ensure all tests pass
+- [x] 7. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 8. Provenance and credits models
-  - [ ] 8.1 Implement `src/provenance/provenance-model.mjs`
+- [x] 8. Provenance and credits models
+  - [x] 8.1 Implement `src/provenance/provenance-model.mjs`
     - Export `getProvenance(tabletData, allowList, passageNumber)`. It is pure, reads only its two data
       arguments, and mutates nothing.
     - A valid passage returns one record per Layer with `layerKey`, display `label`, `sourceId`, `what`,
@@ -299,41 +299,41 @@ Decisions made while planning that the implementer should keep:
       ghost message. It never throws.
     - _Requirements: 4.7, 4.8, 4.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7_
 
-  - [ ] 8.2 Implement `src/credits/credits-model.mjs`
+  - [x] 8.2 Implement `src/credits/credits-model.mjs`
     - Export `getCredits(tabletData, allowList)`. It returns one record per `images[]` entry, in the same order,
       with `imageId`, `file`, `title`, `credit`, `rightsStatus`, `role`, `extraCaption`, and the resolved
       `source` (`id`, `what`, `rights`, `whereVerified`). Pure, no DOM.
     - _Requirements: 7.1, 7.5, 7.6, 13.3_
 
-  - [ ]* 8.3 Write property test for note source resolution
+  - [x]* 8.3 Write property test for note source resolution
     - In `test/provenance-model-notes.test.mjs`.
     - **Property 12: Provenance_Model notes resolve every cited source**
     - **Validates: Requirements 5.3**
 
-  - [ ]* 8.4 Write property test for modern-rendering disclosure
+  - [x]* 8.4 Write property test for modern-rendering disclosure
     - In `test/provenance-model-disclosure.test.mjs`.
     - **Property 13: Modern-rendering disclosure is attached exactly where expected**
     - **Validates: Requirements 5.4**
 
-  - [ ]* 8.5 Write property test for invalid passage numbers
+  - [x]* 8.5 Write property test for invalid passage numbers
     - In `test/provenance-model-invalid.test.mjs`. Include negatives, 0, 16, non-integers, strings, `null`,
       `undefined` and `NaN`.
     - **Property 14: Invalid passage numbers always produce the ghost message and no records**
     - **Validates: Requirements 5.5**
 
-  - [ ]* 8.6 Write property test for pure-function determinism
+  - [x]* 8.6 Write property test for pure-function determinism
     - In `test/determinism.test.mjs`. Cover `getProvenance`, `getCredits` and `runAllChecks`.
     - **Property 15: Pure-function determinism**
     - **Validates: Requirements 5.6, 8.8**
 
-  - [ ]* 8.7 Write unit tests for the models
+  - [x]* 8.7 Write unit tests for the models
     - In `test/models-unit.test.mjs`, without a DOM. Cover the fixed label text, the disclosure text, the
       unknown-passage message, and the two seeded images' credit, rights and extra caption sentences. The real
       `getProvenance` result for each of passages 1 to 15 has four records.
     - _Requirements: 4.7, 4.8, 4.9, 5.1, 5.2, 5.4, 5.5, 7.1, 7.5, 7.6, 15.8_
 
-- [ ] 9. Provenance and Credits panels
-  - [ ] 9.1 Implement `src/provenance/provenance-panel.mjs`
+- [x] 9. Provenance and Credits panels
+  - [x] 9.1 Implement `src/provenance/provenance-panel.mjs`
     - Export `createProvenancePanel(container)` returning `{ show(passageNumber, { deepStudy }), showEmptyPrompt(),
       element }`. Also export the helpers `renderLayerEntry(record)` and `renderNote(note)`, so tests can
       call them directly.
@@ -349,7 +349,7 @@ Decisions made while planning that the implementer should keep:
       the unknown-passage ghost message.
     - _Requirements: 4.4, 4.5, 4.6, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 13.3, 13.5, 14.2, 14.4_
 
-  - [ ] 9.2 Implement `src/credits/credits-panel.mjs`
+  - [x] 9.2 Implement `src/credits/credits-panel.mjs`
     - Export `createCreditsPanel(tabletData, allowList)` returning `{ open(returnFocusEl), close(), element }`,
       a hidden-until-opened dialog-style panel with an accessible name and a close button.
     - Each Image_Entry renders as a `<figure>` with an `<img>` whose `alt` includes the image `title` and the
@@ -360,48 +360,48 @@ Decisions made while planning that the implementer should keep:
     - Build with `el()` and `textContent` only.
     - _Requirements: 7.2, 7.3, 7.5, 7.6, 7.8, 7.9, 13.3, 13.5, 14.1, 14.2, 14.3, 14.8_
 
-  - [ ]* 9.3 Write property test for statement labels
+  - [x]* 9.3 Write property test for statement labels
     - Create `test/fixtures/fake-dom.mjs`, a minimal fake DOM (`createElement`, `setAttribute`, `textContent`,
       `appendChild`, a tree walker and a simple selector helper) installed on `globalThis.document`. Put the
       test in `test/panel-labels.test.mjs`.
     - **Property 10: Statement labels render as visible, assistive-tech-exposed text**
     - **Validates: Requirements 4.4, 6.2, 14.4**
 
-  - [ ]* 9.4 Write property test for provenance completeness and traceability
+  - [x]* 9.4 Write property test for provenance completeness and traceability
     - In `test/panel-provenance-completeness.test.mjs`. Cover both `getProvenance` records and the rendered
       `renderLayerEntry` text.
     - **Property 11: Provenance_Model record completeness and traceability**
     - **Validates: Requirements 5.1, 5.2, 6.1**
 
-  - [ ]* 9.5 Write property test for the deep-study layer set
+  - [x]* 9.5 Write property test for the deep-study layer set
     - In `test/panel-deep-study.test.mjs`.
     - **Property 16: Deep-study mode controls exactly the rendered layer set**
     - **Validates: Requirements 6.3**
 
-  - [ ]* 9.6 Write property test for `whereVerified` links
+  - [x]* 9.6 Write property test for `whereVerified` links
     - In `test/panel-links.test.mjs`.
     - **Property 17: whereVerified renders as a safe link only when URL-shaped**
     - **Validates: Requirements 6.4**
 
-  - [ ]* 9.7 Write property test for credits records and alt text
+  - [x]* 9.7 Write property test for credits records and alt text
     - In `test/credits-completeness.test.mjs`, with 0 to 20 generated images.
     - **Property 18: Credits_Model/Panel record completeness, traceability, and alt text**
     - **Validates: Requirements 7.1, 7.2, 7.3, 14.3**
 
-  - [ ]* 9.8 Write property test that data strings are never parsed as markup
+  - [x]* 9.8 Write property test that data strings are never parsed as markup
     - In `test/panel-no-markup.test.mjs`. Cover both panels with strings containing `<`, `>`, `&`, quotes and a
       literal `<script>` substring.
     - **Property 29: No data string is ever interpreted as markup**
     - **Validates: Requirements 13.5**
 
-  - [ ]* 9.9 Write unit tests for the panels
+  - [x]* 9.9 Write unit tests for the panels
     - In `test/panels-unit.test.mjs`. Cover the empty-state text, the "modern reading" marker, the offline
       asset message with the caption kept, the Petreius and Khunrath caption sentences, the heading and
       dialog accessible names, and focus movement on open and close.
     - _Requirements: 4.6, 6.5, 7.5, 7.6, 7.8, 14.1, 14.2, 14.8_
 
-- [ ] 10. Wire the panels into the page
-  - [ ] 10.1 Implement `src/provenance/mount.mjs`
+- [x] 10. Wire the panels into the page
+  - [x] 10.1 Implement `src/provenance/mount.mjs`
     - Export `mountProvenance({ provenanceHost, creditsButton, tabletUrl, allowListUrl })`. It fetches the two
       same-origin JSON files, creates both panels, shows the empty prompt, and opens the Credits panel from
       the button with the button as `returnFocusEl`.
@@ -409,7 +409,7 @@ Decisions made while planning that the implementer should keep:
       deep-study toggle. On a fetch failure, show the `OFFLINE_ASSET` ghost message in the host.
     - _Requirements: 6.7, 7.2, 7.4, 7.8_
 
-  - [ ] 10.2 Create `index.html` and `styles/provenance.css`
+  - [x] 10.2 Create `index.html` and `styles/provenance.css`
     - `index.html`: a minimal shell with a CSP `<meta>` (`default-src 'none'`; `script-src`, `style-src`,
       `img-src` and `connect-src` set to `'self'`; `base-uri 'none'`; `form-action 'none'`), a persistent
       "Credits" `<button>`, a `<section>` mount point for the Provenance panel, and a module script that calls
@@ -420,14 +420,14 @@ Decisions made while planning that the implementer should keep:
       animation.
     - _Requirements: 7.4, 13.1, 13.2, 14.1, 14.5, 14.6, 14.7_
 
-  - [ ]* 10.3 Write security and offline scan tests
+  - [x]* 10.3 Write security and offline scan tests
     - In `test/security-scan.test.mjs`. Scan the panel and model sources and `scripts/` for `innerHTML`,
       `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function`, secrets and network URL
       literals. Check `index.html` for the CSP directives and for any `http://`, `https://` or `//` resource
       URL.
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 15.9_
 
-- [ ] 11. Final checkpoint - Ensure all tests pass
+- [x] 11. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise. Confirm `node --test` finishes within 30 seconds
     and leaves the real `data/` and `assets/` files unchanged (Requirements 15.1, 15.10, 15.11).
 

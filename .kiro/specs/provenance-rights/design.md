@@ -220,7 +220,7 @@ containment/symlink normalization `createFsSource` uses (Requirement 10.8), and:
 
 * outside `data/` and `assets/` → `{ exitCode: 0, stderr: "" }` (10.2);
 * `data/tablet.json` → build `createOverlaySource(createFsSource(rootDir), Map([["data/tablet.json", tool_input.text]]))`,
-  call `runAllChecks`, map result to exit 2/0 (10.3);
+  call `runAllChecks`, drop `assets.missing-file` Violations (Assumption 7: the `images[]` entry is written before its file), map result to exit 2/0 (10.3);
 * `data/rights-allowlist.json` → same overlay approach, but only run `allow-list.mjs`'s check (10.4);
 * under `assets/` → read the on-disk `tablet.json` (unmodified — no overlay needed), confirm some `images[]`
   entry's `file` matches the written path and that entry's `sourceId` is allow-listed (10.5);
@@ -390,6 +390,17 @@ re-typing it.
   ]
 }
 ```
+
+**This shape is the canonical `data/tablet.json` schema for the whole project.** As built by
+`scripts/build-data.mjs`: layer order is `latin1541`, `newtonLatin`, `newtonEnglish`, `modern`; Note ids are
+`p<N>-doc-<item>` (Documented), `p<N>-tn-<item>` (Translation note) and `p<N>-interp-alch|cosmo|psych`
+(Interpretation), where `<item>` is the number in the "Verified differences" list of `research/sources.md`.
+Item 9 is the only Documented Note (it states what the witnesses do not contain); items 1 to 8 are Translation
+notes. A difference Note cites `petreius-1541` and `newton-keynes-28` when its text mentions 1541, "both" or
+"either witness", else only `newton-keynes-28`. Note text is copied from `research/sources.md` with the
+"Passage N:" prefix and Markdown emphasis markers removed. The three Interpretation Notes appear on every
+passage and cite `original-2026`; only the psychological one has `isModernReading: true`. Every passage has all
+four Layers, so consumers can rely on that.
 
 `notes[].isModernReading: true` is the explicit marker the Provenance_Panel uses for Requirement 4.6, instead of
 string-matching note text. `images[].extraCaption` is the explicit field the Credits_Panel uses for Requirements
@@ -623,8 +634,9 @@ the file list and the entries correspond one-to-one with no duplicates.
 ### Property 22: Asset paths cannot escape `assets/`
 
 *For any* generated `file` string (in-bounds relative paths, paths containing `..` segments, absolute paths,
-paths outside `assets/`), the Validator reports a Violation if and only if the resolved path is not inside
-`assets/`.
+paths outside `assets/`), the Validator reports an `assets.path` Violation if and only if the string is absolute,
+contains a `..` segment (Requirement 9.3, even when the path would resolve back inside `assets/`), or resolves
+to a location that is not inside `assets/`.
 
 **Validates: Requirements 9.3**
 
@@ -648,7 +660,10 @@ required objects, unexpected `null`s in place of arrays/objects), calling `runAl
 *For any* generated proposed content for `data/tablet.json` or `data/rights-allowlist.json` (valid or with an
 injected fault from the relevant fault family) combined with the real on-disk allow-list/assets, `decide`'s exit
 code is 2 if and only if `runAllChecks` over the equivalent `createOverlaySource` would return a non-empty list,
-and is 0 otherwise.
+and is 0 otherwise. Two deliberate differences: for `data/rights-allowlist.json` the guard runs only the
+Allow_List checks (`allowlist.*` rules), and for `data/tablet.json` it ignores `assets.missing-file`, because
+Assumption 7 lets the `images[]` entry be written before its file. The stderr text equals `formatReport` of the
+same Violations.
 
 **Validates: Requirements 10.3, 10.4**
 

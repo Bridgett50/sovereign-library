@@ -1,0 +1,72 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { makeTempDir, writeFiles } from "./fixtures/tmp.mjs";
+
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const sourcesMd = fs.readFileSync(path.join(REPO, "research", "sources.md"), "utf8");
+
+function buildReal() {
+  const root = makeTempDir();
+  writeFiles(root, { "research/sources.md": sourcesMd });
+  const r = spawnSync(process.execPath, [path.join(REPO, "scripts", "build-data.mjs"), root], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  return { root, data: JSON.parse(fs.readFileSync(path.join(root, "data", "tablet.json"), "utf8")) };
+}
+
+// Independent oracle: pull the lines straight out of sources.md.
+function sourceLine(n, prefix) {
+  const start = sourcesMd.indexOf(`### Passage ${n}\n`);
+  const end = sourcesMd.indexOf("### Passage", start + 1);
+  const section = sourcesMd.slice(start, end === -1 ? undefined : end);
+  const line = section.split("\n").find((l) => l.startsWith(prefix));
+  assert.ok(line, `passage ${n} ${prefix}`);
+  return line.slice(line.indexOf("): ") + 3);
+}
+
+test("real build: 15 passages, four layers, literal locators and text from sources.md", () => {
+  const { data } = buildReal();
+  assert.equal(data.passages.length, 15);
+  for (const p of data.passages) {
+    assert.deepEqual(Object.keys(p.layers), ["latin1541", "newtonLatin", "newtonEnglish", "modern"]);
+    assert.equal(p.layers.latin1541.locator, "p. 363");
+    assert.equal(p.layers.newtonLatin.locator, "f. 6r");
+    assert.equal(p.layers.newtonEnglish.locator, "f. 2r–v");
+    assert.equal(p.layers.modern.locator, "this project, 2026");
+    assert.equal(p.layers.latin1541.text, sourceLine(p.number, "- Latin (petreius-1541)"));
+    assert.equal(p.layers.newtonLatin.text, sourceLine(p.number, "- Latin (newton-keynes-28"));
+    assert.equal(p.layers.newtonEnglish.text, sourceLine(p.number, "- English (newton-keynes-28"));
+    assert.equal(p.layers.modern.text, sourceLine(p.number, "- Modern rendering (original-2026)"));
+  }
+});
+
+test("real build: nine Documented/Translation notes, three Interpretations per passage", () => {
+  const { data } = buildReal();
+  const facts = data.passages.flatMap((p) => p.notes.filter((n) => n.kind !== "Interpretation"));
+  assert.equal(facts.length, 9);
+  assert.equal(facts.filter((n) => n.kind === "Documented").length, 1);
+  assert.match(facts.find((n) => n.kind === "Documented").text, /As above, so below/);
+  for (const p of data.passages) {
+    const interps = p.notes.filter((n) => n.kind === "Interpretation");
+    assert.equal(interps.length, 3);
+    assert.deepEqual(interps.map((n) => n.id), [`p${p.number}-interp-alch`, `p${p.number}-interp-cosmo`, `p${p.number}-interp-psych`]);
+    assert.ok(interps.every((n) => n.sourceIds.length === 1 && n.sourceIds[0] === "original-2026"));
+    assert.deepEqual(interps.map((n) => n.isModernReading === true), [false, false, true]);
+  }
+  // Differences land on the passage that sources.md names.
+  const where = Object.fromEntries(facts.map((n) => [n.id.split("-").pop(), Number(n.id.match(/^p(\d+)/)[1])]));
+  assert.deepEqual(where, { 1: 1, 2: 3, 3: 3, 4: 6, 5: 7, 6: 11, 7: 13, 8: 15, 9: 2 });
+});
+
+test("real build: two images, and the committed data/tablet.json is up to date", () => {
+  const { data } = buildReal();
+  assert.deepEqual(data.images.map((i) => [i.id, i.role]), [
+    ["petreius-page-363", "source-page"],
+    ["khunrath-engraving-1609", "context"],
+  ]);
+  const committed = fs.readFileSync(path.join(REPO, "data", "tablet.json"), "utf8");
+  assert.equal(committed, JSON.stringify(data, null, 2) + "\n");
+});

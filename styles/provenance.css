@@ -1,0 +1,106 @@
+/* Provenance and Credits panels. System serif stack only, no external fonts. */
+:root {
+  --bg: #0b1512;
+  --panel: #14201b;
+  --text: #f1e8d2;
+  --muted: #cfc5ab;
+  --gold: #e3c46b;
+  --emerald: #5fd6a4;
+  --focus: #ffd86b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+.site-header h1 { margin: 0; font-size: 1.25rem; color: var(--gold); }
+
+main { padding: 0 1rem 2rem; }
+
+button, .credits-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 2px solid var(--gold);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  color: var(--gold);
+}
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Provenance panel */
+.provenance-panel {
+  max-width: 48rem;
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--gold);
+  border-radius: 0.5rem;
+}
+.provenance-panel h2, .provenance-panel h3, .provenance-panel h4 { color: var(--gold); margin: 0.75rem 0 0.25rem; }
+.provenance-panel .layers { margin: 0; }
+.layer-entry { margin: 0 0 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--muted); }
+.layer-label { font-weight: 700; color: var(--emerald); }
+.layers dd { margin: 0.25rem 0 0 0; }
+.field-name { color: var(--muted); }
+.notes { padding-left: 1.25rem; }
+.note { margin-bottom: 0.75rem; }
+/* The label is words first. Weight and a border add emphasis but never carry the meaning alone. */
+.label {
+  display: inline-block;
+  padding: 0 0.5rem;
+  font-weight: 700;
+  border: 1px solid var(--emerald);
+  border-radius: 0.25rem;
+}
+.modern-reading { font-style: italic; color: var(--muted); }
+.ghost, .prompt { font-style: italic; }
+
+/* Credits panel */
+.credits-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  padding: 1rem;
+  overflow: auto;
+  background: var(--bg);
+}
+.credits-panel[hidden] { display: none; }
+.credits-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.credits-header h2 { color: var(--gold); margin: 0; }
+.credit-entry { margin: 1rem 0; padding: 1rem; background: var(--panel); border: 1px solid var(--gold); border-radius: 0.5rem; }
+.credit-entry img { display: block; max-width: 100%; height: auto; margin-bottom: 0.5rem; }
+.image-error { font-style: italic; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

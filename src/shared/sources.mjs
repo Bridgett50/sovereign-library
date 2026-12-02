@@ -1,0 +1,12 @@
+// Look up an allow-list Source by id. Pure; tolerates missing data.
+
+export function resolveSource(allowList, id) {
+  const list = allowList && Array.isArray(allowList.sources) ? allowList.sources : [];
+  const hit = list.find((s) => s && s.id === id);
+  return {
+    id: String(id),
+    what: hit && typeof hit.what === "string" ? hit.what : "",
+    rights: hit && typeof hit.rights === "string" ? hit.rights : "",
+    whereVerified: hit && typeof hit.whereVerified === "string" ? hit.whereVerified : "",
+  };
+}

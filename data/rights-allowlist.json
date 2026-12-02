@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "petreius-1541",
+      "what": "Latin text of the Tabula Smaragdina as printed in De Alchemia (Nuremberg: Johannes Petreius, 1541), p. 363 — text and page image",
+      "rights": "Public domain (printed 1541). Image: Wikimedia Commons \"Emerald Tablet Johannes Petreius.jpg\", marked Public domain, source e-rara (ZB Zürich).",
+      "whereVerified": "https://commons.wikimedia.org/wiki/File:Emerald_Tablet_Johannes_Petreius.jpg"
+    },
+    {
+      "id": "newton-keynes-28",
+      "what": "Isaac Newton's English translation and his Latin copy, Keynes MS 28, King's College Library, Cambridge (late 17th c.)",
+      "rights": "Newton's text: public domain (Newton d. 1727). Transcription via The Chymistry of Isaac Newton (Indiana University), cited, normalized text.",
+      "whereVerified": "http://purl.dlib.indiana.edu/iudl/newton/ALCH00017"
+    },
+    {
+      "id": "khunrath-1609",
+      "what": "Engraving of the Emerald Tablet, Heinrich Khunrath, Amphitheatrum sapientiae aeternae (1609), Houghton Library",
+      "rights": "Public domain (Commons, Houghton Library). Decorative/context image only.",
+      "whereVerified": "https://commons.wikimedia.org/wiki/File:Houghton_Typ_620.09.482_Heinrich_Khunrath,_Amphitheatrvm_sapientiae_aeternae.jpg"
+    },
+    {
+      "id": "original-2026",
+      "what": "Modern rendering, notes, interpretations, code, art made for this project",
+      "rights": "Ours (MIT for code; notes and rendering included under the repo license)",
+      "whereVerified": "this repo"
+    }
+  ]
+}
