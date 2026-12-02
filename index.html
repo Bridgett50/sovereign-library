@@ -4,17 +4,113 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="The Emerald Tablet (Tabula Smaragdina) resurrected as a scroll you can unroll, light up and examine: the 1541 Latin, Newton's English and a modern rendering, with every source shown.">
   <title>The Sovereign Library: First Working Shelf</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles/provenance.css">
+  <link rel="stylesheet" href="styles/library.css">
 </head>
-<body>
+<body data-view="none">
+  <a class="skip-link" href="#projector">Skip to the projector</a>
+
+  <div class="night" aria-hidden="true">
+    <div class="shelves"></div>
+    <div class="moon-window"></div>
+    <div class="candle candle-left"><span class="flame"></span></div>
+    <div class="candle candle-right"><span class="flame"></span></div>
+    <div class="motes"></div>
+  </div>
+
   <header class="site-header">
-    <h1>The Sovereign Library: First Working Shelf</h1>
-    <button type="button" id="credits-button" class="credits-button">Credits</button>
+    <div class="brand">
+      <p class="eyebrow">Loving Grace Technologies · Kiroween 2026</p>
+      <h1>The Sovereign Library: <span>First Working Shelf</span></h1>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="credits-button" class="btn credits-button">Credits</button>
+    </div>
   </header>
-  <main>
-    <section id="provenance-host" aria-label="Provenance of the selected passage"></section>
+
+  <main id="main" class="library">
+    <section class="scroll-wrap" aria-labelledby="scroll-title">
+      <div class="intro">
+        <p class="eyebrow">The first scroll on the shelf</p>
+        <h2 id="scroll-title">The Emerald Tablet <span lang="la">· Tabula Smaragdina</span></h2>
+        <p class="lede">Fifteen short passages, each in three layers: the Latin printed in Nuremberg in 1541, Isaac Newton's own English from his manuscript, and a plain modern rendering written for this project. Touch a passage to light it up.</p>
+      </div>
+
+      <div id="scroll" class="scroll" role="region">
+        <div class="roller roller-top" aria-hidden="true"><span class="knob knob-l"></span><span class="rod"></span><span class="knob knob-r"></span></div>
+        <div class="sheet">
+          <div class="sheet-inner">
+            <header class="sheet-head">
+              <p class="sheet-title" lang="la">Tabula Smaragdina Hermetis Trismegisti</p>
+              <p class="sheet-sub">De Alchemia, Nuremberg 1541 · Keynes MS 28 · Modern rendering (original to this project)</p>
+            </header>
+            <div id="column-heads" class="column-heads" aria-hidden="true"></div>
+            <ol id="passages" class="passages">
+              <li class="loading">Unrolling the scroll…</li>
+            </ol>
+            <p class="sheet-foot" lang="la">Completum est.</p>
+          </div>
+        </div>
+        <div class="roller roller-bottom" aria-hidden="true"><span class="knob knob-l"></span><span class="rod"></span><span class="knob knob-r"></span></div>
+      </div>
+    </section>
+
+    <section id="projector" class="projector" aria-labelledby="projector-title" tabindex="-1">
+      <div class="beam" aria-hidden="true"></div>
+      <div class="projector-device" aria-hidden="true">
+        <div class="lens"></div>
+      </div>
+      <h2 id="projector-title" class="visually-hidden">The holographic projector</h2>
+
+      <div class="toolbar" role="group" aria-label="Projector controls">
+        <div class="tool-group passage-picker">
+          <button type="button" id="ctl-prev" class="btn btn-icon"><span aria-hidden="true">‹</span></button>
+          <form id="passage-form" class="passage-form">
+            <label for="ctl-passage" class="tool-label">Passage</label>
+            <input id="ctl-passage" name="passage" inputmode="numeric" autocomplete="off" size="3" maxlength="3" placeholder="1–15">
+            <button type="submit" class="btn btn-go">Go</button>
+          </form>
+          <button type="button" id="ctl-next" class="btn btn-icon"><span aria-hidden="true">›</span></button>
+        </div>
+        <div class="tool-group actions">
+          <button type="button" id="ctl-reveal" class="btn btn-holo">Reveal</button>
+          <button type="button" id="ctl-examine" class="btn btn-holo">Examine</button>
+          <button type="button" id="ctl-compare" class="btn btn-holo">Compare</button>
+        </div>
+        <div class="tool-group zoom" role="group" aria-label="Enlarge">
+          <button type="button" id="ctl-zoom-out" class="btn btn-icon"><span aria-hidden="true">A−</span></button>
+          <output id="zoom-level" class="zoom-level" aria-live="polite">100%</output>
+          <button type="button" id="ctl-zoom-in" class="btn btn-icon"><span aria-hidden="true">A+</span></button>
+        </div>
+        <div class="tool-group mode">
+          <button type="button" id="ctl-mode" class="btn btn-toggle" aria-pressed="false">Deep study: <span id="mode-state">off</span></button>
+        </div>
+      </div>
+
+      <div id="compare-host"></div>
+      <p id="projector-status" class="status" role="status" aria-live="polite"></p>
+
+      <div id="stage" class="stage" aria-live="polite"></div>
+
+      <aside id="lumina-mount" class="lumina-mount" aria-label="LUMINA, the library's guide">
+        <p class="lumina-placeholder"><span class="lumina-orb" aria-hidden="true"></span> LUMINA, the guide, is still lighting her lamp. She is a mock guide: no network and no AI service, and she only speaks from this shelf's sources.</p>
+      </aside>
+    </section>
+
+    <section class="atmosphere-wrap" aria-labelledby="atmosphere-title">
+      <h2 id="atmosphere-title" class="eyebrow">From the library walls</h2>
+      <div id="atmosphere" class="atmosphere"></div>
+    </section>
   </main>
-  <script type="module" src="src/provenance/boot.mjs"></script>
+
+  <footer class="site-footer">
+    <p>Every text and image here is public domain or written for this project. Open <strong>Credits</strong> for each source and its rights.</p>
+  </footer>
+
+  <script type="module" src="src/main.mjs"></script>
 </body>
 </html>

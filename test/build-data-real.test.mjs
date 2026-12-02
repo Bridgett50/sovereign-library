@@ -43,7 +43,7 @@ test("real build: 15 passages, four layers, literal locators and text from sourc
   }
 });
 
-test("real build: nine Documented/Translation notes, three Interpretations per passage", () => {
+test("real build: nine Documented/Translation notes, one passage-specific and three tablet-level Interpretations per passage", () => {
   const { data } = buildReal();
   const facts = data.passages.flatMap((p) => p.notes.filter((n) => n.kind !== "Interpretation"));
   assert.equal(facts.length, 9);
@@ -51,10 +51,13 @@ test("real build: nine Documented/Translation notes, three Interpretations per p
   assert.match(facts.find((n) => n.kind === "Documented").text, /As above, so below/);
   for (const p of data.passages) {
     const interps = p.notes.filter((n) => n.kind === "Interpretation");
-    assert.equal(interps.length, 3);
-    assert.deepEqual(interps.map((n) => n.id), [`p${p.number}-interp-alch`, `p${p.number}-interp-cosmo`, `p${p.number}-interp-psych`]);
+    assert.equal(interps.length, 4);
+    assert.deepEqual(interps.map((n) => n.id), [`p${p.number}-interp-passage`, `p${p.number}-interp-alch`, `p${p.number}-interp-cosmo`, `p${p.number}-interp-psych`]);
     assert.ok(interps.every((n) => n.sourceIds.length === 1 && n.sourceIds[0] === "original-2026"));
-    assert.deepEqual(interps.map((n) => n.isModernReading === true), [false, false, true]);
+    assert.deepEqual(interps.map((n) => n.isModernReading === true), [false, false, false, true]);
+    // Facts come before any Interpretation.
+    const firstInterp = p.notes.findIndex((n) => n.kind === "Interpretation");
+    assert.ok(p.notes.slice(firstInterp).every((n) => n.kind === "Interpretation"));
   }
   // Differences land on the passage that sources.md names.
   const where = Object.fromEntries(facts.map((n) => [n.id.split("-").pop(), Number(n.id.match(/^p(\d+)/)[1])]));
@@ -69,4 +72,33 @@ test("real build: two images, and the committed data/tablet.json is up to date",
   ]);
   const committed = fs.readFileSync(path.join(REPO, "data", "tablet.json"), "utf8");
   assert.equal(committed, JSON.stringify(data, null, 2) + "\n");
+});
+
+test("real build: plainSense and the passage-specific Interpretation come verbatim from sources.md", () => {
+  const { data } = buildReal();
+  for (const p of data.passages) {
+    assert.deepEqual(p.plainSense, {
+      text: sourceLine(p.number, "- Plain sense (original-2026)"),
+      sourceId: "original-2026",
+      locator: "this project, 2026",
+    });
+    const own = p.notes.find((n) => n.id === `p${p.number}-interp-passage`);
+    assert.equal(own.kind, "Interpretation");
+    assert.equal(own.text, sourceLine(p.number, "- Interpretation (original-2026)"));
+  }
+});
+
+test("real build: every passage has an approximate source region on the 1541 page", () => {
+  const { data } = buildReal();
+  for (const p of data.passages) {
+    const r = p.sourceRegion;
+    assert.equal(r.approximate, true);
+    assert.equal(r.sourceId, "petreius-1541");
+    assert.equal(r.imageId, "petreius-page-363");
+    for (const k of ["xPct", "yPct", "widthPct", "heightPct"]) assert.ok(r[k] >= 0 && r[k] <= 100, `${p.number} ${k}`);
+    assert.ok(r.xPct + r.widthPct <= 100 && r.yPct + r.heightPct <= 100);
+  }
+  // Regions follow reading order down the page.
+  const ys = data.passages.map((p) => p.sourceRegion.yPct);
+  assert.deepEqual([...ys].sort((a, b) => a - b), ys);
 });

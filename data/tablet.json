@@ -25,6 +25,11 @@
           "locator": "this project, 2026"
         }
       },
+      "plainSense": {
+        "text": "The speaker swears an oath: what follows is true. It is a promise of reliability, not yet a teaching.",
+        "sourceId": "original-2026",
+        "locator": "this project, 2026"
+      },
       "notes": [
         {
           "id": "p1-tn-1",
@@ -33,6 +38,14 @@
           "sourceIds": [
             "petreius-1541",
             "newton-keynes-28"
+          ]
+        },
+        {
+          "id": "p1-interp-passage",
+          "kind": "Interpretation",
+          "text": "A reader might hear this oath as a way of marking the text as sacred speech, set apart from ordinary words.",
+          "sourceIds": [
+            "original-2026"
           ]
         },
         {
@@ -60,7 +73,16 @@
           ],
           "isModernReading": true
         }
-      ]
+      ],
+      "sourceRegion": {
+        "imageId": "petreius-page-363",
+        "sourceId": "petreius-1541",
+        "approximate": true,
+        "xPct": 29,
+        "yPct": 31,
+        "widthPct": 66,
+        "heightPct": 7
+      }
     },
     {
       "number": 2,
@@ -86,6 +108,11 @@
           "locator": "this project, 2026"
         }
       },
+      "plainSense": {
+        "text": "Things below resemble things above, and the reverse, and that likeness is what makes 'the one thing' work.",
+        "sourceId": "original-2026",
+        "locator": "this project, 2026"
+      },
       "notes": [
         {
           "id": "p2-doc-9",
@@ -94,6 +121,14 @@
           "sourceIds": [
             "petreius-1541",
             "newton-keynes-28"
+          ]
+        },
+        {
+          "id": "p2-interp-passage",
+          "kind": "Interpretation",
+          "text": "Many modern readers take this as a picture of correspondence: patterns in the small world echo patterns in the large one.",
+          "sourceIds": [
+            "original-2026"
           ]
         },
         {
@@ -121,7 +156,16 @@
           ],
           "isModernReading": true
         }
-      ]
+      ],
+      "sourceRegion": {
+        "imageId": "petreius-page-363",
+        "sourceId": "petreius-1541",
+        "approximate": true,
+        "xPct": 4,
+        "yPct": 34.5,
+        "widthPct": 91,
+        "heightPct": 13.3
+      }
     },
     {
       "number": 3,
@@ -147,6 +191,11 @@
           "locator": "this project, 2026"
         }
       },
+      "plainSense": {
+        "text": "Everything came from one source; in the same way, everything is produced from this one thing by adapting it.",
+        "sourceId": "original-2026",
+        "locator": "this project, 2026"
+      },
       "notes": [
         {
           "id": "p3-tn-2",
@@ -164,6 +213,14 @@
           "sourceIds": [
             "petreius-1541",
             "newton-keynes-28"
+          ]
+        },
+        {
+          "id": "p3-interp-passage",
+          "kind": "Interpretation",
+          "text": "A contemplative reader might see creation here as an act of mind (meditation) rather than of hands.",
+          "sourceIds": [
+            "original-2026"
           ]
         },
         {
@@ -191,7 +248,16 @@
           ],
           "isModernReading": true
         }
-      ]
+      ],
+      "sourceRegion": {
+        "imageId": "petreius-page-363",
+        "sourceId": "petreius-1541",
+        "approximate": true,
+        "xPct": 4,
+        "yPct": 44.3,
+        "widthPct": 91,
+        "heightPct": 6.8
+      }
     },
     {
       "number": 4,
@@ -217,7 +283,20 @@
           "locator": "this project, 2026"
         }
       },
+      "plainSense": {
+        "text": "The one thing is given parents: the Sun as father and the Moon as mother.",
+        "sourceId": "original-2026",
+        "locator": "this project, 2026"
+      },
       "notes": [
+        {
+          "id": "p4-interp-passage",
+          "kind": "Interpretation",
+          "text": "In alchemical symbolism Sun and Moon often pair as gold and silver, or active and receptive principles.",
+          "sourceIds": [
+            "original-2026"
+          ]
+        },
         {
           "id": "p4-interp-alch",
           "kind": "Interpretation",
@@ -243,7 +322,16 @@
           ],
           "isModernReading": true
         }
-      ]
+      ],
+      "sourceRegion": {
+        "imageId": "petreius-page-363",
+        "sourceId": "petreius-1541",
+        "approximate": true,
+        "xPct": 4,
+        "yPct": 47.7,
+        "widthPct": 91,
+        "heightPct": 7
+      }
     },
     {
       "number": 5,
@@ -269,7 +357,20 @@
           "locator": "this project, 2026"
         }
       },
+      "plainSense": {
+        "text": "The wind carried it as if pregnant with it, and the earth fed it like a nurse.",
+        "sourceId": "original-2026",
+        "locator": "this project, 2026"
+      },
       "notes": [
+        {
+          "id": "p5-interp-passage",
+          "kind": "Interpretation",
+          "text": "Wind and earth can be read as air and earth, two of the four elements, carrying and feeding the work.",
+          "sourceIds": [
+            "original-2026"
+          ]
+        },
         {
           "id": "p5-interp-alch",
           "kind": "Interpretation",
@@ -295,7 +396,16 @@
           ],
           "isModernReading": true
         }
-      ]
+      ],
+      "sourceRegion": {
+        "imageId": "petreius-page-363",
+        "sourceId": "petreius-1541",
+        "approximate": true,
+        "xPct": 4,
+        "yPct": 51.2,
+        "widthPct": 91,
+        "heightPct": 6.9
+      }
     },
     {
       "number": 6,
@@ -321,6 +431,11 @@
           "locator": "this project, 2026"
         }
       },
+      "plainSense": {
+        "text": "This one thing is the source of every perfection (or 'telesma') in the world.",
+        "sourceId": "original-2026",
+        "locator": "this project, 2026"
+      },
       "notes": [
         {
           "id": "p6-tn-4",
@@ -329,6 +444,14 @@
           "sourceIds": [
             "petreius-1541",
             "newton-keynes-28"
+          ]
+        },
+        {
+          "id": "p6-interp-passage",
+          "kind": "Interpretation",
+          "text": "'Telesma' is often read as a talisman or perfected power; Newton's copy simply says perfection.",
+          "sourceIds": [
+            "original-2026"
           ]
         },
         {
@@ -356,7 +479,16 @@
           ],
           "isModernReading": true
         }
-      ]
+      ],
+      "sourceRegion": {
+        "imageId": "petreius-page-363",
+        "sourceId": "petreius-1541",
+        "approximate": true,
+        "xPct": 4,
+        "yPct": 54.6,
+        "widthPct": 91,
+        "heightPct": 7
+      }
     },
     {
       "number": 7,
@@ -382,6 +514,11 @@
           "locator": "this project, 2026"
         }
       },
+      "plainSense": {
+        "text": "Its power is complete when it is turned into earth, made solid.",
+        "sourceId": "original-2026",
+        "locator": "this project, 2026"
+      },
       "notes": [
         {
           "id": "p7-tn-5",
@@ -390,6 +527,14 @@
           "sourceIds": [
             "petreius-1541",
             "newton-keynes-28"
+          ]
+        },
+        {
+          "id": "p7-interp-passage",
+          "kind": "Interpretation",
+          "text": "An alchemist might read this as fixing a volatile substance; an inner reading would be putting ideals into practice.",
+          "sourceIds": [
+            "original-2026"
           ]
         },
         {
@@ -417,7 +562,16 @@
           ],
           "isModernReading": true
         }
-      ]
+      ],
+      "sourceRegion": {
+        "imageId": "petreius-page-363",
+        "sourceId": "petreius-1541",
+        "approximate": true,
+        "xPct": 4,
+        "yPct": 58.1,
+        "widthPct": 91,
+        "heightPct": 6.8
+      }
     },
     {
       "number": 8,
@@ -443,7 +597,20 @@
           "locator": "this project, 2026"
         }
       },
+      "plainSense": {
+        "text": "An instruction: separate earth from fire and fine from coarse, gently and with great skill.",
+        "sourceId": "original-2026",
+        "locator": "this project, 2026"
+      },
       "notes": [
+        {
+          "id": "p8-interp-passage",
+          "kind": "Interpretation",
+          "text": "Practical readers see a laboratory step (distillation, purification); contemplative readers see sorting the essential from the excess.",
+          "sourceIds": [
+            "original-2026"
+          ]
+        },
         {
           "id": "p8-interp-alch",
           "kind": "Interpretation",
@@ -469,7 +636,16 @@
           ],
           "isModernReading": true
         }
-      ]
+      ],
+      "sourceRegion": {
+        "imageId": "petreius-page-363",
+        "sourceId": "petreius-1541",
+        "approximate": true,
+        "xPct": 4,
+        "yPct": 61.4,
+        "widthPct": 91,
+        "heightPct": 6.8
+      }
     },
     {
       "number": 9,
@@ -495,7 +671,20 @@
           "locator": "this project, 2026"
         }
       },
+      "plainSense": {
+        "text": "It rises to heaven, comes back down, and gathers the power of both above and below.",
+        "sourceId": "original-2026",
+        "locator": "this project, 2026"
+      },
       "notes": [
+        {
+          "id": "p9-interp-passage",
+          "kind": "Interpretation",
+          "text": "This rising and falling can be read as distillation, or as a cycle of insight and return to ordinary life.",
+          "sourceIds": [
+            "original-2026"
+          ]
+        },
         {
           "id": "p9-interp-alch",
           "kind": "Interpretation",
@@ -521,7 +710,16 @@
           ],
           "isModernReading": true
         }
-      ]
+      ],
+      "sourceRegion": {
+        "imageId": "petreius-page-363",
+        "sourceId": "petreius-1541",
+        "approximate": true,
+        "xPct": 4,
+        "yPct": 64.8,
+        "widthPct": 91,
+        "heightPct": 7
+      }
     },
     {
       "number": 10,
@@ -547,7 +745,20 @@
           "locator": "this project, 2026"
         }
       },
+      "plainSense": {
+        "text": "Do this and you gain the glory of the whole world, and darkness leaves you.",
+        "sourceId": "original-2026",
+        "locator": "this project, 2026"
+      },
       "notes": [
+        {
+          "id": "p10-interp-passage",
+          "kind": "Interpretation",
+          "text": "Glory and the flight of obscurity can be read literally as wealth and knowledge, or inwardly as clarity.",
+          "sourceIds": [
+            "original-2026"
+          ]
+        },
         {
           "id": "p10-interp-alch",
           "kind": "Interpretation",
@@ -573,7 +784,16 @@
           ],
           "isModernReading": true
         }
-      ]
+      ],
+      "sourceRegion": {
+        "imageId": "petreius-page-363",
+        "sourceId": "petreius-1541",
+        "approximate": true,
+        "xPct": 4,
+        "yPct": 68.3,
+        "widthPct": 91,
+        "heightPct": 10.3
+      }
     },
     {
       "number": 11,
@@ -599,6 +819,11 @@
           "locator": "this project, 2026"
         }
       },
+      "plainSense": {
+        "text": "Its strength beats every other strength: it overcomes what is fine and pierces what is solid.",
+        "sourceId": "original-2026",
+        "locator": "this project, 2026"
+      },
       "notes": [
         {
           "id": "p11-tn-6",
@@ -607,6 +832,14 @@
           "sourceIds": [
             "petreius-1541",
             "newton-keynes-28"
+          ]
+        },
+        {
+          "id": "p11-interp-passage",
+          "kind": "Interpretation",
+          "text": "The image of a force both subtle and penetrating fits a substance like a solvent, or a quality like patience.",
+          "sourceIds": [
+            "original-2026"
           ]
         },
         {
@@ -634,7 +867,16 @@
           ],
           "isModernReading": true
         }
-      ]
+      ],
+      "sourceRegion": {
+        "imageId": "petreius-page-363",
+        "sourceId": "petreius-1541",
+        "approximate": true,
+        "xPct": 4,
+        "yPct": 75.1,
+        "widthPct": 91,
+        "heightPct": 10.3
+      }
     },
     {
       "number": 12,
@@ -660,7 +902,20 @@
           "locator": "this project, 2026"
         }
       },
+      "plainSense": {
+        "text": "This is how the world was made.",
+        "sourceId": "original-2026",
+        "locator": "this project, 2026"
+      },
       "notes": [
+        {
+          "id": "p12-interp-passage",
+          "kind": "Interpretation",
+          "text": "The text ties the craft to creation itself: making the one thing repeats, in small, the making of the world.",
+          "sourceIds": [
+            "original-2026"
+          ]
+        },
         {
           "id": "p12-interp-alch",
           "kind": "Interpretation",
@@ -686,7 +941,16 @@
           ],
           "isModernReading": true
         }
-      ]
+      ],
+      "sourceRegion": {
+        "imageId": "petreius-page-363",
+        "sourceId": "petreius-1541",
+        "approximate": true,
+        "xPct": 4,
+        "yPct": 81.8,
+        "widthPct": 91,
+        "heightPct": 3.5
+      }
     },
     {
       "number": 13,
@@ -712,6 +976,11 @@
           "locator": "this project, 2026"
         }
       },
+      "plainSense": {
+        "text": "Wonderful adaptations come from this, and the method is the one described here.",
+        "sourceId": "original-2026",
+        "locator": "this project, 2026"
+      },
       "notes": [
         {
           "id": "p13-tn-7",
@@ -719,6 +988,14 @@
           "text": "Newton's English adds his own parenthesis \"(or process)\" (inserted above the line in the manuscript) — the only place he offers two words for one.",
           "sourceIds": [
             "newton-keynes-28"
+          ]
+        },
+        {
+          "id": "p13-interp-passage",
+          "kind": "Interpretation",
+          "text": "Newton's '(or process)' suggests a recipe; other readers hear a general law of transformation.",
+          "sourceIds": [
+            "original-2026"
           ]
         },
         {
@@ -746,7 +1023,16 @@
           ],
           "isModernReading": true
         }
-      ]
+      ],
+      "sourceRegion": {
+        "imageId": "petreius-page-363",
+        "sourceId": "petreius-1541",
+        "approximate": true,
+        "xPct": 4,
+        "yPct": 81.8,
+        "widthPct": 91,
+        "heightPct": 7
+      }
     },
     {
       "number": 14,
@@ -772,7 +1058,20 @@
           "locator": "this project, 2026"
         }
       },
+      "plainSense": {
+        "text": "The speaker names himself: Hermes 'Thrice-Great', holding the three parts of the world's philosophy.",
+        "sourceId": "original-2026",
+        "locator": "this project, 2026"
+      },
       "notes": [
+        {
+          "id": "p14-interp-passage",
+          "kind": "Interpretation",
+          "text": "The 'three parts' are not explained in the text; readers have proposed many triads, and none is documented here.",
+          "sourceIds": [
+            "original-2026"
+          ]
+        },
         {
           "id": "p14-interp-alch",
           "kind": "Interpretation",
@@ -798,7 +1097,16 @@
           ],
           "isModernReading": true
         }
-      ]
+      ],
+      "sourceRegion": {
+        "imageId": "petreius-page-363",
+        "sourceId": "petreius-1541",
+        "approximate": true,
+        "xPct": 4,
+        "yPct": 85.3,
+        "widthPct": 91,
+        "heightPct": 10.3
+      }
     },
     {
       "number": 15,
@@ -824,6 +1132,11 @@
           "locator": "this project, 2026"
         }
       },
+      "plainSense": {
+        "text": "The speaker closes: what he has said about the work of the Sun is finished.",
+        "sourceId": "original-2026",
+        "locator": "this project, 2026"
+      },
       "notes": [
         {
           "id": "p15-tn-8",
@@ -832,6 +1145,14 @@
           "sourceIds": [
             "petreius-1541",
             "newton-keynes-28"
+          ]
+        },
+        {
+          "id": "p15-interp-passage",
+          "kind": "Interpretation",
+          "text": "Ending on the Sun returns to passage 4, where the Sun is the father, so the text closes a circle.",
+          "sourceIds": [
+            "original-2026"
           ]
         },
         {
@@ -859,7 +1180,16 @@
           ],
           "isModernReading": true
         }
-      ]
+      ],
+      "sourceRegion": {
+        "imageId": "petreius-page-363",
+        "sourceId": "petreius-1541",
+        "approximate": true,
+        "xPct": 4,
+        "yPct": 92.2,
+        "widthPct": 91,
+        "heightPct": 3.5
+      }
     }
   ],
   "images": [

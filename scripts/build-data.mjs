@@ -27,6 +27,41 @@ const LAYER_LINES = {
   modern: /^- Modern rendering \(original-2026\): (.*)$/,
 };
 
+// Optional per-passage lines written for this project (original-2026). A passage
+// without them still builds; when present they become plainSense and a
+// passage-specific Interpretation note.
+const PLAIN_SENSE_LINE = /^- Plain sense \(original-2026\): (.*)$/;
+const PASSAGE_INTERPRETATION_LINE = /^- Interpretation \(original-2026\): (.*)$/;
+
+// Hand-authored, approximate location of each passage on the 1541 page image
+// (assets/sources/tabula-smaragdina-petreius-1541.jpg), in percent of the image
+// width/height. The printed page has no passage breaks, so each box covers the
+// printed lines on which the passage starts and ends. Always shown as approximate.
+export const SOURCE_REGIONS = {
+  1: [29, 31.0, 66, 7.0],
+  2: [4, 34.5, 91, 13.3],
+  3: [4, 44.3, 91, 6.8],
+  4: [4, 47.7, 91, 7.0],
+  5: [4, 51.2, 91, 6.9],
+  6: [4, 54.6, 91, 7.0],
+  7: [4, 58.1, 91, 6.8],
+  8: [4, 61.4, 91, 6.8],
+  9: [4, 64.8, 91, 7.0],
+  10: [4, 68.3, 91, 10.3],
+  11: [4, 75.1, 91, 10.3],
+  12: [4, 81.8, 91, 3.5],
+  13: [4, 81.8, 91, 7.0],
+  14: [4, 85.3, 91, 10.3],
+  15: [4, 92.2, 91, 3.5],
+};
+
+function sourceRegion(n) {
+  const box = SOURCE_REGIONS[n];
+  if (!box) return null;
+  const [xPct, yPct, widthPct, heightPct] = box;
+  return { imageId: "petreius-page-363", sourceId: "petreius-1541", approximate: true, xPct, yPct, widthPct, heightPct };
+}
+
 // Hand-authored once, emitted unchanged on every run. All wording comes from
 // research/sources.md and .kiro/steering/rights-allowlist.md.
 export const IMAGES = [
@@ -164,7 +199,19 @@ export function parseSourcesDoc(markdownText, { expectedPassages } = {}) {
       }
       layers[key] = { text, locator: locator.trim() };
     }
-    passages.push({ number: n, layers });
+    const optional = (re) => {
+      for (const line of body) {
+        const m = re.exec(line);
+        if (m && m[1].trim() !== "") return m[1].trim();
+      }
+      return null;
+    };
+    passages.push({
+      number: n,
+      layers,
+      plainSense: optional(PLAIN_SENSE_LINE),
+      interpretation: optional(PASSAGE_INTERPRETATION_LINE),
+    });
   }
 
   // Verified differences.
@@ -235,6 +282,14 @@ export function buildTabletData(parsed) {
         sourceIds: differenceSourceIds(d.text),
       });
     }
+    if (p.interpretation) {
+      notes.push({
+        id: `p${p.number}-interp-passage`,
+        kind: "Interpretation",
+        text: p.interpretation,
+        sourceIds: ["original-2026"],
+      });
+    }
     parsed.interpretations.forEach((it, i) => {
       const key = interpretationKey(it.text, i);
       const note = {
@@ -246,7 +301,14 @@ export function buildTabletData(parsed) {
       if (key === "psych") note.isModernReading = true;
       notes.push(note);
     });
-    return { number: p.number, layers, notes };
+    const out = { number: p.number, layers };
+    if (p.plainSense) {
+      out.plainSense = { text: p.plainSense, sourceId: "original-2026", locator: MODERN_LOCATOR };
+    }
+    out.notes = notes;
+    const region = sourceRegion(p.number);
+    if (region) out.sourceRegion = region;
+    return out;
   });
   return {
     version: 1,

@@ -13,7 +13,8 @@ extension points for both.
 
 ### Assumptions (stated per instruction to proceed without further clarifying questions)
 
-1. `data/tablet.json` is a static, checked-in file. A Node script (`scripts/build-tablet-data.mjs`),
+1. `data/tablet.json` is a static, checked-in file. A Node script (`scripts/build-data.mjs`, the canonical
+   builder shared with `provenance-rights`),
    referred to below as the Data_Builder, regenerates it deterministically from `research/sources.md`
    during development; the deployed static site only ever reads the committed JSON file, so no build
    step is required to run or serve the site.

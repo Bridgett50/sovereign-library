@@ -12,6 +12,12 @@ async function loadJson(url) {
   return response.json();
 }
 
+// Shared loader for the whole page (scroll-projector uses it too), so every fetch stays here.
+export async function loadShelfData({ tabletUrl, allowListUrl }) {
+  const [tabletData, allowList] = await Promise.all([loadJson(tabletUrl), loadJson(allowListUrl)]);
+  return { tabletData, allowList };
+}
+
 export async function mountProvenance({ provenanceHost, creditsButton, tabletUrl, allowListUrl }) {
   let tabletData;
   let allowList;
