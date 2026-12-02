@@ -431,6 +431,17 @@ Decisions made while planning that the implementer should keep:
   - Ensure all tests pass, ask the user if questions arise. Confirm `node --test` finishes within 30 seconds
     and leaves the real `data/` and `assets/` files unchanged (Requirements 15.1, 15.10, 15.11).
 
+- [x] 12. Close the unknown-layer and stray-sourceId gap
+  - Tests first, in `test/validator-unknown-layer.test.mjs`: an unknown layer key (for example
+    `layers.steeleSinger` with `steele-singer-1928`) is a Violation even with an allow-listed `sourceId`; a
+    non-allow-listed or non-string `sourceId` / `sourceIds` anywhere in `data/tablet.json` is a Violation and is
+    reported once; the CLI exits 2 with the Ghost_Error; the Write_Guard denies each write. Confirmed failing
+    before the fix (8 of 11).
+  - Fix in `scripts/checks/tablet-keys.mjs` (rules `tablet.layer-unknown` and `tablet.sourceId-unknown`),
+    registered in `scripts/checks/index.mjs`. The Write_Guard picks it up through `runAllChecks`.
+  - `node --test` and `node scripts/validate.mjs` are green.
+  - _Requirements: 3.9, 3.10, 8.4, 10.3, 10.6_
+
 ## Notes
 
 - Tasks marked with `*` are optional and can be skipped for a faster MVP. Later optional test tasks reuse
@@ -470,7 +481,8 @@ Decisions made while planning that the implementer should keep:
     { "id": 18, "tasks": ["9.3", "10.1"] },
     { "id": 19, "tasks": ["9.4", "9.5", "9.6", "9.7", "9.8", "9.9", "10.2"] },
     { "id": 20, "tasks": ["10.3"] },
-    { "id": 21, "tasks": ["11"] }
+    { "id": 21, "tasks": ["11"] },
+    { "id": 22, "tasks": ["12"] }
   ]
 }
 ```

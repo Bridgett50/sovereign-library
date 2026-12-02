@@ -102,6 +102,8 @@ The user asked not to be questioned, so these assumptions were made. The design 
 6. IF any Layer or Note cites `khunrath-1609`, THEN THE Validator SHALL report a Violation, because Khunrath is a decorative and context image only.
 7. IF an Image_Entry cites `khunrath-1609` and its `role` is not `context`, THEN THE Validator SHALL report a Violation.
 8. IF an Image_Entry cites `petreius-1541` and its `role` is not `source-page`, THEN THE Validator SHALL report a Violation.
+9. IF a passage's `layers` object has a key other than `latin1541`, `newtonLatin`, `newtonEnglish` and `modern`, THEN THE Validator SHALL report a Violation that names the passage and the key, whether or not that layer's `sourceId` is on the Allow_List.
+10. IF a `sourceId` or `sourceIds` value found anywhere in Tablet_Data (including inside an unknown layer or any other nested object) is not a string `id` in the Allow_List, THEN THE Validator SHALL report a Violation that names the value and its location. The Write_Guard applies the same checks to `tool_input.text`, so it denies such a write.
 
 ### Requirement 4: Statement labels
 

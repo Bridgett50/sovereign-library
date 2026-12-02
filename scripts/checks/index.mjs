@@ -4,6 +4,7 @@
 import { makeViolation } from "./violation.mjs";
 import { checkAllowList, ALLOW_LIST_FILE } from "./allow-list.mjs";
 import { checkTabletSchema, TABLET_FILE } from "./tablet-schema.mjs";
+import { checkTabletKeys } from "./tablet-keys.mjs";
 import { checkSourceRules } from "./source-rules.mjs";
 import { checkAssets } from "./assets.mjs";
 
@@ -46,6 +47,7 @@ export function buildContext(fileSource) {
 const CHECKS = [
   ["allow-list", ALLOW_LIST_FILE, checkAllowList],
   ["tablet-schema", TABLET_FILE, checkTabletSchema],
+  ["tablet-keys", TABLET_FILE, checkTabletKeys],
   ["source-rules", TABLET_FILE, checkSourceRules],
   ["assets", "assets", checkAssets],
 ];
