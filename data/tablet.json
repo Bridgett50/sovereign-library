@@ -1242,6 +1242,16 @@
       "rightsStatus": "Owner-created concept art, decorative only; not historical evidence and not a manuscript",
       "role": "decorative-art",
       "extraCaption": "The papyrus-room look is decorative concept art, not a historical image or a manuscript."
+    },
+    {
+      "id": "concept-papyrus-sheet",
+      "file": "assets/art/papyrus-sheet.webp",
+      "title": "Weathered papyrus fibre texture, ink-free (decorative concept art)",
+      "sourceId": "concept-art-chatgpt-2026",
+      "credit": "Concept art generated with ChatGPT for Loving Grace Technologies.",
+      "rightsStatus": "Owner-created concept art, decorative only; not historical evidence and not a manuscript",
+      "role": "decorative-art",
+      "extraCaption": "The papyrus-room look is decorative concept art, not a historical image or a manuscript."
     }
   ]
 }

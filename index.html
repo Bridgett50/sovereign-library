@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="The Emerald Tablet (Tabula Smaragdina) resurrected as a scroll you can unroll, light up and examine: the 1541 Latin, Newton's English and a modern rendering, with every source shown.">
   <title>The Sovereign Library: First Working Shelf</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,6 +12,16 @@
   <link rel="stylesheet" href="styles/library.css">
 </head>
 <body data-view="none">
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="papyrus-tear" x="-4%" y="-2%" width="108%" height="104%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="11" result="wide"/>
+        <feDisplacementMap in="SourceGraphic" in2="wide" scale="30" xChannelSelector="R" yChannelSelector="G" result="bent"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="4" result="fine"/>
+        <feDisplacementMap in="bent" in2="fine" scale="10" xChannelSelector="G" yChannelSelector="B"/>
+      </filter>
+    </defs>
+  </svg>
   <a class="skip-link" href="#projector">Skip to the projector</a>
 
   <div class="night" aria-hidden="true">
@@ -41,8 +51,7 @@
         <div id="path" class="path" role="group" aria-label="Where to start"></div>
       </div>
 
-      <div id="scroll" class="scroll" role="region">
-        <div class="roller roller-top" aria-hidden="true"><span class="knob knob-l"></span><span class="rod"></span><span class="knob knob-r"></span></div>
+      <div id="scroll" class="scroll" role="region" aria-labelledby="scroll-title">
         <div class="sheet">
           <div class="sheet-inner">
             <header class="sheet-head">
@@ -56,7 +65,35 @@
             <p class="sheet-foot" lang="la">Completum est.</p>
           </div>
         </div>
-        <div class="roller roller-bottom" aria-hidden="true"><span class="knob knob-l"></span><span class="rod"></span><span class="knob knob-r"></span></div>
+      </div>
+
+      <div class="bench">
+        <div class="bench-device" aria-hidden="true"><span class="bench-lens"></span></div>
+        <div class="bench-beam" aria-hidden="true"></div>
+        <div class="toolbar" role="group" aria-label="Projector controls">
+          <div class="tool-group passage-picker">
+            <button type="button" id="ctl-prev" class="btn btn-icon"><span aria-hidden="true">‹</span></button>
+            <form id="passage-form" class="passage-form">
+              <label for="ctl-passage" class="tool-label">Passage</label>
+              <input id="ctl-passage" name="passage" inputmode="numeric" autocomplete="off" size="3" maxlength="3" placeholder="1–15">
+              <button type="submit" class="btn btn-go">Go</button>
+            </form>
+            <button type="button" id="ctl-next" class="btn btn-icon"><span aria-hidden="true">›</span></button>
+          </div>
+          <div class="tool-group actions">
+            <button type="button" id="ctl-reveal" class="btn btn-holo">Reveal</button>
+            <button type="button" id="ctl-examine" class="btn btn-holo">Examine</button>
+            <button type="button" id="ctl-compare" class="btn btn-holo">Compare</button>
+          </div>
+          <div class="tool-group zoom" role="group" aria-label="Enlarge">
+            <button type="button" id="ctl-zoom-out" class="btn btn-icon"><span aria-hidden="true">A−</span></button>
+            <output id="zoom-level" class="zoom-level" aria-live="polite">100%</output>
+            <button type="button" id="ctl-zoom-in" class="btn btn-icon"><span aria-hidden="true">A+</span></button>
+          </div>
+          <div class="tool-group mode">
+            <button type="button" id="ctl-mode" class="btn btn-toggle" aria-pressed="false">Deep study: <span id="mode-state">off</span></button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -67,30 +104,6 @@
       </div>
       <h2 id="projector-title" class="visually-hidden">The holographic projector</h2>
 
-      <div class="toolbar" role="group" aria-label="Projector controls">
-        <div class="tool-group passage-picker">
-          <button type="button" id="ctl-prev" class="btn btn-icon"><span aria-hidden="true">‹</span></button>
-          <form id="passage-form" class="passage-form">
-            <label for="ctl-passage" class="tool-label">Passage</label>
-            <input id="ctl-passage" name="passage" inputmode="numeric" autocomplete="off" size="3" maxlength="3" placeholder="1–15">
-            <button type="submit" class="btn btn-go">Go</button>
-          </form>
-          <button type="button" id="ctl-next" class="btn btn-icon"><span aria-hidden="true">›</span></button>
-        </div>
-        <div class="tool-group actions">
-          <button type="button" id="ctl-reveal" class="btn btn-holo">Reveal</button>
-          <button type="button" id="ctl-examine" class="btn btn-holo">Examine</button>
-          <button type="button" id="ctl-compare" class="btn btn-holo">Compare</button>
-        </div>
-        <div class="tool-group zoom" role="group" aria-label="Enlarge">
-          <button type="button" id="ctl-zoom-out" class="btn btn-icon"><span aria-hidden="true">A−</span></button>
-          <output id="zoom-level" class="zoom-level" aria-live="polite">100%</output>
-          <button type="button" id="ctl-zoom-in" class="btn btn-icon"><span aria-hidden="true">A+</span></button>
-        </div>
-        <div class="tool-group mode">
-          <button type="button" id="ctl-mode" class="btn btn-toggle" aria-pressed="false">Deep study: <span id="mode-state">off</span></button>
-        </div>
-      </div>
 
       <div id="compare-host"></div>
       <p id="projector-status" class="status" role="status" aria-live="polite"></p>

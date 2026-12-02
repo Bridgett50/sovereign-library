@@ -20,7 +20,7 @@ const OWNER = {
   rights: "Owner-created concept art for this project, used as decorative background and projector imagery only; not historical evidence and not a manuscript",
   whereVerified: "owner's ChatGPT library, Dec 2026",
 };
-const ART_FILES = ["assets/art/bg-chamber.webp", "assets/art/brass-projector.webp", "assets/art/lantern-beam.webp"];
+const ART_FILES = ["assets/art/bg-chamber.webp", "assets/art/brass-projector.webp", "assets/art/lantern-beam.webp", "assets/art/papyrus-sheet.webp"];
 
 test("the allow-list has the concept-art row, cell for cell the owner's strings", () => {
   const row = realAllowList().sources.find((s) => s.id === ID);
@@ -39,9 +39,9 @@ test("the steering table has the same row (identical after normalizeCell) and a 
   assert.match(note, /cannot back text/i);
 });
 
-test("data/tablet.json has five images, the last three decorative with the exact credit and note", () => {
+test("data/tablet.json has six images, the last four decorative with the exact credit and note", () => {
   const { images } = realTablet();
-  assert.equal(images.length, 5);
+  assert.equal(images.length, 6);
   assert.equal(typeof build.CONCEPT_ART_CREDIT, "string");
   assert.equal(typeof build.CONCEPT_ART_NOTE, "string");
   const art = images.slice(2);
@@ -59,7 +59,7 @@ test("data/tablet.json has five images, the last three decorative with the exact
   for (const img of images.slice(0, 2)) assert.notEqual(img.role, "decorative-art");
 });
 
-test("research/sources.md has the 'Decorative art (not a witness)' section naming all three files", () => {
+test("research/sources.md has the 'Decorative art (not a witness)' section naming all four files", () => {
   const md = readRepoFile("research/sources.md");
   const start = md.indexOf("## Decorative art (not a witness)");
   assert.ok(start >= 0, "heading present");

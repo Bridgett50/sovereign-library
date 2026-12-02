@@ -56,9 +56,9 @@ test("touch targets, focus ring, a single layer breakpoint and reduced motion ar
   assert.match(main, /prefers-reduced-motion: reduce/);
 });
 
-test("the scroll unrolls on load", () => {
-  assert.match(css, /\.sheet\s*{\s*animation:\s*unroll/);
-  assert.match(css, /@keyframes unroll/);
+test("the papyrus lays itself out on load", () => {
+  assert.match(css, /\.sheet\s*{[^}]*animation:\s*lay-out/);
+  assert.match(css, /@keyframes lay-out/);
 });
 
 test("the render layer never builds markup from strings", () => {

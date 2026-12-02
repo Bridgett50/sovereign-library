@@ -62,7 +62,7 @@ function sourceRegion(n) {
   return { imageId: "petreius-page-363", sourceId: "petreius-1541", approximate: true, xPct, yPct, widthPct, heightPct };
 }
 
-// Credit line and note for the three decorative concept-art images (research/sources.md,
+// Credit line and note for the four decorative concept-art images (research/sources.md,
 // "Decorative art (not a witness)"). They reach the page only through data/tablet.json.
 export const CONCEPT_ART_CREDIT = "Concept art generated with ChatGPT for Loving Grace Technologies.";
 export const CONCEPT_ART_NOTE = "The papyrus-room look is decorative concept art, not a historical image or a manuscript.";
@@ -96,6 +96,7 @@ export const IMAGES = [
     ["concept-bg-chamber", "assets/art/bg-chamber.webp", "Limestone reading room background (decorative concept art)"],
     ["concept-brass-projector", "assets/art/brass-projector.webp", "Brass magic-lantern projector (decorative concept art)"],
     ["concept-lantern-beam", "assets/art/lantern-beam.webp", "Lantern beam haze (decorative concept art)"],
+    ["concept-papyrus-sheet", "assets/art/papyrus-sheet.webp", "Weathered papyrus fibre texture, ink-free (decorative concept art)"],
   ].map(([id, file, title]) => ({
     id,
     file,

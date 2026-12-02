@@ -34,7 +34,7 @@ const nodes = {
   passages: $("passages"),
   columnHeads: $("column-heads"),
   projector: $("projector"),
-  toolbar: document.querySelector("#projector .toolbar"),
+  toolbar: document.querySelector(".toolbar"),
   stage: $("stage"),
   status: $("projector-status"),
   compareHost: $("compare-host"),

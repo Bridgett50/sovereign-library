@@ -64,7 +64,7 @@ test("real build: nine Documented/Translation notes, one passage-specific and th
   assert.deepEqual(where, { 1: 1, 2: 3, 3: 3, 4: 6, 5: 7, 6: 11, 7: 13, 8: 15, 9: 2 });
 });
 
-test("real build: five images (two sources, three decorative), and the committed data/tablet.json is up to date", () => {
+test("real build: six images (two sources, four decorative), and the committed data/tablet.json is up to date", () => {
   const { data } = buildReal();
   assert.deepEqual(data.images.map((i) => [i.id, i.role]), [
     ["petreius-page-363", "source-page"],
@@ -72,6 +72,7 @@ test("real build: five images (two sources, three decorative), and the committed
     ["concept-bg-chamber", "decorative-art"],
     ["concept-brass-projector", "decorative-art"],
     ["concept-lantern-beam", "decorative-art"],
+    ["concept-papyrus-sheet", "decorative-art"],
   ]);
   const committed = fs.readFileSync(path.join(REPO, "data", "tablet.json"), "utf8");
   assert.equal(committed, JSON.stringify(data, null, 2) + "\n");

@@ -8,7 +8,7 @@ export const COLORS = Object.freeze({
   text: "#f3ead4",
   muted: "#d4c4a0",
   gold: "#c9a24a",
-  holoBg: "#16110c",
+  holoBg: "#2a2016",
   holoText: "#f3ead4",
   holoLabel: "#e8d5a0",
   parchment: "#efe0bb",
