@@ -1,0 +1,145 @@
+# Research sources for The Sovereign Library: First Working Shelf
+
+Compiled Dec 2, 2026 by the project's research assistant (Grok Bot, for Bridgett Sanders). This file is the ONLY
+permitted source of facts for the app. If a fact is not here, the app must not state it.
+
+## Witnesses
+- **petreius-1541** — *Tabula Smaragdina Hermetis Trismegisti ... Incerto interprete*, in *De Alchemia*
+  (Nuremberg: Johannes Petreius, 1541), p. 363. Page image: `assets/sources/tabula-smaragdina-petreius-1541.jpg`
+  (Wikimedia Commons, Public domain; source e-rara / ZB Zürich). The page heading says the translator is unknown
+  ("Incerto interprete"). The page opens with a preface: "Verba secretorum Hermetis, quae scripta erant in tabula
+  Smaragdi, inter manus eius inventa, in obscuro antro, in quo humatum corpus eius repertum est." The page ends
+  with the start of a commentary headed "Hortula-" (Hortulanus), which this build does not use.
+  Our Latin layer is a transcription of this page made Dec 2, 2026: printer's abbreviations expanded
+  (e.g. "Verū"→"Verum", "q̄"→"quae/quod", "oēs"→"omnes", "&"→"et", long s→s, u/v normalized to modern v where
+  consonantal). Passage division into 15 is ours (Newton runs passages 4–5 together as one sentence).
+- **newton-keynes-28** — Isaac Newton, Keynes MS 28, King's College Library, Cambridge. f. 2r–v: English
+  translation headed "Tabula Smaragdina Hermetis Trismegistri Philosophorum patris". f. 6r: Newton's Latin copy
+  headed "Hermetis Trismegisti Opera Chemica. Tabula Smaragdina", followed by his Latin "Commentarium".
+  Transcription: The Chymistry of Isaac Newton, ed. William R. Newman, transcriber John A. Johnson, Indiana
+  University, June 2010, normalized text, http://purl.dlib.indiana.edu/iudl/newton/ALCH00017 .
+  The catalogue notes Newton's English is followed by references to the "ffrench Bibliotheque" (Bibliothèque des
+  philosophes chymiques, Paris: Charles Angot, 1672) and Zetzner's Theatrum Chemicum.
+- **khunrath-1609** — engraving of the Emerald Tablet in Heinrich Khunrath, *Amphitheatrum sapientiae aeternae*
+  (1609), Houghton Library Typ 620.09.482. Context image only: `assets/sources/khunrath-amphitheatrum-1609.jpg`.
+- **original-2026** — the modern rendering below was written for this project on Nov 6, 2026 (earlier
+  prototype by the same owner, repo Bridgett50/sovereign-library-shelf, reused and disclosed). Lightly revised
+  Dec 2, 2026 only where the 1541 Latin differs.
+
+## Verified differences between witnesses (Documented facts the app may state)
+1. Passage 1: 1541 reads "Verum sine mendacio"; Newton's Latin copy reads "Verum est sine mendacio".
+2. Passage 3: both Latin witnesses read **meditatione** ("by meditation"); Newton's English says "by the
+   **mediation** of one". Newton's Latin adds "et consilio" ("and counsel"). (Whether Newton read a source with
+   "mediatione" is NOT documented here; do not claim it.)
+3. Passage 3: 1541 "sic omnes res natae fuerunt ... adaptatione"; Newton's Latin "ita omnes res nascuntur ...
+   adaptione".
+4. Passage 6: 1541 reads "Pater omnis **telesmi**"; Newton's Latin reads "Pater omnis **perfectionis**", which
+   matches his English "The father of all perfection". So "perfection" follows the Latin he copied, not a
+   choice he made about "telesmi".
+5. Passage 7: both read "Vis" (force/power); Newton's English doubles it: "Its force or power".
+6. Passage 11: 1541 "Hic est ... quia vincet"; Newton's Latin "Haec est enim ... Nam vincet"; Newton's English
+   compresses it to "Its force is above all force."
+7. Passage 13: Newton's English adds his own parenthesis "(or process)" (inserted above the line in the
+   manuscript) — the only place he offers two words for one.
+8. Passage 15: 1541 "de operatione Solis" ("the operation of the Sun"); Newton's Latin "de opere solari" ("the
+   solar work").
+9. "As above, so below" — this popular phrase does not occur in either witness; passage 2 says what is below is
+   *like* what is above.
+
+## Interpretations the app may offer (always labelled Interpretation)
+- Alchemical reading: the "one thing" as the substance of the alchemical work (this is how Newton's own
+  Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).
+- Cosmological reading: correspondence between the heavens and the earth.
+- Psychological / contemplative reading: inner transformation (a modern reading; label as modern).
+
+## Passages
+
+### Passage 1
+- Latin (petreius-1541): Verum sine mendacio, certum, et verissimum.
+- Latin (newton-keynes-28, f. 6r): Verum est sine mendacio, certum et verissimum.
+- English (newton-keynes-28, f. 2r–v, normalized): Tis true without lying, certain & most true.
+- Modern rendering (original-2026): It is true, without falsehood, certain and most true.
+
+### Passage 2
+- Latin (petreius-1541): Quod est inferius, est sicut quod est superius. Et quod est superius, est sicut quod est inferius, ad perpetranda miracula rei unius.
+- Latin (newton-keynes-28, f. 6r): Quod est inferius est sicut id quod est superius et quod est superius est sicut id quod est inferius ad perpetranda miracula rei unius.
+- English (newton-keynes-28, f. 2r–v, normalized): That which is below is like that which is above & that which is above is like that which is below to do the miracles of one only thing.
+- Modern rendering (original-2026): What is below is like what is above, and what is above is like what is below, to accomplish the wonders of the one thing.
+
+### Passage 3
+- Latin (petreius-1541): Et sicut omnes res fuerunt ab uno, meditatione unius: sic omnes res natae fuerunt ab hac una re, adaptatione.
+- Latin (newton-keynes-28, f. 6r): Et sicut res omnes fuerunt ab uno meditatione et consilio unius: ita omnes res nascuntur ab hac una re adaptione.
+- English (newton-keynes-28, f. 2r–v, normalized): And as all things have been & arose from one by the mediation of one: so all things have their birth from this one thing by adaptation.
+- Modern rendering (original-2026): And as all things came from one, through the meditation of one, so all things were born from this one thing by adaptation.
+
+### Passage 4
+- Latin (petreius-1541): Pater eius est Sol, mater eius Luna.
+- Latin (newton-keynes-28, f. 6r): Pater ejus est sol. Mater ejus est Luna
+- English (newton-keynes-28, f. 2r–v, normalized): The Sun is its father, the moon its mother.
+- Modern rendering (original-2026): The Sun is its father, the Moon is its mother.
+
+### Passage 5
+- Latin (petreius-1541): Portavit illud ventus in ventre suo. Nutrix eius terra est.
+- Latin (newton-keynes-28, f. 6r): Portavit illum Ventus in ventre suo, Nutrix ejus est Terra.
+- English (newton-keynes-28, f. 2r–v, normalized): The wind hath carried it in its belly, the earth is its nourse.
+- Modern rendering (original-2026): The wind carried it in its belly; the earth is its nurse.
+
+### Passage 6
+- Latin (petreius-1541): Pater omnis telesmi totius mundi est hic.
+- Latin (newton-keynes-28, f. 6r): Pater omnis perfectionis totius mundi est hic.
+- English (newton-keynes-28, f. 2r–v, normalized): The father of all perfection in the whole world is here.
+- Modern rendering (original-2026): Here is the father of every telesma in the whole world.
+
+### Passage 7
+- Latin (petreius-1541): Vis eius integra est, si versa fuerit in terram.
+- Latin (newton-keynes-28, f. 6r): Vis ejus est integra si versa fuerit in terram.
+- English (newton-keynes-28, f. 2r–v, normalized): Its force or power is entire if it be converted into earth.
+- Modern rendering (original-2026): Its power is whole if it is turned into earth.
+
+### Passage 8
+- Latin (petreius-1541): Separabis terram ab igne, subtile a spisso, suaviter cum magno ingenio.
+- Latin (newton-keynes-28, f. 6r): Separabis terram ab igne, subtile a spisso suaviter magno cum ingenio.
+- English (newton-keynes-28, f. 2r–v, normalized): Separate thou the earth from the fire, the subtile from the gross sweetly with great indoustry.
+- Modern rendering (original-2026): You shall separate earth from fire, the subtle from the dense, gently and with great skill.
+
+### Passage 9
+- Latin (petreius-1541): Ascendit a terra in coelum, iterumque descendit in terram, et recipit vim superiorum et inferiorum.
+- Latin (newton-keynes-28, f. 6r): Ascendit a terra in caelum iterumque descendit in terram & recipit vim superiorum & inferiorum.
+- English (newton-keynes-28, f. 2r–v, normalized): It ascends from the earth to the heaven & again it descends to the earth & receives the force of things superior & inferior.
+- Modern rendering (original-2026): It rises from earth to heaven, and again descends to earth, and receives the power of the things above and the things below.
+
+### Passage 10
+- Latin (petreius-1541): Sic habebis gloriam totius mundi. Ideo fugiet a te omnis obscuritas.
+- Latin (newton-keynes-28, f. 6r): Sic habebis gloriam totius mundi et fugiet a te omnis obscuritas.
+- English (newton-keynes-28, f. 2r–v, normalized): By this means you shall have the glory of the whole world & thereby all obscurity shall fly from you.
+- Modern rendering (original-2026): In this way you will have the glory of the whole world. Therefore all obscurity will flee from you.
+
+### Passage 11
+- Latin (petreius-1541): Hic est totius fortitudinis fortitudo fortis, quia vincet omnem rem subtilem, omnemque solidam penetrabit.
+- Latin (newton-keynes-28, f. 6r): Haec est enim totius fortitudinis fortitudo fortis. Nam vincet omnem rem subtilem omnemque solidam penetrabit.
+- English (newton-keynes-28, f. 2r–v, normalized): Its force is above all force. For it vanquishes every subtile thing & penetrates every solid thing.
+- Modern rendering (original-2026): This is the strong force of all strength, for it will overcome every subtle thing and penetrate every solid thing.
+
+### Passage 12
+- Latin (petreius-1541): Sic mundus creatus est.
+- Latin (newton-keynes-28, f. 6r): Sic Mundus creatus est.
+- English (newton-keynes-28, f. 2r–v, normalized): So was the world created.
+- Modern rendering (original-2026): Thus the world was created.
+
+### Passage 13
+- Latin (petreius-1541): Hinc erunt adaptationes mirabiles, quarum modus hic est.
+- Latin (newton-keynes-28, f. 6r): Hinc erunt adaptiones mirabiles quarum modus est hic.
+- English (newton-keynes-28, f. 2r–v, normalized): From this are & do come admirable adaptations whereof the means (or process) is here in this.
+- Modern rendering (original-2026): From this come wonderful adaptations, whose method is here.
+
+### Passage 14
+- Latin (petreius-1541): Itaque vocatus sum Hermes Trismegistus, habens tres partes philosophiae totius mundi.
+- Latin (newton-keynes-28, f. 6r): Itaque vocatus sum Hermes Trismegistus habens tres partes philosophiae totius mundi.
+- English (newton-keynes-28, f. 2r–v, normalized): Hence I am called Hermes Trismegist, having the three parts of the philosophy of the whole world.
+- Modern rendering (original-2026): Therefore I am called Hermes Trismegistus, holding the three parts of the wisdom of the whole world.
+
+### Passage 15
+- Latin (petreius-1541): Completum est, quod dixi de operatione Solis.
+- Latin (newton-keynes-28, f. 6r): Completum est quod dixi de opere solari.
+- English (newton-keynes-28, f. 2r–v, normalized): That which I have said of the operation of the Sun is accomplished & ended.
+- Modern rendering (original-2026): What I have said of the operation of the Sun is complete.
