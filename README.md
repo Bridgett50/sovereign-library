@@ -2,11 +2,13 @@
 
 **Kiroween 2026 · Category: Resurrection · by Bridgett Sanders / Loving Grace Technologies**
 
-The scroll was humanity's first portable information technology. This project brings one back to life:
+Long before screens, the scroll was how knowledge travelled. This project brings one back to life:
 the **Emerald Tablet** (*Tabula Smaragdina*) as a living parchment scroll in a night-time library, with a working
 **holographic projector** and **LUMINA**, a ghost guide who always tells you which part is fact and which part is legend.
 
-**Live app:** LIVE_URL  ·  **Video:** (coming)  ·  **License:** MIT
+**Live app:** https://sovereign-library.onrender.com  ·  **Repo:** https://github.com/Bridgett50/sovereign-library  ·  **Video:** VIDEO_URL (to be published)  ·  **License:** MIT
+
+**Who it's for:** curious everyday readers who have met the Emerald Tablet only as a quote ("as above, so below") and want to see what the old texts actually say, plus students and researchers who need the witnesses side by side with sources. **The problem:** ancient texts circulate online as unsourced fragments, with legend and fact blurred together.
 
 ![The Sovereign Library on desktop](docs/screenshots/desktop.png)
 
@@ -19,7 +21,7 @@ the **Emerald Tablet** (*Tabula Smaragdina*) as a living parchment scroll in a n
    rights, and the passage on the 1541 page) → **Compare** two layers or two passages side by side.
 3. **Ask LUMINA.** Explain · Explore meanings · Compare · Fact vs Speculation. Every statement carries a visible label:
    **Documented**, **Translation note** or **Interpretation**.
-4. **Truth notes** (our favourite demo moment, verified against the sources):
+4. **Truth notes** (our favourite demo moment; see [research/verification-log.md](research/verification-log.md) for exactly what was checked and how):
    - Both Latin witnesses read ***meditatione*** (meditation). Newton's English says "**mediation**".
    - **"As above, so below" does not occur** in either witness. The text says what is below is *like* what is above.
 5. **Deep study** (one toggle): Newton's own Latin copy beside the 1541 print, verified variants, full citations.
@@ -35,7 +37,7 @@ node scripts/build-data.mjs        # rebuild data/tablet.json from research/sour
 ```
 
 ## How Kiro built this
-Kiro CLI 3.8.1 (V3 engine), headless. Every session's raw transcript is committed in [`kiro-logs/`](kiro-logs/).
+Kiro CLI 3.8.1 (V3 engine), headless. Every Kiro session's raw transcript (stream-json) is committed in [`kiro-logs/`](kiro-logs/), including failed and aborted runs.
 See [BUILD-REPORT.md](BUILD-REPORT.md) for exactly what Kiro wrote and what a human changed.
 
 | Kiro feature | Where | How it was used |
@@ -44,7 +46,7 @@ See [BUILD-REPORT.md](BUILD-REPORT.md) for exactly what Kiro wrote and what a hu
 | **Task execution** | `tasks.md` checkboxes | Kiro implemented every task in a separate default-mode session per spec, and ticked each one off. One spec (`provenance-rights`) was declared canonical, and Kiro reconciled the other two designs to it. |
 | **Steering** | [`.kiro/steering/`](.kiro/steering/) | `product.md` (vision, priorities, truth rules), `lumina-voice.md` (ghost voice and funny errors), `rights-allowlist.md` (public-domain allow-list), `tech.md` (zero-dependency stack, a11y, CSP). Written by a human, loaded by Kiro in every session. |
 | **Agent hooks** | [`.kiro/hooks/`](.kiro/hooks/) | `rights-guard`: on PreToolUse for every write, runs the validator and **denies** any source not on the allow-list, with LUMINA's error "I'm a ghost, not a pirate. That source isn't on the allow-list." `run-tests-after-write` / `run-tests-on-save`: run `node --test` after each write or save. Hook firings are visible in the session logs (`hook_update` events). |
-| **Custom agent** | [`.kiro/agents/source-verifier.json`](.kiro/agents/source-verifier.json) | A read-only research agent. It may only write `research/verification-log.md`. |
+| **Custom agents** | [`.kiro/agents/`](.kiro/agents/) | `source-verifier`: a research agent that may read anything and use the fetch MCP without prompting (`allowedTools`), and whose `write` tool is restricted to the single file `research/verification-log.md` (`toolsSettings.write.allowedPaths`). `judge-qc`: an independent mock judge on a different model family (gpt-5.6-luna) that may only write `docs/qc-report.md`. |
 | **MCP** | [`.kiro/settings/mcp.json`](.kiro/settings/mcp.json) | A fetch MCP server, used by the source-verifier to check every Newton passage against the online transcription and to read the Commons rights statements → [`research/verification-log.md`](research/verification-log.md). Its first attempt failed on a sandbox DNS setting; that log is kept in `kiro-logs/`. |
 | **Model strategy** | logs | Claude Sonnet for specs, LUMINA and verification; Claude Opus for the visual scroll and projector; Claude Haiku for scratch experiments. |
 
@@ -54,7 +56,7 @@ Only allow-listed public-domain sources are used, and the validator and hook enf
 |---|---|---|
 | *Tabula Smaragdina*, *De Alchemia* (Nuremberg: Petreius, 1541), p. 363 | Public domain | Wikimedia Commons, source e-rara / ZB Zürich |
 | Isaac Newton, Keynes MS 28 (English f. 2r–v; Latin f. 6r) | Public domain text | Transcription: *The Chymistry of Isaac Newton*, ed. W. R. Newman, Indiana University (2010), http://purl.dlib.indiana.edu/iudl/newton/ALCH00017 |
-| Heinrich Khunrath, *Amphitheatrum sapientiae aeternae* (1609), engraving | Public domain | Houghton Library, Harvard, via Wikimedia Commons |
+| Heinrich Khunrath, *Amphitheatrum sapientiae aeternae* (1609), engraving | Public domain in the United States (per Houghton Library, via Wikimedia Commons) | Typ 620.09.482, Houghton Library, Harvard University |
 | Modern rendering, plain-sense lines, interpretations, code | Ours (MIT) | This project |
 
 Interpretations are offered as possibilities, never as history. Nothing here claims the Tablet's age or authorship
@@ -62,7 +64,7 @@ beyond what the cited sources state.
 
 ## Security checklist
 - [x] No secrets, keys or tokens in the repo (scanned; there is also a `security-scan` test).
-- [x] No network calls at runtime; LUMINA is a deterministic offline guide (a "mock AI": no model, no API key, no cost).
+- [x] No external network calls and no model/API calls at runtime: only same-origin static data and images are loaded. LUMINA is a deterministic offline guide (a "mock AI": no model, no API key, no cost).
       Any future real model must be opt-in with a daily request cap (steering rule).
 - [x] Strict Content-Security-Policy meta tag; no third-party scripts, fonts, trackers or CDNs.
 - [x] No `eval`; DOM is built with `textContent` / `createElement`, never `innerHTML` with data (enforced by tests).
