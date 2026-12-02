@@ -14,13 +14,28 @@ The interface by which the projector (specified elsewhere) selects a passage or 
 included only to the extent needed to define LUMINA's inputs; the projector's own selection, reveal,
 enlarge, and layout behavior is out of scope.
 
+### Reconciliation with the canonical code (applied during implementation)
+
+The `provenance-rights` and `scroll-projector` specs were implemented first, so their code is canonical and
+this spec adapts to it instead of the other way round:
+
+- The engine is `src/lumina/lumina.mjs` and the panel is `src/lumina/lumina-panel.mjs` (not `assets/js/`).
+  `src/lumina/boot.mjs` attaches the panel to `#lumina-mount` through `src/projector/lumina-bridge.mjs`.
+- Tablet_Data is the real `data/tablet.json`: `passages` is an array; each passage has `layers`
+  (`latin1541`, `newtonLatin`, `newtonEnglish`, `modern`, each `{ text, sourceId, locator }`), `plainSense`, and
+  `notes[]` with `kind` of `Documented`, `Translation note` or `Interpretation`, plus `sourceIds`.
+- Rights_Allowlist is the real `data/rights-allowlist.json` (`sources[]` with `id`, `what`, `rights`,
+  `whereVerified`). A provenance id is allowed when it is the `id` of one of its `sources`.
+- Mode is the mode-store value: `"deep"` or `"everyday"`. Anything else is Everyday_Seeker.
+- Label text is `Documented`, `Translation note`, `Interpretation` (as in `product.md`). The Modern_Rendering
+  label text is "Modern rendering (original to this project)"; our plain-sense summary is labelled
+  "Plain sense (original to this project)" and counted as an Interpretation.
+- The four ghost messages come from `src/shared/ghost-messages.mjs`, the single source of truth.
+- Engine functions take an `options` object last: `{ mode, assetUnavailable }`.
+
 ### Assumptions made without user confirmation
 
-- `data/tablet.json` does not exist yet (it is produced by a separate spec from `research/sources.md`).
-  This spec assumes it will contain, per passage, the four layers (Latin Petreius, Latin Newton, English
-  Newton, Modern rendering), a provenance id per layer, zero or more translation notes, and zero or more
-  interpretations — matching the facts already recorded in `research/sources.md`. The exact JSON shape is
-  finalized in design.md.
+- (Superseded by the reconciliation above: `data/tablet.json` now exists and is canonical.)
 - "Offline asset" failure is modeled as the Projector/panel reporting an asset load failure to LUMINA_Engine
   (e.g., an image failed to load) rather than LUMINA_Engine performing its own asset fetch, since
   LUMINA_Engine itself makes no network or file-system calls.
@@ -31,6 +46,8 @@ enlarge, and layout behavior is out of scope.
   in Tablet_Data for each layer; LUMINA_Engine does not format citations beyond what is recorded.
 
 ## Glossary
+
+- **Truth_Note**: one of two featured Documented statements about passages 2 and 3 (Requirement 16).
 
 - **LUMINA_Engine**: The pure ES module (`lumina.js`) that composes LUMINA's responses deterministically
   from Tablet_Data and Rights_Allowlist, with no DOM access, no network access, and no randomness.
@@ -284,3 +301,43 @@ independently.
 2. THE LUMINA_Engine SHALL accept two Passage_Numbers or two Layer identifiers supplied by the Projector as
    the comparison targets of a Compare Action.
 3. THE LUMINA_Engine SHALL return a Response as a plain JavaScript object rather than writing to the DOM.
+
+### Requirement 16: Featured Truth Notes
+
+**User Story:** As a visitor, I want LUMINA to point out two well-known misunderstandings the sources settle,
+so that I leave knowing something true and can see exactly where it comes from.
+
+#### Acceptance Criteria
+
+1. WHEN passage 3 is selected, THE LUMINA_Panel SHALL feature a Truth_Note labelled Documented stating that
+   both Latin witnesses read "meditatione" ("by meditation") while Newton's English says "by the mediation of
+   one", that Newton's Latin adds "et consilio", and that whether Newton read a source that said "mediatione"
+   is not documented.
+2. WHEN passage 2 is selected, THE LUMINA_Panel SHALL feature a Truth_Note labelled Documented stating that
+   the popular phrase "As above, so below" occurs in neither witness and that the text says what is below is
+   like what is above.
+3. THE LUMINA_Engine SHALL give each Truth_Note its source ids (`petreius-1541`, `newton-keynes-28`) and quote
+   evidence lines that are exact substrings of the passage's layer text, with each layer's locator; Latin
+   evidence lines SHALL appear in Deep_Study Mode only.
+4. THE LUMINA_Engine SHALL build a Truth_Note only when the note it summarises (`p2-doc-9`, `p3-tn-2`) exists
+   in Tablet_Data and its source ids are in Rights_Allowlist.
+5. THE LUMINA_Engine SHALL place each Truth_Note first in the Documented section of a Fact_Vs_Speculation
+   Response, once, and the passage-3 note SHALL also carry the visible tag "Also a translation note" because
+   Tablet_Data records it with kind `Translation note`.
+6. WHILE no passage is selected, THE LUMINA_Panel SHALL offer a button for each passage that has a
+   Truth_Note, which selects and reveals that passage.
+
+### Requirement 17: One Path for Everyday Seekers
+
+**User Story:** As an everyday seeker, I want one obvious path, so that I am never asked to choose between
+modes or tools before I understand a passage.
+
+#### Acceptance Criteria
+
+1. WHEN a passage is selected, THE LUMINA_Panel SHALL explain it at once, without any further click.
+2. THE LUMINA_Panel SHALL offer Explore meanings, Fact vs speculation and Compare as optional follow-ups
+   from the same panel, and SHALL return to Explain when a different passage is selected.
+3. THE Sovereign_Library SHALL offer Deep_Study as a single toggle (the projector's existing control); the
+   LUMINA_Panel SHALL follow it without its own mode control.
+4. WHEN a passage row is selected on the scroll, THE row SHALL offer an "Ask LUMINA" button that moves
+   the guide into view and focus to her name.

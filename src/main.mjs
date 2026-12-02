@@ -1,5 +1,5 @@
 // Page entry point (CSP forbids inline scripts). Loads the shelf data once, builds the
-// projector state and mode store, renders the scroll, and opens the LUMINA mount point.
+// projector state and mode store, renders the scroll, and lights LUMINA (src/lumina/boot.mjs).
 
 import { el } from "./shared/dom.mjs";
 import { OFFLINE_ASSET } from "./shared/ghost-messages.mjs";
@@ -12,6 +12,7 @@ import { createModeStore } from "./projector/mode-store.mjs";
 import { creditsViewModel } from "./projector/view-models.mjs";
 import { createShelfUI, creditsSourcesNode, renderDataError } from "./projector/render.mjs";
 import { MOUNT_ID, EVENTS, emit, publishShelf } from "./projector/lumina-bridge.mjs";
+import "./lumina/boot.mjs";
 
 const $ = (id) => document.getElementById(id);
 

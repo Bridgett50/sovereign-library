@@ -15,6 +15,7 @@ export const LABELS = Object.freeze({
   selectPassage: (n) => `Select passage ${n}`,
   rowReveal: (n) => `Reveal passage ${n} as a hologram`,
   rowExamine: (n) => `Examine passage ${n}: sources, notes and the 1541 page`,
+  rowLumina: (n) => `Ask LUMINA about passage ${n}`,
   prev: "Previous passage",
   next: "Next passage",
   passageInput: "Passage number, 1 to 15",
@@ -68,12 +69,14 @@ function rowNode(p, actions) {
   ]);
   const reveal = el("button", { attrs: { type: "button", class: "row-btn", "aria-label": LABELS.rowReveal(p.number) }, text: "Reveal" });
   const examine = el("button", { attrs: { type: "button", class: "row-btn", "aria-label": LABELS.rowExamine(p.number) }, text: "Examine" });
+  const ask = el("button", { attrs: { type: "button", class: "row-btn row-btn-guide", "aria-label": LABELS.rowLumina(p.number) }, text: "Ask LUMINA" });
   reveal.addEventListener("click", () => actions.rowAction(p.number, "reveal"));
   examine.addEventListener("click", () => actions.rowAction(p.number, "examine"));
+  ask.addEventListener("click", () => actions.rowAction(p.number, "lumina"));
   const li = el("li", { attrs: { class: "passage", id: `passage-${p.number}`, "data-n": p.number } }, [
     el("div", { attrs: { class: "passage-num" } }, [button]),
     el("div", { attrs: { class: "cells" } }, p.cells.map((c) => cellNode(c, c.key === "latin1541" ? p.witness : null))),
-    el("div", { attrs: { class: "row-actions", hidden: "" } }, [reveal, examine]),
+    el("div", { attrs: { class: "row-actions", hidden: "" } }, [reveal, examine, ask]),
   ]);
   button.addEventListener("click", () => actions.select(p.number));
   li.addEventListener("click", (event) => {
@@ -324,11 +327,20 @@ export function createShelfUI({ doc, win, nodes, tabletData, allowList, projecto
     select: (n) => projector.select(n),
     rowAction(n, which) {
       projector.select(n);
+      if (which === "lumina") return askLumina();
       if (which === "reveal") projector.reveal();
       else projector.examine();
       bringStageIntoView(true);
     },
   };
+
+  // The guide answers on select (src/lumina); this brings her into view and moves focus to her name.
+  function askLumina() {
+    const guide = doc.getElementById("lumina-mount");
+    if (!guide) return;
+    guide.scrollIntoView({ behavior, block: "start" });
+    doc.getElementById("lumina-title")?.focus({ preventScroll: true });
+  }
 
   function bringStageIntoView(moveFocus) {
     const rect = nodes.projector.getBoundingClientRect();
