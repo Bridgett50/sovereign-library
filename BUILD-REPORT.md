@@ -17,15 +17,18 @@ Raw transcripts of every Kiro session are in `kiro-logs/*.jsonl`. Credits come f
 | 9 | impl-3-lumina-guide | default mode, tasks | claude-sonnet-5.5 | 37.62 | LUMINA engine + panel, featured truth notes (211 tests) |
 | 10 | hook-demo-0-steering-refusal | default mode | claude-haiku-5.5 | 0.02 | Kiro refused to add a copyrighted source, citing the steering allow-list |
 | 11 | impl-4-guard-gap-and-hook-demo | default mode | claude-sonnet-5.5 | 6.70 | tests-first fix for unknown layer keys; one sanctioned write was **denied by the rights-guard hook** (quoted in log) |
-| 12 | qc-judge | custom agent (judge-qc) | see QC report | see below | docs/qc-report.md |
+| 12 | qc-judge-1 | custom agent judge-qc | gpt-5.6-luna | 3.05 | independent mock judging, pass 1: 8.0/10 (docs/qc-report.md history) |
+| 13 | impl-5-qc1-fixes | default mode | claude-sonnet-5.5 | 17.11 | one clear first-run path, focus + short status, 375 px layout, Khunrath rights wording |
+| 14 | agent-source-verifier-pass2 | custom agent | claude-sonnet-5.5 | 4.59 | read the 1541 page image: 11 MATCH + 4 punctuation-only; confirmed *meditatione* and the absence of "as above, so below" |
 
-Spec and build total, sessions 1–11: **≈198.7 credits**, plus 0.29 credits for an earlier scratch test outside this repo.
+Total, sessions 1–14: **≈223.4 credits** (QC pass 2 is added in the QC report), plus 0.29 credits for an earlier scratch test outside this repo.
 
 ## Written by a human (or the research assistant), not by Kiro
 - `.kiro/steering/*.md` (all four), `.kiro/settings/mcp.json`, `.kiro/agents/source-verifier.json` (Kiro auto-upgraded it to V3 format), `.kiro/agents/judge-qc.json`.
 - `research/sources.md`: transcription of the 1541 page and Newton texts, the verified-differences list, and the per-passage plain-sense and interpretation lines.
 - Source images in `assets/sources/` (downloaded from Wikimedia Commons; the Khunrath engraving resized to 2000 px).
-- `README.md`, `LICENSE`, this file, `docs/` (screenshots, video script, QC prompt).
+- `README.md`, `LICENSE`, this file, `docs/` (screenshots, video script, QC prompt, accessibility audit).
+- `docs/demo/sovereign-library-demo.mp4`: recorded by the research assistant with a headless-Chrome screencast of the live site, plus code cards rendered from the real repo files; assembled with ffmpeg. Captions are burned in; no narration or music. Click highlights and captions are overlays added only during recording.
 - `.gitignore`.
 - **Hand fix in code (one):** `src/provenance/mount.mjs` `loadJson` now retries twice. On the very first live load after deploy, the page showed the "candle flickered" ghost error once; a reload worked. Commit "Hand fix: retry data fetch…".
 - **Hand fix in code (two):** `scripts/build-data.mjs` image caption for the 1541 page corrected to what verifier pass 2 actually saw ("Hortula=" at the foot, not a commentary start), with the matching regex in `test/models-unit.test.mjs`; `data/tablet.json` rebuilt. Also corrected two unverified details in `research/sources.md` (the "above the line" claim and "the only place he offers two words", which passage 7 contradicts).
