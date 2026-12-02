@@ -1212,6 +1212,36 @@
       "rightsStatus": "Public domain in the United States (per Houghton Library, via Wikimedia Commons)",
       "role": "context",
       "extraCaption": "Context image only. The engraving is from Houghton Library."
+    },
+    {
+      "id": "concept-bg-chamber",
+      "file": "assets/art/bg-chamber.webp",
+      "title": "Limestone reading room background (decorative concept art)",
+      "sourceId": "concept-art-chatgpt-2026",
+      "credit": "Concept art generated with ChatGPT for Loving Grace Technologies.",
+      "rightsStatus": "Owner-created concept art, decorative only; not historical evidence and not a manuscript",
+      "role": "decorative-art",
+      "extraCaption": "The papyrus-room look is decorative concept art, not a historical image or a manuscript."
+    },
+    {
+      "id": "concept-brass-projector",
+      "file": "assets/art/brass-projector.webp",
+      "title": "Brass magic-lantern projector (decorative concept art)",
+      "sourceId": "concept-art-chatgpt-2026",
+      "credit": "Concept art generated with ChatGPT for Loving Grace Technologies.",
+      "rightsStatus": "Owner-created concept art, decorative only; not historical evidence and not a manuscript",
+      "role": "decorative-art",
+      "extraCaption": "The papyrus-room look is decorative concept art, not a historical image or a manuscript."
+    },
+    {
+      "id": "concept-lantern-beam",
+      "file": "assets/art/lantern-beam.webp",
+      "title": "Lantern beam haze (decorative concept art)",
+      "sourceId": "concept-art-chatgpt-2026",
+      "credit": "Concept art generated with ChatGPT for Loving Grace Technologies.",
+      "rightsStatus": "Owner-created concept art, decorative only; not historical evidence and not a manuscript",
+      "role": "decorative-art",
+      "extraCaption": "The papyrus-room look is decorative concept art, not a historical image or a manuscript."
     }
   ]
 }

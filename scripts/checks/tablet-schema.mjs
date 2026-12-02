@@ -7,7 +7,7 @@ import { makeViolation } from "./violation.mjs";
 export const TABLET_FILE = "data/tablet.json";
 export const LAYER_KEYS = ["latin1541", "newtonLatin", "newtonEnglish", "modern"];
 export const NOTE_KINDS = ["Documented", "Translation note", "Interpretation"];
-export const IMAGE_ROLES = ["source-page", "context"];
+export const IMAGE_ROLES = ["source-page", "context", "decorative-art"];
 export const MODERN_SOURCE = "original-2026";
 
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);

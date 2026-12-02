@@ -12,7 +12,7 @@
   --holo-text: #dcfbea;
   --holo-label: #7fe6b8;
   --parchment: #efe0bb;
-  --parchment-edge: #dcc38f;
+  --parchment-edge: #e2cb9b; /* lifted from #dcc38f so the grain keeps the same net tone */
   --parchment-lit: #e3ecc9;
   --ink: #2a1c0d;
   --ink-soft: #53391b;
@@ -31,18 +31,35 @@
   --glow-gold: rgba(227, 196, 107, 0.45);
   --zoom: 1;
   --radius: 0.6rem;
+  /* Papyrus grain: every new texture layer lives here, total alpha 0.11 (the grain budget). */
+  --papyrus-grain:
+    repeating-linear-gradient(0deg, rgba(110, 75, 30, 0.015) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(0deg, rgba(110, 75, 30, 0.015) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(90deg, rgba(100, 70, 28, 0.015) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgba(100, 70, 28, 0.015) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(0deg, transparent 0 9.2rem, rgba(90, 60, 25, 0.05) 9.2rem calc(9.2rem + 2px));
+  --papyrus-rim: inset 0 0 0 2px rgba(120, 80, 30, 0.18); /* outer 2px only, outside the text area */
+  /* Projector rig. The sprite (brass-projector.webp, 385x350) is at the top-right corner of the panel with its
+     lens at 4.2% / 43.9% of the picture. --lens-x and --lens-y are that lens measured in the panel, so the beam
+     can start exactly there. On a phone the sprite is centred (see the 480px rule). */
+  --projector-pad-x: clamp(0.75rem, 2vw, 1.25rem);
+  --sprite-w: 8.5rem;
+  --lens-x: calc(100% - var(--projector-pad-x) - var(--sprite-w) * 0.958);
+  --lens-y: calc(var(--sprite-w) * 0.399);
+  --veil: 0.84; /* dark veil over the room art; allowed range 0.78 to 0.88 (test/restyle-contrast.test.mjs) */
 }
 
 html { scroll-padding-top: 1rem; }
 body {
   min-height: 100vh;
   font-family: var(--serif);
-  background-color: var(--night);
+  background-color: var(--night); /* fallback if the room art does not load */
   background-image:
-    radial-gradient(ellipse 60% 45% at 82% 8%, rgba(95, 214, 164, 0.14), transparent 70%),
-    radial-gradient(ellipse 55% 50% at 6% 92%, rgba(227, 160, 80, 0.13), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 95% 95%, rgba(227, 160, 80, 0.09), transparent 70%),
-    linear-gradient(180deg, #08100d 0%, #070b0a 40%, #050807 100%);
+    linear-gradient(rgba(7, 11, 10, var(--veil)), rgba(7, 11, 10, var(--veil))),
+    url("../assets/art/bg-chamber.webp");
+  background-size: auto, cover;
+  background-position: 0 0, center 30%;
+  background-repeat: no-repeat;
   background-attachment: fixed;
   text-rendering: optimizeLegibility;
   font-kerning: normal;
@@ -81,7 +98,7 @@ body {
 
 .shelves {
   position: absolute; inset: -2% -2% 0;
-  opacity: 0.55;
+  opacity: 0.30;
   background:
     /* shelf boards */
     repeating-linear-gradient(180deg, transparent 0 148px, #1b120a 148px 160px, #0a0705 160px 164px),
@@ -92,6 +109,12 @@ body {
   -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, transparent 30%, #000 85%);
   mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, transparent 30%, #000 85%);
   filter: blur(1.2px) saturate(0.8);
+}
+.night::after { /* dark-only vignette under the candles and shelves: it can only add contrast */
+  content: "";
+  position: absolute; inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 70% 60% at 50% 40%, transparent 55%, rgba(3, 5, 4, 0.55));
 }
 .shelves::after {
   content: "";
@@ -317,26 +340,31 @@ body {
   color: var(--ink);
   background-color: var(--parchment);
   background-image:
+    var(--papyrus-grain),
     radial-gradient(ellipse 30% 20% at 18% 12%, rgba(160, 110, 50, 0.13), transparent 70%),
     radial-gradient(ellipse 22% 14% at 82% 38%, rgba(140, 95, 40, 0.11), transparent 70%),
     radial-gradient(ellipse 28% 18% at 30% 72%, rgba(150, 105, 45, 0.1), transparent 70%),
     radial-gradient(circle at 70% 88%, rgba(120, 80, 30, 0.1), transparent 22%),
     repeating-linear-gradient(0deg, rgba(120, 85, 40, 0.025) 0 2px, transparent 2px 5px),
     linear-gradient(90deg, var(--parchment-edge), var(--parchment) 9%, var(--parchment) 91%, var(--parchment-edge));
-  box-shadow: inset 0 0 3.5rem rgba(120, 78, 28, 0.35), inset 0 1.5rem 1.5rem -1rem rgba(60, 35, 10, 0.45), inset 0 -1.5rem 1.5rem -1rem rgba(60, 35, 10, 0.45);
-  /* deckled side edges: two out-of-step rows of bites per side */
+  box-shadow: var(--papyrus-rim), inset 0 0 3.5rem rgba(120, 78, 28, 0.35), inset 0 1.5rem 1.5rem -1rem rgba(60, 35, 10, 0.45), inset 0 -1.5rem 1.5rem -1rem rgba(60, 35, 10, 0.45);
+  /* deckled side edges: three out-of-step rows of bites per side (periods 11, 17, 23 and 13, 19, 29) */
   -webkit-mask:
     linear-gradient(#000 0 0) center / calc(100% - 14px) 100% no-repeat,
     radial-gradient(circle at 7px 50%, #000 5px, transparent 5.5px) left top / 14px 11px repeat-y,
     radial-gradient(circle at 7px 50%, #000 4px, transparent 4.6px) left top 4px / 14px 17px repeat-y,
+    radial-gradient(circle at 7px 50%, #000 4.5px, transparent 5.1px) left top 9px / 14px 23px repeat-y,
     radial-gradient(circle at 7px 50%, #000 5px, transparent 5.5px) right top / 14px 13px repeat-y,
-    radial-gradient(circle at 7px 50%, #000 4px, transparent 4.6px) right top 6px / 14px 19px repeat-y;
+    radial-gradient(circle at 7px 50%, #000 4px, transparent 4.6px) right top 6px / 14px 19px repeat-y,
+    radial-gradient(circle at 7px 50%, #000 4.5px, transparent 5.1px) right top 13px / 14px 29px repeat-y;
   mask:
     linear-gradient(#000 0 0) center / calc(100% - 14px) 100% no-repeat,
     radial-gradient(circle at 7px 50%, #000 5px, transparent 5.5px) left top / 14px 11px repeat-y,
     radial-gradient(circle at 7px 50%, #000 4px, transparent 4.6px) left top 4px / 14px 17px repeat-y,
+    radial-gradient(circle at 7px 50%, #000 4.5px, transparent 5.1px) left top 9px / 14px 23px repeat-y,
     radial-gradient(circle at 7px 50%, #000 5px, transparent 5.5px) right top / 14px 13px repeat-y,
-    radial-gradient(circle at 7px 50%, #000 4px, transparent 4.6px) right top 6px / 14px 19px repeat-y;
+    radial-gradient(circle at 7px 50%, #000 4px, transparent 4.6px) right top 6px / 14px 19px repeat-y,
+    radial-gradient(circle at 7px 50%, #000 4.5px, transparent 5.1px) right top 13px / 14px 29px repeat-y;
 }
 .sheet-inner { padding: 2.4rem clamp(1rem, 4vw, 3rem) 2rem; }
 
@@ -577,7 +605,7 @@ body[data-selection="none"] .lumina-pick .pick-short { font-size: 0.95rem; }
 
 .projector {
   position: relative;
-  padding: 0 clamp(0.75rem, 2vw, 1.25rem) 1.25rem;
+  padding: 0 var(--projector-pad-x) 1.25rem;
   background:
     radial-gradient(ellipse 80% 40% at 50% 0%, rgba(95, 214, 164, 0.13), transparent 70%),
     linear-gradient(180deg, rgba(16, 27, 23, 0.94), rgba(8, 15, 12, 0.96));
@@ -587,32 +615,40 @@ body[data-selection="none"] .lumina-pick .pick-short { font-size: 0.95rem; }
 }
 .projector:focus { outline: none; }
 
+/* The brass projector: the picture itself, drawn as a background. Decorative, aria-hidden, no pointer events.
+   Not mirrored or rotated: its lens faces left, into the stage. */
 .projector-device {
-  display: flex;
-  justify-content: center;
-  height: 3.2rem;
-  margin: 0 auto 0.4rem;
-}
-.projector-device::before { /* brass housing */
-  content: "";
-  position: absolute;
-  top: 0; left: 50%;
-  width: 9rem; height: 1.7rem;
-  transform: translateX(-50%);
-  border-radius: 0 0 1.5rem 1.5rem;
-  background: linear-gradient(180deg, #5c4616, var(--gold) 45%, var(--gold-deep));
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
-}
-.lens {
   position: relative;
-  top: 0.65rem;
-  width: 2.6rem; height: 2.6rem;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #f3fff8 0 8%, #8ff0c4 22%, #1d8e60 55%, #06301f 75%);
-  box-shadow: 0 0 0 0.3rem #3b2d0e, 0 0 0 0.45rem var(--gold-deep), 0 0 1.6rem 0.4rem var(--glow-emerald);
-  animation: lens 3.8s ease-in-out infinite;
+  width: var(--sprite-w);
+  height: auto;
+  aspect-ratio: 385 / 350;
+  margin: 0 0 0.4rem auto; /* right end of the band above the toolbar */
+  background: url("../assets/art/brass-projector.webp") center / contain no-repeat;
+  pointer-events: none;
 }
-@keyframes lens { 0%, 100% { box-shadow: 0 0 0 0.3rem #3b2d0e, 0 0 0 0.45rem var(--gold-deep), 0 0 1.4rem 0.3rem var(--glow-emerald); } 50% { box-shadow: 0 0 0 0.3rem #3b2d0e, 0 0 0 0.45rem var(--gold-deep), 0 0 2.4rem 0.7rem var(--glow-emerald); } }
+.projector-device::before { content: none; } /* the old CSS-drawn housing is gone */
+/* Lens glow: only a soft light on the sprite's lens, no ring and no box. It never takes the pointer. */
+.lens {
+  position: absolute;
+  left: 4.2%; top: 43.9%;
+  width: 20%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(143, 240, 196, 0.85), rgba(95, 214, 164, 0.35) 45%, transparent 70%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0.55; /* idle */
+  transition: opacity 0.6s ease;
+  animation: lens-glow 3.8s ease-in-out infinite;
+}
+/* scale only: an opacity keyframe would override the three selection levels below */
+@keyframes lens-glow {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.92); }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+}
+body[data-selection="chosen"] .lens { opacity: 0.85; }
+body:not([data-view="none"]) .lens { opacity: 1; }
 
 .toolbar {
   display: flex;
@@ -696,17 +732,34 @@ body[data-selection="none"] .lumina-pick .pick-short { font-size: 0.95rem; }
   position: absolute;
   z-index: 0;
   left: 0; right: 0;
-  top: 2.4rem; bottom: 0;
+  top: var(--lens-y); bottom: 0;
   pointer-events: none;
-  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+  clip-path: polygon(var(--lens-x) 0, 100% 100%, 0 100%); /* apex at the lens, fanning down and to the left */
   background:
     repeating-linear-gradient(180deg, rgba(95, 214, 164, 0.05) 0 2px, transparent 2px 5px),
     linear-gradient(180deg, rgba(143, 240, 196, 0.32), rgba(95, 214, 164, 0.1) 30%, rgba(95, 214, 164, 0.03) 80%, transparent);
-  opacity: 0.4;
+  opacity: 0.35; /* idle: nothing chosen */
   transition: opacity 0.6s ease;
   animation: beam 5s ease-in-out infinite;
 }
-body:not([data-view="none"]) .beam { opacity: 0.85; }
+/* Haze: lantern-beam.webp used as a mask over an emerald and gold gradient. In the file the tip is at 89% of the
+   width and 80% of the height; flipped upright-down it is at 89% / 20%. The box is placed so that tip lands on the
+   apex: its width is lens-x / 0.89 from the left edge, and it starts 25% (0.2 x 125%) above the beam. */
+@supports ((-webkit-mask: none) or (mask: none)) {
+  .projector > .beam::before {
+    content: "";
+    position: absolute;
+    top: -25%; height: 125%;
+    left: 0; width: calc(var(--lens-x) / 0.89);
+    transform: scaleY(-1);
+    background: linear-gradient(0deg, rgba(227, 196, 107, 0.55), rgba(95, 214, 164, 0.5) 60%, transparent);
+    -webkit-mask: url("../assets/art/lantern-beam.webp") 0 0 / 100% 100% no-repeat;
+            mask: url("../assets/art/lantern-beam.webp") 0 0 / 100% 100% no-repeat;
+    transition: opacity 0.6s ease;
+  }
+}
+body[data-selection="chosen"] .beam { opacity: 0.60; } /* a passage is selected */
+body:not([data-view="none"]) .beam { opacity: 0.90; } /* revealed, examined or compared */
 @keyframes beam { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
 
 .stage {
@@ -1072,6 +1125,9 @@ body:not([data-view="none"]) .beam { opacity: 0.85; }
 /* ---------- small screens ---------- */
 
 @media (max-width: 480px) {
+  /* a small brass sprite centred above the controls; the apex follows its lens */
+  :root { --sprite-w: 6.5rem; --lens-x: calc(50% - var(--sprite-w) * 0.458); }
+  .projector-device { margin: 0 auto 0.4rem; }
   body { font-size: 1rem; }
   .site-header { padding-top: 0.9rem; }
   .eyebrow { letter-spacing: 0.16em; }
@@ -1082,12 +1138,18 @@ body:not([data-view="none"]) .beam { opacity: 0.85; }
   .moon-window { display: none; }
   .candle { opacity: 0.5; }
 }
+@media (max-width: 340px) {
+  /* too narrow for the sprite: hide it and start the beam at the top centre */
+  :root { --lens-x: 50%; --lens-y: 0.5rem; }
+  .projector-device { display: none; }
+}
 
 /* ---------- reduced motion: end states, no movement ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   .sheet, .roller-top, .roller-bottom .rod, .materialize { animation: none !important; max-height: none; }
   .btn-begin, .flame, .candle::before, .motes, .lens, .lumina-orb, .truth-note, .lumina-enter, .beam, .stage::after, .region-box, .passage.is-selected::before { animation: none !important; }
+  .beam, .beam::before, .lens { animation: none !important; transition: none !important; }
   .stage::after { display: none; }
   .library { transition: none; }
   .copy-link, .copy-link-box, .citation-copy, .copy-fallback { transition: none; }

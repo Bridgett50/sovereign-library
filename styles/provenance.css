@@ -94,6 +94,10 @@ a {
 .credits-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .credits-header h2 { color: var(--gold); margin: 0; }
 .credit-entry { margin: 1rem 0; padding: 1rem; background: var(--panel); border: 1px solid var(--gold); border-radius: 0.5rem; }
+/* Decorative concept art: one credit line and one note, no thumbnails. */
+.credit-concept-art { margin: 1rem 0; padding: 1rem; background: var(--panel); border: 1px solid var(--gold); border-radius: 0.5rem; color: var(--text); overflow-wrap: anywhere; }
+.credit-concept-art p { margin: 0 0 0.5rem; }
+.credit-concept-art p:last-child { margin-bottom: 0; }
 .credit-entry img { display: block; max-width: 100%; height: auto; margin-bottom: 0.5rem; }
 .image-error { font-style: italic; }
 

@@ -7,6 +7,7 @@
 import { el } from "../shared/dom.mjs";
 import { OFFLINE_ASSET } from "../shared/ghost-messages.mjs";
 import { getCredits } from "./credits-model.mjs";
+import { DECORATIVE_ROLE } from "../shared/sources.mjs";
 import { renderVerified } from "../provenance/provenance-panel.mjs";
 
 // Caption for one image: reused by any place that shows an image (Requirement 7.3).
@@ -34,6 +35,33 @@ export function renderImageFigure(record) {
   return figure;
 }
 
+// Decorative records share one credit line and note. Returns the unique (credit, note) pairs of the
+// records with role "decorative-art", in first-seen order. Pure: the input is not changed.
+export function groupDecorativeCredits(records) {
+  const seen = new Set();
+  const out = [];
+  for (const r of records) {
+    if (r.role !== DECORATIVE_ROLE) continue;
+    const key = r.credit + "\u0000" + (r.extraCaption ?? "");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ credit: r.credit, note: r.extraCaption });
+  }
+  return out;
+}
+
+// One block for all the decorative art: the credit line and the note, as text only, no figures.
+function renderDecorativeCredits(pairs) {
+  return el(
+    "div",
+    { attrs: { class: "credit-concept-art" } },
+    pairs.flatMap(({ credit, note }) => [
+      el("p", { attrs: { class: "concept-art-credit" }, text: credit }),
+      note ? el("p", { attrs: { class: "concept-art-note" }, text: note }) : null,
+    ]),
+  );
+}
+
 function isFocusable(node) {
   if (node.hasAttribute("hidden") || node.hasAttribute("disabled")) return false;
   if (node.tagName === "BUTTON") return true;
@@ -56,6 +84,9 @@ export const CREDITS_CLOSED = "Credits closed";
 
 export function createCreditsPanel(tabletData, allowList, { announce = () => {} } = {}) {
   const records = getCredits(tabletData, allowList);
+  const figures = records.filter((r) => r.role !== DECORATIVE_ROLE).map(renderImageFigure);
+  const decorative = groupDecorativeCredits(records);
+  if (decorative.length) figures.push(renderDecorativeCredits(decorative));
   const statusLine = el("p", { attrs: { class: "visually-hidden", role: "status", "aria-live": "polite" } });
   const heading = el("h2", { attrs: { id: "credits-heading", tabindex: "-1" }, text: "Image credits" });
   const closeButton = el("button", { attrs: { type: "button", class: "credits-close" }, text: "Close" });
@@ -65,7 +96,7 @@ export function createCreditsPanel(tabletData, allowList, { announce = () => {} 
     [
       el("div", { attrs: { class: "credits-header" } }, [heading, closeButton]),
       statusLine,
-      el("div", { attrs: { class: "credits-list" } }, records.map(renderImageFigure)),
+      el("div", { attrs: { class: "credits-list" } }, figures),
     ],
   );
 

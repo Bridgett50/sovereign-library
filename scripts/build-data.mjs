@@ -1,5 +1,5 @@
 // Data_Builder: research/sources.md -> data/tablet.json
-// Offline and deterministic. Facts come only from research/sources.md; the two
+// Offline and deterministic. Facts come only from research/sources.md; the
 // image entries are the one hand-authored constant (see IMAGES below).
 //
 // CLI: node scripts/build-data.mjs [rootDir]   (rootDir defaults to the cwd)
@@ -62,6 +62,12 @@ function sourceRegion(n) {
   return { imageId: "petreius-page-363", sourceId: "petreius-1541", approximate: true, xPct, yPct, widthPct, heightPct };
 }
 
+// Credit line and note for the three decorative concept-art images (research/sources.md,
+// "Decorative art (not a witness)"). They reach the page only through data/tablet.json.
+export const CONCEPT_ART_CREDIT = "Concept art generated with ChatGPT for Loving Grace Technologies.";
+export const CONCEPT_ART_NOTE = "The papyrus-room look is decorative concept art, not a historical image or a manuscript.";
+const CONCEPT_ART_RIGHTS = "Owner-created concept art, decorative only; not historical evidence and not a manuscript";
+
 // Hand-authored once, emitted unchanged on every run. All wording comes from
 // research/sources.md and .kiro/steering/rights-allowlist.md.
 export const IMAGES = [
@@ -86,6 +92,20 @@ export const IMAGES = [
     role: "context",
     extraCaption: "Context image only. The engraving is from Houghton Library.",
   },
+  ...[
+    ["concept-bg-chamber", "assets/art/bg-chamber.webp", "Limestone reading room background (decorative concept art)"],
+    ["concept-brass-projector", "assets/art/brass-projector.webp", "Brass magic-lantern projector (decorative concept art)"],
+    ["concept-lantern-beam", "assets/art/lantern-beam.webp", "Lantern beam haze (decorative concept art)"],
+  ].map(([id, file, title]) => ({
+    id,
+    file,
+    title,
+    sourceId: "concept-art-chatgpt-2026",
+    credit: CONCEPT_ART_CREDIT,
+    rightsStatus: CONCEPT_ART_RIGHTS,
+    role: "decorative-art",
+    extraCaption: CONCEPT_ART_NOTE,
+  })),
 ];
 
 // Verified-difference items that are Documented facts about the witnesses.

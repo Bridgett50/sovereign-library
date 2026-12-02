@@ -25,6 +25,9 @@ the **Emerald Tablet** (*Tabula Smaragdina*) as a living parchment scroll in a n
    - Both Latin witnesses read ***meditatione*** (meditation). Newton's English says "**mediation**".
    - **"As above, so below" does not occur** in either witness. The text says what is below is *like* what is above.
 5. **Deep study** (one toggle): Newton's own Latin copy beside the 1541 print, verified variants, full citations.
+6. **Look around the Papyrus Reading Room.** The page is a limestone reading room at night, the scroll is papyrus, and a brass
+   lantern in the corner of the projector throws a beam that brightens as you select and reveal a passage. It is decoration only
+   (see [docs/papyrus-room-verification.md](docs/papyrus-room-verification.md)).
 
 ## Cite and link
 - **Deep links.** `#passage-N` (N from 1 to 15, no leading zero) opens that passage, revealed. Selecting a passage updates
@@ -86,13 +89,14 @@ See [BUILD-REPORT.md](BUILD-REPORT.md) for exactly what Kiro wrote and what a hu
 | **Model strategy** | logs | Claude Sonnet for specs, LUMINA and verification; Claude Opus for the visual scroll and projector; Claude Haiku for scratch experiments. |
 
 ## Sources and rights
-Only allow-listed public-domain sources are used, and the validator and hook enforce it.
+Only allow-listed sources are used, and the validator and hook enforce it. Every text source is public domain; the decorative owner-made concept art is also allow-listed and credited, and it can never back text.
 | Source | Rights | Credit |
 |---|---|---|
 | *Tabula Smaragdina*, *De Alchemia* (Nuremberg: Petreius, 1541), p. 363 | Public domain | Wikimedia Commons, marked Public domain, source e-rara (the Commons page does not name the holding library) |
 | Isaac Newton, Keynes MS 28 (English f. 2r–v; Latin f. 6r) | Public domain text | Transcription: *The Chymistry of Isaac Newton*, ed. W. R. Newman, Indiana University (2010), http://purl.dlib.indiana.edu/iudl/newton/ALCH00017 |
 | Heinrich Khunrath, *Amphitheatrum sapientiae aeternae* (1609), engraving | Public domain in the United States (per Houghton Library, via Wikimedia Commons) | Typ 620.09.482, Houghton Library, Harvard University |
 | Modern rendering, plain-sense lines, interpretations, code | Ours (MIT) | This project |
+| Concept art in `assets/art/` (room background, brass projector, beam haze), generated with ChatGPT | Owner-created, decorative only; not public domain, not evidence, not a manuscript | Concept art generated with ChatGPT for Loving Grace Technologies. |
 
 Interpretations are offered as possibilities, never as history. Nothing here claims the Tablet's age or authorship
 beyond what the cited sources state.

@@ -10,6 +10,8 @@ export const LAYER_SOURCE = {
   modern: "original-2026",
 };
 const KHUNRATH = "khunrath-1609";
+const CONCEPT = "concept-art-chatgpt-2026";
+const DECORATIVE = "decorative-art";
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 
 export function checkSourceRules(fileSource, context) {
@@ -30,12 +32,22 @@ export function checkSourceRules(fileSource, context) {
           add("layer-mapping", where, `layer "${key}" must cite ${LAYER_SOURCE[key]}, not ${layer.sourceId}`);
         }
         if (layer.sourceId === KHUNRATH) add("khunrath-not-text", where, "khunrath-1609 is a context image only and cannot back a text layer");
+        if (layer.sourceId === CONCEPT) add("concept-art-not-text", where, `${CONCEPT} is decorative art only and cannot back a text layer`);
       }
+    }
+    if (isObject(p.plainSense) && p.plainSense.sourceId === CONCEPT) {
+      add("concept-art-not-text", `${label} / plainSense`, `${CONCEPT} is decorative art only and cannot back a plain sense`);
+    }
+    if (isObject(p.sourceRegion) && p.sourceRegion.sourceId === CONCEPT) {
+      add("concept-art-not-text", `${label} / sourceRegion`, `${CONCEPT} is decorative art only and cannot back a source region`);
     }
     if (Array.isArray(p.notes)) {
       p.notes.forEach((n, j) => {
         if (isObject(n) && Array.isArray(n.sourceIds) && n.sourceIds.includes(KHUNRATH)) {
           add("khunrath-not-text", `${label} / note ${j}`, "khunrath-1609 is a context image only and cannot back a note");
+        }
+        if (isObject(n) && Array.isArray(n.sourceIds) && n.sourceIds.includes(CONCEPT)) {
+          add("concept-art-not-text", `${label} / note ${j}`, `${CONCEPT} is decorative art only and cannot back a note`);
         }
       });
     }
@@ -49,6 +61,17 @@ export function checkSourceRules(fileSource, context) {
     }
     if (img.sourceId === "petreius-1541" && img.role !== "source-page") {
       add("petreius-role", where, 'an image citing petreius-1541 must have role "source-page"');
+    }
+    const cites = img.sourceId === CONCEPT;
+    const decorative = img.role === DECORATIVE;
+    if (cites !== decorative) {
+      add(
+        "concept-art-role",
+        where,
+        cites
+          ? `an image citing ${CONCEPT} must have role "${DECORATIVE}"`
+          : `an image with role "${DECORATIVE}" must cite ${CONCEPT}`,
+      );
     }
   });
   return out;

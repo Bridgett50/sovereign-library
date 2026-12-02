@@ -146,9 +146,10 @@ test("compareViewModel: both targets with provenance, in canonical order", () =>
 
 test("creditsViewModel: every referenced source, including khunrath-1609, plus every image", () => {
   const c = vm.creditsViewModel(real, allow);
-  assert.deepEqual(c.sources.map((s) => s.id), ["petreius-1541", "newton-keynes-28", "khunrath-1609", "original-2026"]);
+  assert.deepEqual(c.sources.map((s) => s.id), ["petreius-1541", "newton-keynes-28", "khunrath-1609", "original-2026", "concept-art-chatgpt-2026"]);
   assert.ok(c.sources.every((s) => s.what && s.rights && s.whereVerified));
   assert.deepEqual(c.sources.find((s) => s.id === "khunrath-1609").usedFor, ["image"]);
+  assert.deepEqual(c.sources.find((s) => s.id === "concept-art-chatgpt-2026").usedFor, ["image"]);
   const k = c.images.find((i) => i.source.id === "khunrath-1609");
   assert.ok(k.credit && k.rightsStatus);
   assert.equal(c.images.length, real.images.length);

@@ -5,6 +5,7 @@
 import { el } from "../shared/dom.mjs";
 import { OFFLINE_ASSET } from "../shared/ghost-messages.mjs";
 import { getProvenance } from "./provenance-model.mjs";
+import { DECORATIVE_SOURCE_IDS } from "../shared/sources.mjs";
 
 export const EMPTY_PROMPT = "Select a passage from 1 to 15 to see its provenance.";
 const DEFAULT_LAYERS = ["latin1541", "newtonEnglish", "modern"];
@@ -57,7 +58,9 @@ export function renderNote(note) {
 
 // Deep-study: the full citation text of every Source on the allow-list.
 export function renderCitations(allowList) {
-  const sources = allowList && Array.isArray(allowList.sources) ? allowList.sources : [];
+  const all = allowList && Array.isArray(allowList.sources) ? allowList.sources : [];
+  // Decorative art backs no text, so it is credited in the Credits dialog and not listed here.
+  const sources = all.filter((s) => !DECORATIVE_SOURCE_IDS.includes(s?.id));
   return el("section", { attrs: { class: "citations", "aria-labelledby": "citations-heading" } }, [
     el("h4", { attrs: { id: "citations-heading" }, text: "Full source citations" }),
     el(

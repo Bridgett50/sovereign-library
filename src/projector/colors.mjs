@@ -13,7 +13,7 @@ export const COLORS = Object.freeze({
   holoText: "#dcfbea",
   holoLabel: "#7fe6b8",
   parchment: "#efe0bb",
-  parchmentEdge: "#dcc38f",
+  parchmentEdge: "#e2cb9b",
   parchmentLit: "#e3ecc9",
   ink: "#2a1c0d",
   inkSoft: "#53391b",

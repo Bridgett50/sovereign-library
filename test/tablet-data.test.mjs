@@ -23,8 +23,8 @@ test("every layer and plain sense is non-empty and appears verbatim in research/
   }
 });
 
-test("every source id in the data is on the allow-list (the four steering ids)", () => {
-  assert.deepEqual([...allowIds].sort(), ["khunrath-1609", "newton-keynes-28", "original-2026", "petreius-1541"]);
+test("every source id in the data is on the allow-list (the five steering ids)", () => {
+  assert.deepEqual([...allowIds].sort(), ["concept-art-chatgpt-2026", "khunrath-1609", "newton-keynes-28", "original-2026", "petreius-1541"]);
   const ids = [];
   for (const p of tablet.passages) {
     for (const key of LAYERS) ids.push(p.layers[key].sourceId);

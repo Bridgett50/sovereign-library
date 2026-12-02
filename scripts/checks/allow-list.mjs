@@ -4,7 +4,8 @@ import { makeViolation } from "./violation.mjs";
 
 export const ALLOW_LIST_FILE = "data/rights-allowlist.json";
 export const STEERING_FILE = ".kiro/steering/rights-allowlist.md";
-export const FIXED_SOURCE_IDS = ["petreius-1541", "newton-keynes-28", "khunrath-1609", "original-2026"];
+export const FIXED_SOURCE_IDS = ["petreius-1541", "newton-keynes-28", "khunrath-1609", "original-2026"]; // required
+export const OPTIONAL_SOURCE_IDS = ["concept-art-chatgpt-2026"]; // allowed, never required
 const FIELDS = ["id", "what", "rights", "whereVerified"];
 
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -78,7 +79,9 @@ export function checkAllowList(fileSource, context) {
     if (typeof s.id === "string") {
       if (seen.has(s.id)) add("duplicate-id", where, `duplicate source id "${s.id}"`);
       seen.add(s.id);
-      if (!FIXED_SOURCE_IDS.includes(s.id)) add("unknown-id", where, `source id "${s.id}" is not one of the four allowed ids`);
+      if (!FIXED_SOURCE_IDS.includes(s.id) && !OPTIONAL_SOURCE_IDS.includes(s.id)) {
+        add("unknown-id", where, `source id "${s.id}" is not one of the allowed ids`);
+      }
     }
   });
   for (const id of FIXED_SOURCE_IDS) {

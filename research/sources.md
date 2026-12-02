@@ -29,6 +29,13 @@ permitted source of facts for the app. If a fact is not here, the app must not s
   prototype by the same owner, repo Bridgett50/sovereign-library-shelf, reused and disclosed). Lightly revised
   Dec 2, 2026 only where the 1541 Latin differs.
 
+## Decorative art (not a witness)
+- **concept-art-chatgpt-2026** — three owner-supplied concept images made with ChatGPT for Loving Grace Technologies,
+  Dec 2026: `assets/art/bg-chamber.webp` (blurred limestone room), `assets/art/brass-projector.webp` (brass
+  magic-lantern projector), `assets/art/lantern-beam.webp` (faint light-beam haze). Decorative background and
+  projector imagery only. Not historical evidence and not a manuscript. They contain no readable text. Not verified
+  against any public source, because they make no historical claim.
+
 ## Verified differences between witnesses (Documented facts the app may state)
 1. Passage 1: 1541 reads "Verum sine mendacio"; Newton's Latin copy reads "Verum est sine mendacio".
 2. Passage 3: both Latin witnesses read **meditatione** ("by meditation"); Newton's English says "by the

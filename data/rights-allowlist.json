@@ -24,6 +24,12 @@
       "what": "Modern rendering, notes, interpretations, code, art made for this project",
       "rights": "Ours (MIT for code; notes and rendering included under the repo license)",
       "whereVerified": "this repo"
+    },
+    {
+      "id": "concept-art-chatgpt-2026",
+      "what": "Concept art generated with ChatGPT for Loving Grace Technologies",
+      "rights": "Owner-created concept art for this project, used as decorative background and projector imagery only; not historical evidence and not a manuscript",
+      "whereVerified": "owner's ChatGPT library, Dec 2026"
     }
   ]
 }

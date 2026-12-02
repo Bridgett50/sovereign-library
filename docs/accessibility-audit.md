@@ -19,3 +19,6 @@ Method: scripted headless Chrome (Chrome DevTools Protocol) against the local bu
 **Fix after this audit:** the provenance panel body (`.provenance-body`) had `aria-live="polite"`, which made a second large live region that this audit had not mentioned. It is removed. The view is announced by the short status line and the focus move to the view heading; a unit test checks that the provenance body carries no `aria-live`. This fix is covered by the scripted tests only, not by a screen-reader run.
 
 **Not done (stated plainly):** no session with a real screen reader (NVDA, JAWS or VoiceOver) and no test with disabled users. Those are the next accessibility step.
+
+## Note, Dec 2, 2026: Papyrus Reading Room restyle
+The restyle added decorative layers only: a CSS background image, the brass projector sprite (`.projector-device`), its lens glow and the beam haze. All are `aria-hidden`, take no pointer events and have no text. No control, link or focusable element was added or moved, `index.html` is unchanged, and every new animation or transition is switched off under `prefers-reduced-motion: reduce`. Checks and what was not covered: [papyrus-room-verification.md](papyrus-room-verification.md).

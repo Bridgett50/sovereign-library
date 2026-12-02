@@ -1,3 +1,7 @@
+// Decorative owner art (images[] role and allow-list source). It is never a witness, so it backs no text.
+export const DECORATIVE_ROLE = "decorative-art";
+export const DECORATIVE_SOURCE_IDS = Object.freeze(["concept-art-chatgpt-2026"]);
+
 // Look up an allow-list Source by id. Pure; tolerates missing data.
 
 export function resolveSource(allowList, id) {
