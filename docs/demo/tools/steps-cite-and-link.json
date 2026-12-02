@@ -1,0 +1,9 @@
+[
+ {"cap":"","wait":1500},
+ {"cap":"Every passage has its own link. Open #passage-3 and it lands revealed, ready to share.","wait":4500},
+ {"cap":"One tap copies the link.","ring":"#ctl-copy-link","js":"document.getElementById('ctl-copy-link').click()","wait":2500},
+ {"cap":"Examine, then open the full provenance: a Chicago or MLA citation for each layer, ready to copy.","ring":"#ctl-examine","js":"document.getElementById('ctl-examine').click()","wait":2500},
+ {"js":"(()=>{const d=[...document.querySelectorAll('details')].find(x=>/Full provenance/.test(x.textContent)); if(d) d.open=true; document.querySelector('.citation-block')?.scrollIntoView({block:'center'}); return !!document.querySelector('.citation-block')})()","wait":3500},
+ {"cap":"Switch to MLA. Built only from the sourced facts.","ring":"#citation-style-mla","js":"document.getElementById('citation-style-mla')?.click()","wait":4500},
+ {"cap":"Copy citation. If the clipboard is blocked, a box appears to copy from.","ring":".citation-copy","js":"document.querySelector('.citation-copy').click()","wait":3500}
+]

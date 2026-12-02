@@ -6,7 +6,7 @@ Long before screens, the scroll was how knowledge travelled. This project brings
 the **Emerald Tablet** (*Tabula Smaragdina*) as a living parchment scroll in a night-time library, with a working
 **holographic projector** and **LUMINA**, a ghost guide who always tells you which part is fact and which part is legend.
 
-**Live app:** https://sovereign-library.onrender.com  ·  **Repo:** https://github.com/Bridgett50/sovereign-library  ·  **Demo video:** [docs/demo/sovereign-library-demo.mp4](docs/demo/sovereign-library-demo.mp4) (2:18, captioned, no music; YouTube link added at submission)  ·  **License:** MIT
+**Live app:** https://sovereign-library.onrender.com  ·  **Repo:** https://github.com/Bridgett50/sovereign-library  ·  **Demo video:** [docs/demo/sovereign-library-demo.mp4](docs/demo/sovereign-library-demo.mp4) (2:49, captioned, no audio; YouTube link added at submission)  ·  **License:** MIT
 
 **Who it's for:** curious everyday readers who have met the Emerald Tablet only as a quote ("as above, so below") and want to see what the old texts actually say, plus students and researchers who need the witnesses side by side with sources. **The problem:** ancient texts circulate online as unsourced fragments, with legend and fact blurred together.
 
@@ -77,7 +77,7 @@ See [BUILD-REPORT.md](BUILD-REPORT.md) for exactly what Kiro wrote and what a hu
 
 | Kiro feature | Where | How it was used |
 |---|---|---|
-| **Spec-driven development** (spec mode) | [`.kiro/specs/`](.kiro/specs/) | Three specs: `scroll-projector`, `lumina-guide` and `provenance-rights`, each with EARS requirements, a design with correctness properties, and tasks. Generated with `kiro-cli chat --mode spec`. |
+| **Spec-driven development** (spec mode) | [`.kiro/specs/`](.kiro/specs/) | Four specs: `scroll-projector`, `lumina-guide`, `provenance-rights` and `cite-and-link` (deep links and citations, written tests-first), each with EARS requirements, a design with correctness properties, and tasks. Generated with `kiro-cli chat --mode spec`. |
 | **Task execution** | `tasks.md` checkboxes | Kiro implemented every task in a separate default-mode session per spec, and ticked each one off. One spec (`provenance-rights`) was declared canonical, and Kiro reconciled the other two designs to it. |
 | **Steering** | [`.kiro/steering/`](.kiro/steering/) | `product.md` (vision, priorities, truth rules), `lumina-voice.md` (ghost voice and funny errors), `rights-allowlist.md` (public-domain allow-list), `tech.md` (zero-dependency stack, a11y, CSP). Written by a human, loaded by Kiro in every session. |
 | **Agent hooks** | [`.kiro/hooks/`](.kiro/hooks/) | `rights-guard`: on PreToolUse for every write, runs the validator and **denies** any source not on the allow-list, with LUMINA's error "I'm a ghost, not a pirate. That source isn't on the allow-list." `run-tests-after-write` / `run-tests-on-save`: run `node --test` after each write or save. Hook firings are visible in the session logs (`hook_update` events). |

@@ -15,9 +15,9 @@ Verifier: Sovereign Library source verifier. Scope: `research/sources.md` agains
 
 **Not verified**
 
-- `sources.md` says the 1541 page "ends with the start of a commentary headed 'Hortula-'". The image does not show that. It shows only a signature "Z" and the word "Hortula=" at the foot, with no commentary text. See Pass 2, "Other statements".
+- (Resolved Dec 2, 2026, after Pass 2.) `sources.md` and the app now say only that the foot of the page carries a signature "Z" and the catchword "Hortula=", and that this build does not use the following text. See Pass 2, "Other statements".
 - That the local file is byte-identical to the Commons file. I compared content only, not hashes.
-- "ZB Zürich" as the holding library (still inferred from the viewer host name in Pass 1). The page number 363 is now confirmed from the image itself.
+- "ZB Zürich" as the holding library (inferred from the viewer host name in Pass 1; the app no longer states it, and credits Wikimedia Commons, source e-rara, instead). The page number 363 is now confirmed from the image itself.
 - Newton items still open from Pass 1: "inserted above the line" for "(or process)", the spelling "ffrench", "Zetzner", "Charles Angot", "1672", and the transcription credit line.
 - All original-2026 text (modern rendering, plain sense, interpretation). It has no external source.
 - The Pass 2 readings come from one reader (me) looking at a 1412 x 1924 JPEG, with no zoomed crops and no second reader. The least certain readings are listed in Pass 2, "Readings I am least sure of".
@@ -261,7 +261,7 @@ These depend on tiny marks that I read at the supplied resolution. A second read
 
 ### Follow-ups for the owner (Pass 2)
 
-1. Reword the `sources.md` sentence about "Hortula-" to say that the foot of the page carries a signature "Z" and the catchword "Hortula=", with no commentary text on this page.
+1. ~~Reword the `sources.md` sentence about "Hortula-"~~ Done Dec 2, 2026: `sources.md`, the data and the app now say only that the foot carries the signature "Z" and the catchword "Hortula=".
 2. Add to the abbreviation list in `sources.md`: the ligatures œ and æ, the dropped accent in "à", "q̄" read as "quo", "qa" read as "quia", and "suauit'" read as "suaviter". Today the Latin layer silently relies on them.
 3. Decide whether the 1541 Latin layer should keep the page's full stop and capital in passage 3 ("unius. Sic") or keep the project's colon. The words are the same. Either choice is fine if the choice is stated.
 4. Settle the six least-certain readings above against the e-rara scan if an exact transcription is going to be cited as a source for scholars.

@@ -18,3 +18,12 @@ The delivered MP4 is captions-only, with no narration or music.
 | 2:20–2:40 | Back to app on a phone-size frame; tests passing count; live URL and repo URL. | "Open source, public domain, works on your phone. The first working shelf of a library anyone can walk into. Built with Kiro." | Live URL · GitHub repo · MIT |
 
 Recording checklist: hard refresh before recording; reduced-motion OFF; zoom browser 110%; hide bookmarks bar; terminal pre-typed commands run via history (no live typing on camera).
+
+## As delivered (final cut, 2:49, captions only)
+The MP4 was re-recorded on Dec 2, 2026 (after QC pass 3) from the live site, so it shows the current build.
+| Segment | What is on screen |
+|---|---|
+| 0:00-1:15 | Live app: Begin, projector reveal, select passage 3, Enlarge, Examine (1541 page), LUMINA, the *meditatione* / "mediation" and "as above, so below" truth notes, Compare, Deep study |
+| 1:15-1:40 | New: open `#passage-3` directly, Copy link, Examine, Chicago/MLA citation block, Copy citation (with the clipboard-blocked fallback box) |
+| 1:40-2:49 | Kiro on screen: spec card (4 specs), the cite-and-link spec card, steering, hook refusal, custom agent + MCP, verification log, 318 tests passing, end card with live URL, repo and MIT |
+Tools used to record and assemble it are in `docs/demo/tools/`.
