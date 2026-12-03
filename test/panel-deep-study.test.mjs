@@ -7,7 +7,7 @@ import { repeat } from "./fixtures/repeat.mjs";
 
 after(installFakeDom());
 
-test("Feature: provenance-rights, Property 16: Deep-study mode controls exactly the rendered layer set", () => {
+test("Feature: provenance-rights, Property 16: Deep-study mode adds the full citations to the same three layers", () => {
   repeat(150, (rng) => {
     const allowList = genAllowList(rng);
     const tabletData = genTablet(rng);
@@ -16,7 +16,7 @@ test("Feature: provenance-rights, Property 16: Deep-study mode controls exactly 
     const deepStudy = rng.bool();
     panel.show(rng.pick(tabletData.passages).number, { deepStudy });
     const layers = findAll(host, ".layer-entry").map((e) => e.getAttribute("data-layer"));
-    assert.deepEqual([...layers].sort(), (deepStudy ? ["latin1541", "newtonEnglish", "newtonLatin", "modern"] : ["latin1541", "newtonEnglish", "modern"]).sort());
+    assert.deepEqual([...layers].sort(), ["latin1541", "newtonNote", "modern"].sort());
     // Deep-study also lists the full citation of every Source.
     const lists = findAll(host, "ul.citation-list");
     assert.equal(lists.length, deepStudy ? 1 : 0);

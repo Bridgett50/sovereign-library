@@ -5,7 +5,7 @@ import { memorySource } from "./fixtures/memory-source.mjs";
 import { genFileset, withTablet, SOURCE_IDS } from "./fixtures/gen-tablet.mjs";
 import { repeat } from "./fixtures/repeat.mjs";
 
-const MAP = { latin1541: "petreius-1541", newtonLatin: "newton-keynes-28", newtonEnglish: "newton-keynes-28", modern: "original-2026" };
+const MAP = { latin1541: "petreius-1541", newtonNote: "newton-keynes-28", modern: "original-2026" };
 
 test("Feature: provenance-rights, Property 7: Layer-to-source mapping invariant", () => {
   repeat(150, (rng) => {

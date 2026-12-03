@@ -7,7 +7,7 @@ export const ZOOM_STEPS = Object.freeze([1, 1.25, 1.5, 1.85, 2.25]);
 export const DEFAULT_ZOOM_INDEX = 0;
 
 // Canonical layer order (matches data/tablet.json). Compare targets are sorted by it.
-export const COMPARE_LAYERS = Object.freeze(["latin1541", "newtonLatin", "newtonEnglish", "modern"]);
+export const COMPARE_LAYERS = Object.freeze(["latin1541", "newtonNote", "modern"]);
 
 export const VIEWS = Object.freeze(["none", "hologram", "examine", "compare"]);
 export const STATUSES = Object.freeze(["ok", "select-rejected", "reveal-rejected", "examine-rejected", "compare-incomplete"]);

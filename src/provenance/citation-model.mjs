@@ -1,4 +1,4 @@
-// Citation_Model: pure builder of Chicago-like and MLA-like citations for the four layers of a passage.
+// Citation_Model: pure builder of Chicago-like and MLA-like citations for the three layers of a passage.
 // Reads only its arguments. No DOM, no network, no clock, no randomness, no mutation.
 // Every fragment is a template token, a source constant, a field from the data, a project field
 // or the passage deep link. No date is ever generated: the reader fills in `accessed [date]`.
@@ -9,23 +9,21 @@ import { getProvenance } from "./provenance-model.mjs";
 export const CITATION_STYLES = Object.freeze(["chicago", "mla"]);
 
 const LABEL_1541 = "1541 Latin";
-const LABEL_ENGLISH = "English translation";
-const LABEL_LATIN = "Latin copy";
+const LABEL_NEWTON = "Summary of Newton's manuscript";
+const WORDING = "Newton's wording:";
 const LABEL_MODERN = "Modern rendering (original to this project)";
-const NORMALIZED = "normalized text";
 const ACCESSED = "accessed [date]";
 
 // Structural words and punctuation only. The entries without a letter are the split points of the provenance check.
 export const TEMPLATE_TOKENS = Object.freeze([
   LABEL_1541,
-  LABEL_ENGLISH,
-  LABEL_LATIN,
+  LABEL_NEWTON,
+  WORDING,
   LABEL_MODERN,
   "in",
   "p.",
   "f.",
   "ed.",
-  NORMALIZED,
   ACCESSED,
   ", ",
   ". ",
@@ -60,12 +58,12 @@ const OWNER = "Loving Grace Technologies";
 const PROJECT_YEAR = "2026";
 const AUTHOR = "Isaac Newton";
 
-const LAYER_ORDER = Object.freeze(["latin1541", "newtonEnglish", "newtonLatin", "modern"]);
+const LAYER_ORDER = Object.freeze(["latin1541", "newtonNote", "modern"]);
 
 const fail = (style) => ({ style, lines: [], message: UNKNOWN_PASSAGE });
 
 const printed = `${BOOK} (${PLACE}: ${PRINTER}, ${PRINT_YEAR})`;
-const transcription = `${PROJECT_NAME}, ed. ${EDITOR}, ${HOST}, ${TRANSCRIPTION_YEAR}, ${NORMALIZED}`;
+const edition = `${PROJECT_NAME}, ed. ${EDITOR}, ${HOST}, ${TRANSCRIPTION_YEAR}`;
 const project = `${PROJECT_TITLE}, ${OWNER}, ${PROJECT_YEAR}`;
 
 function latin1541(style, record) {
@@ -73,9 +71,10 @@ function latin1541(style, record) {
   return `${head}, ${record.locator}, ${ACCESSED}`;
 }
 
-function newton(style, record, label) {
-  const head = style === "mla" ? `"${label}." ${AUTHOR}. ${MANUSCRIPT}` : `${AUTHOR}, ${label}, ${MANUSCRIPT}`;
-  return `${head}, ${LIBRARY}, ${record.locator}. ${transcription}, ${record.whereVerified}, ${ACCESSED}`;
+// Our own summary of the manuscript. His wording is only linked: the link is the record's `link`, else its whereVerified page.
+function newton(style, record) {
+  const head = style === "mla" ? `"${LABEL_NEWTON}." ${AUTHOR}. ${MANUSCRIPT}` : `${AUTHOR}, ${LABEL_NEWTON}, ${MANUSCRIPT}`;
+  return `${head}, ${LIBRARY}, ${record.locator}. ${WORDING} ${edition}, ${record.link ?? record.whereVerified}, ${ACCESSED}`;
 }
 
 function modern(style, deepLink) {
@@ -96,8 +95,7 @@ export function buildCitation(passageNumber, style, ctx) {
 
   const makers = {
     latin1541: (r) => latin1541(style, r),
-    newtonEnglish: (r) => newton(style, r, LABEL_ENGLISH),
-    newtonLatin: (r) => newton(style, r, LABEL_LATIN),
+    newtonNote: (r) => newton(style, r),
     modern: () => modern(style, String(deepLink ?? "")),
   };
   const lines = [];

@@ -19,7 +19,7 @@ test("all 15 passages answer every action in both modes with labelled, allow-lis
         explain(tablet, allowList, n, { mode }),
         explore(tablet, allowList, n, { mode }),
         factVsSpeculation(tablet, allowList, n, { mode }),
-        compareLayers(tablet, allowList, n, "latin1541", "newtonEnglish", { mode }),
+        compareLayers(tablet, allowList, n, "latin1541", "newtonNote", { mode }),
         comparePassages(tablet, allowList, n, n === 15 ? 1 : n + 1, "modern", { mode }),
       ]) {
         assert.notEqual(r.type.endsWith("Error"), true, `${r.type} for ${n} ${mode}`);
@@ -34,16 +34,17 @@ test("all 15 passages answer every action in both modes with labelled, allow-lis
   }
 });
 
-test("everyday answers carry no Latin layer text; deep study adds both Latin witnesses and citations", () => {
+test("everyday answers carry no Latin layer text; deep study adds the 1541 Latin, the Newton summary and citations", () => {
   for (const n of numbers) {
     const p = passage(n);
     const everyday = explain(tablet, allowList, n);
-    assert.ok(everyday.statements.every((s) => !["latin1541", "newtonLatin"].includes(s.layerKey)));
-    assert.ok(everyday.statements.every((s) => !s.text.includes(p.layers.latin1541.text) && !s.text.includes(p.layers.newtonLatin.text)));
+    assert.ok(everyday.statements.every((s) => s.layerKey !== "latin1541"));
+    assert.ok(everyday.statements.every((s) => !s.text.includes(p.layers.latin1541.text)));
     const deep = explain(tablet, allowList, n, { mode: "deep" });
     assert.equal(deep.statements.find((s) => s.layerKey === "latin1541").text, p.layers.latin1541.text);
-    assert.equal(deep.statements.find((s) => s.layerKey === "newtonLatin").text, p.layers.newtonLatin.text);
-    assert.equal(deep.statements.find((s) => s.layerKey === "newtonEnglish").text, p.layers.newtonEnglish.text, "Newton's wording is untouched");
+    const note = deep.statements.find((s) => s.layerKey === "newtonNote");
+    assert.equal(note.text, p.layers.newtonNote.text, "our summary is passed through untouched");
+    assert.equal(note.link, p.layers.newtonNote.link, "and it carries the link to Newton's own wording");
     assert.ok(deep.statements.every((s) => s.citations.length > 0 && s.citations[0].what));
   }
 });
@@ -83,18 +84,18 @@ test("only passages 2 and 3 carry a truth note, and LUMINA offers them as starti
   }
 });
 
-test("passage 3: both Latin witnesses read meditatione, Newton's English says mediation (Documented, with sources)", () => {
+test("passage 3: both Latin witnesses read meditatione, Newton has mediation (Documented, with sources)", () => {
   const p = passage(3);
   const note = p.notes.find((x) => x.id === "p3-tn-2");
   assert.match(note.text, /both Latin witnesses read meditatione/);
-  assert.match(note.text, /mediation of one/);
+  assert.match(note.text, /Newton's English has the word mediation/);
 
   for (const mode of ["everyday", "deep"]) {
     const t = explain(tablet, allowList, 3, { mode }).statements.find((s) => s.truth);
     assert.equal(t.label, LABEL.documented);
     assert.deepEqual(t.sourceIds, ["petreius-1541", "newton-keynes-28"]);
     assert.match(t.detail, /Both Latin witnesses read “meditatione”/);
-    assert.match(t.detail, /“by the mediation of one”/);
+    assert.match(t.detail, /“mediation”/);
     assert.match(t.detail, /“et consilio”/);
     assert.match(t.detail, /is not documented/);
     assert.equal(t.alsoKind, LABEL.translationNote);
@@ -103,11 +104,10 @@ test("passage 3: both Latin witnesses read meditatione, Newton's English says me
   const deep = explain(tablet, allowList, 3, { mode: "deep" }).statements.find((s) => s.truth);
   assert.deepEqual(deep.evidence.map((e) => [e.layerKey, e.quote, e.locator]), [
     ["latin1541", "meditatione unius", "p. 363"],
-    ["newtonLatin", "meditatione et consilio unius", "f. 6r"],
-    ["newtonEnglish", "by the mediation of one", "f. 2r–v"],
+    ["newtonNote", "mediation", "f. 2r"],
   ]);
   const everyday = explain(tablet, allowList, 3).statements.find((s) => s.truth);
-  assert.deepEqual(everyday.evidence.map((e) => e.layerKey), ["newtonEnglish"], "Latin lines are deep-study only");
+  assert.deepEqual(everyday.evidence.map((e) => e.layerKey), ["newtonNote"], "the 1541 Latin line is deep-study only");
   assert.ok(deep.citations.length === 2);
 });
 
@@ -116,20 +116,18 @@ test("passage 2: 'As above, so below' is in neither witness; the text says what 
   const note = p.notes.find((x) => x.id === "p2-doc-9");
   assert.equal(note.kind, "Documented");
   assert.match(note.text, /does not occur in either witness/);
-  for (const key of ["latin1541", "newtonLatin", "newtonEnglish", "modern"]) {
+  for (const key of ["latin1541", "modern"]) {
     assert.doesNotMatch(p.layers[key].text, /as above,? so below/i, key);
   }
+  // Our Newton summary names the phrase only to say it is absent.
+  assert.match(p.layers.newtonNote.text, /never says “as above, so below”/);
   const t = explain(tablet, allowList, 2, { mode: "deep" }).statements.find((s) => s.truth);
   assert.equal(t.label, LABEL.documented);
   assert.equal(t.alsoKind, null);
   assert.deepEqual(t.sourceIds, ["petreius-1541", "newton-keynes-28"]);
   assert.match(t.headline, /“As above, so below”/);
   assert.match(t.detail, /what is below is like what is above/);
-  assert.deepEqual(t.evidence.map((e) => e.quote), [
-    "Quod est inferius, est sicut quod est superius",
-    "Quod est inferius est sicut id quod est superius",
-    "That which is below is like that which is above",
-  ]);
+  assert.deepEqual(t.evidence.map((e) => e.quote), ["Quod est inferius, est sicut quod est superius"]);
 });
 
 test("Fact vs Speculation surfaces each truth note first in the Documented section, once", () => {
@@ -150,11 +148,11 @@ test("Fact vs Speculation surfaces each truth note first in the Documented secti
 
 test("Compare for passages 2 and 3 carries the truth note along; it never alters Newton's text", () => {
   for (const n of [2, 3]) {
-    const r = compareLayers(tablet, allowList, n, "latin1541", "newtonEnglish", { mode: "deep" });
+    const r = compareLayers(tablet, allowList, n, "latin1541", "newtonNote", { mode: "deep" });
     assert.equal(r.statements.filter((s) => s.truth).length, 1);
-    assert.equal(r.statements.find((s) => s.layerKey === "newtonEnglish").text, passage(n).layers.newtonEnglish.text);
+    assert.equal(r.statements.find((s) => s.layerKey === "newtonNote").text, passage(n).layers.newtonNote.text);
   }
-  assert.equal(COMPARE_LAYERS.length, 4);
+  assert.equal(COMPARE_LAYERS.length, 3);
 });
 
 test("a truth note disappears when its note is missing from the data (nothing outlives the data)", () => {
@@ -167,8 +165,8 @@ test("a truth note disappears when its note is missing from the data (nothing ou
 test("the truth-note wording matches research/sources.md", () => {
   const sources = readRepoFile("research/sources.md");
   assert.match(sources, /Passage 3: both Latin witnesses read \*\*meditatione\*\*/);
-  assert.match(sources, /Newton's English says "by the\s+\*\*mediation\*\* of one"/);
-  assert.match(sources, /Newton's Latin adds "et consilio"/);
-  assert.match(sources, /NOT documented here; do not claim it/);
+  assert.match(sources, /Newton's English has the word\s+\*\*mediation\*\*\s+instead/);
+  assert.match(sources, /Newton's Latin copy also adds "et consilio"/);
+  assert.match(sources, /is not documented/);
   assert.match(sources, /"As above, so below"/);
 });

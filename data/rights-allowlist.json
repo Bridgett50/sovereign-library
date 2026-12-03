@@ -9,9 +9,9 @@
     },
     {
       "id": "newton-keynes-28",
-      "what": "Isaac Newton's English translation and his Latin copy, Keynes MS 28, King's College Library, Cambridge (late 17th c.)",
-      "rights": "Newton's text: public domain (Newton d. 1727). Transcription via The Chymistry of Isaac Newton (Indiana University), cited, normalized text.",
-      "whereVerified": "http://purl.dlib.indiana.edu/iudl/newton/ALCH00017"
+      "what": "Isaac Newton's English translation and Latin copy of the Tabula Smaragdina, Keynes MS 28, King's College Library, Cambridge (late 17th c.): described in our own words and linked, never reproduced",
+      "rights": "Newton's own words are public domain (Newton d. 1727), but the Indiana University edition (The Chymistry of Isaac Newton) is offered for non-commercial, personal or research use only and needs written permission to republish. This project stores none of that transcription: it summarises the manuscript in its own words and links to the Indiana page.",
+      "whereVerified": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized"
     },
     {
       "id": "khunrath-1609",

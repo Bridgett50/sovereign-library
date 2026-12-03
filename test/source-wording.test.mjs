@@ -41,7 +41,7 @@ test("the Petreius caption states only the signature Z and the catchword Hortula
   const [petreius] = realTablet().images;
   assert.equal(
     petreius.extraCaption,
-    'The foot of the page carries the signature "Z" and the catchword "Hortula=". This build does not use the following text.',
+    'The foot of the page carries the signature "Z" and the catchword "Hortula=", the first word of the text that follows. This shelf stops at the end of the tablet.',
   );
 });
 
@@ -66,7 +66,7 @@ test("unverified catalogue details are labelled UNVERIFIED in sources.md and nev
   const sources = readRepoFile("research/sources.md");
   const line = sources.split("\n").filter((l) => /ffrench|Angot|1672|Zetzner/.test(l));
   assert.ok(line.length > 0);
-  assert.match(sources, /UNVERIFIED[^]*?ffrench/);
+  assert.match(sources, /UNVERIFIED[^]*?Zetzner/);
   assert.match(sources, /not used in the app/i);
   for (const f of userFacing()) assert.doesNotMatch(readRepoFile(f), /ffrench|Charles Angot|Angot|\b1672\b|Zetzner/, f);
 });

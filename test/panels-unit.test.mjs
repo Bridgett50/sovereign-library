@@ -54,16 +54,19 @@ test("the heading has an accessible name and labels the section", () => {
   assert.equal(find(host, "section.provenance-panel").getAttribute("aria-labelledby"), h2.getAttribute("id"));
 });
 
-test("only the psychological reading carries the words 'modern reading'", () => {
+test("only the contemplative reading carries the words 'modern reading'", () => {
   const { host, panel } = provenance();
-  panel.show(2);
+  panel.show(3);
   const notes = findAll(host, "li.note");
   const marked = notes.filter((li) => li.textContent.includes("modern reading"));
   assert.equal(marked.length, 1);
-  assert.match(marked[0].textContent, /Psychological/);
+  assert.match(marked[0].textContent, /Contemplative/);
   assert.equal(findAll(marked[0], "span.label")[0].textContent, "Interpretation");
-  // Passage 2 also shows the Documented "As above, so below" fact.
-  assert.ok(notes.some((li) => findAll(li, "span.label")[0].textContent === "Documented" && /As above, so below/.test(li.textContent)));
+  // Passage 3 also shows the "mediation" Translation note; passage 2 the "As above, so below" one.
+  assert.ok(notes.some((li) => findAll(li, "span.label")[0].textContent === "Translation note" && /mediation/.test(li.textContent)));
+  panel.show(2);
+  const two = findAll(host, "li.note");
+  assert.ok(two.some((li) => findAll(li, "span.label")[0].textContent === "Documented" && /as above, so below/i.test(li.textContent)));
 });
 
 test("provenance entries show the modern disclosure and the verified-at link", () => {
@@ -90,7 +93,7 @@ test("credits captions: Petreius and Khunrath sentences", () => {
   const [petreius, khunrath] = findAll(panel.element, "figure");
   assert.match(petreius.textContent, /Wikimedia Commons, marked Public domain, source e-rara \(the Commons page does not name the holding library\)/);
   assert.match(petreius.textContent, /signature "Z" and the catchword "Hortula="/);
-  assert.match(petreius.textContent, /does not use the following text/);
+  assert.match(petreius.textContent, /stops at the end of the tablet/);
   assert.match(khunrath.textContent, /Context image only/);
   assert.match(khunrath.textContent, /Houghton Library/);
   assert.match(khunrath.textContent, /Public domain in the United States \(per Houghton Library, via Wikimedia Commons\)/);
@@ -165,7 +168,7 @@ test("mountProvenance fetches both files, wires the Credits button and returns b
     assert.deepEqual(seen.sort(), ["data/rights-allowlist.json", "data/tablet.json"]);
     assert.equal(find(host, "p.prompt").textContent, EMPTY_PROMPT);
     mounted.provenancePanel.show(1, { deepStudy: true });
-    assert.equal(findAll(host, ".layer-entry").length, 4);
+    assert.equal(findAll(host, ".layer-entry").length, 3);
     fire(button, "click");
     assert.equal(mounted.creditsPanel.element.hasAttribute("hidden"), false);
     fire(mounted.creditsPanel.element, "keydown", { key: "Escape" });

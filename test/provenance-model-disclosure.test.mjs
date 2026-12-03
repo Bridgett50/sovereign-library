@@ -11,7 +11,7 @@ test("Feature: provenance-rights, Property 13: Modern-rendering disclosure is at
     const p = rng.pick(tablet.passages);
     for (const layer of Object.values(p.layers)) layer.sourceId = rng.pick(SOURCE_IDS); // any mix
     const { records } = getProvenance(tablet, allow, p.number);
-    assert.equal(records.length, 4);
+    assert.equal(records.length, 3);
     for (const r of records) {
       assert.equal(r.disclosure !== null, r.sourceId === "original-2026");
       if (r.disclosure !== null) assert.equal(r.disclosure, MODERN_DISCLOSURE);

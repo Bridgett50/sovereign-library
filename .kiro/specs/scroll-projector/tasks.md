@@ -1,3 +1,5 @@
+> Dec 2, 2026 update: the `newtonLatin` and `newtonEnglish` layers described below were replaced by one `newtonNote` layer (our own summary of Keynes MS 28 plus a link to the Indiana folio), because the Indiana University transcription may not be republished. The shipped data has three layers.
+
 # Implementation Plan
 
 ## Overview

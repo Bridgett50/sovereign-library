@@ -3,6 +3,7 @@
 // What to show comes from view-models.mjs; this file decides only how.
 
 import { el } from "../shared/dom.mjs";
+import { sourceLabel } from "../shared/sources.mjs";
 import { renderImageFigure } from "../credits/credits-panel.mjs";
 import { renderVerified } from "../provenance/provenance-panel.mjs";
 import * as vm from "./view-models.mjs";
@@ -37,7 +38,7 @@ export const LABELS = Object.freeze({
   openPage: "Open the full 1541 page image",
 });
 
-const LANG = { latin1541: "la", newtonLatin: "la", newtonEnglish: "en", modern: "en" };
+const LANG = { latin1541: "la", newtonNote: "en", modern: "en" };
 
 function setPressed(node, on) {
   node.setAttribute("aria-pressed", on ? "true" : "false");
@@ -52,19 +53,19 @@ function labelChip(text) {
 
 // ---------- the Scroll ----------
 
-function cellNode(c, witness) {
+// Newton's own wording is not stored here: each Newton note links to the folio on the Indiana University page.
+function wordingLink(link) {
+  return link
+    ? el("a", { attrs: { class: "wording-link", href: link, target: "_blank", rel: "noopener noreferrer" }, text: "Read his wording at Indiana University" })
+    : null;
+}
+
+function cellNode(c) {
   const kids = [
     el("span", { attrs: { class: "cell-label" }, text: c.label }),
     el("p", { attrs: { class: "cell-text", lang: LANG[c.key] }, text: c.text }),
+    wordingLink(c.link),
   ];
-  if (witness) {
-    kids.push(
-      el("div", { attrs: { class: "witness" } }, [
-        el("span", { attrs: { class: "cell-label" }, text: `${witness.label}, ${witness.caption}` }),
-        el("p", { attrs: { class: "cell-text", lang: LANG[witness.key] }, text: witness.text }),
-      ]),
-    );
-  }
   return el("div", { attrs: { class: "cell", "data-layer": c.key } }, kids);
 }
 
@@ -81,7 +82,7 @@ function rowNode(p, actions) {
   ask.addEventListener("click", () => actions.rowAction(p.number, "lumina"));
   const li = el("li", { attrs: { class: "passage", id: `passage-${p.number}`, "data-n": p.number } }, [
     el("div", { attrs: { class: "passage-num" } }, [button]),
-    el("div", { attrs: { class: "cells" } }, p.cells.map((c) => cellNode(c, c.key === "latin1541" ? p.witness : null))),
+    el("div", { attrs: { class: "cells" } }, p.cells.map(cellNode)),
     el("div", { attrs: { class: "row-actions", hidden: "" } }, [reveal, examine, ask]),
   ]);
   button.addEventListener("click", () => actions.select(p.number));
@@ -143,6 +144,7 @@ function holoLayer(c) {
   return el("section", { attrs: { class: "holo-layer", "data-layer": c.key } }, [
     el("h4", { attrs: { class: "holo-label" }, text: c.label }),
     el("p", { attrs: { class: "holo-text", lang: LANG[c.key] }, text: c.text }),
+    wordingLink(c.link),
     el("p", { attrs: { class: "holo-cite" }, text: c.caption }),
   ]);
 }
@@ -164,7 +166,7 @@ function hologramNode(h) {
 function provenanceList(prov) {
   const row = (name, value) => [el("dt", { text: name }), el("dd", { text: value })];
   return el("dl", { attrs: { class: "mini-prov" } }, [
-    ...row("Source", prov.sourceId),
+    ...row("Source", sourceLabel(prov.sourceId)),
     ...row("Where", prov.locator),
     ...row("Rights", prov.rights),
   ]);
@@ -179,7 +181,7 @@ function factList(facts, withPassage = false) {
         labelChip(f.label),
         el("span", { text: " " }),
         el("span", { attrs: { class: "note-text" }, text: withPassage ? `Passage ${f.passage}: ${f.text}` : f.text }),
-        el("span", { attrs: { class: "note-sources" }, text: ` (Sources: ${f.sourceIds.join(", ")})` }),
+        el("span", { attrs: { class: "note-sources" }, text: ` (Source: ${f.sourceIds.map(sourceLabel).join(", ")})` }),
       ]),
     ),
   );
@@ -221,6 +223,7 @@ function examineNode(x, provenancePanel, onAssetError) {
     el("section", { attrs: { class: "ex-layer", "data-layer": c.key } }, [
       el("h4", { attrs: { class: "holo-label" }, text: c.label }),
       el("p", { attrs: { class: "holo-text", lang: LANG[c.key] }, text: c.text }),
+      wordingLink(c.link),
       provenanceList(c.provenance),
     ]),
   );
@@ -277,6 +280,7 @@ function compareNode(c) {
       el("p", { attrs: { class: "holo-kicker" }, text: i === 0 ? "Left beam" : "Right beam" }),
       el("h4", { attrs: { class: "holo-label" }, text: t.heading }),
       el("p", { attrs: { class: "holo-text", lang: LANG[t.layer] }, text: t.text }),
+      wordingLink(t.link),
       provenanceList(t.provenance),
     ]);
   return el("article", { attrs: { class: "holo holo-compare", "aria-labelledby": "view-heading" } }, [
@@ -315,7 +319,7 @@ function buildCompareForm(onCompare) {
     return el("label", { attrs: { class: "radio", for: input.id } }, [input, el("span", { text })]);
   };
   const layerA = layerSelect("cmp-layer-a", "latin1541");
-  const layerB = layerSelect("cmp-layer-b", "newtonEnglish");
+  const layerB = layerSelect("cmp-layer-b", "newtonNote");
   const layer = layerSelect("cmp-layer", "modern");
   const passA = passageSelect("cmp-pass-a");
   const passB = passageSelect("cmp-pass-b");

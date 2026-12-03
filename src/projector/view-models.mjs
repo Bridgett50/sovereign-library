@@ -7,8 +7,7 @@ import { resolveSource } from "../shared/sources.mjs";
 import { UNKNOWN_PASSAGE, EMPTY_COMPARE } from "../shared/ghost-messages.mjs";
 import { ZOOM_STEPS, DEFAULT_ZOOM_INDEX } from "./projector-state.mjs";
 
-export const PRIMARY_LAYERS = Object.freeze(["latin1541", "newtonEnglish", "modern"]);
-export const WITNESS_LAYER = "newtonLatin";
+export const PRIMARY_LAYERS = Object.freeze(["latin1541", "newtonNote", "modern"]);
 
 export const MODERN_LABEL = LAYER_LABELS.modern; // "Modern rendering (original to this project)"
 export const PLAIN_SENSE_LABEL = "Plain sense (original to this project)";
@@ -17,15 +16,13 @@ export const INTERPRETATION_LABEL = "Interpretation";
 // Short column labels. The modern one is the full required label, never shortened.
 export const SHORT_LABELS = Object.freeze({
   latin1541: "Latin, as printed in 1541",
-  newtonLatin: "Newton's Latin copy",
-  newtonEnglish: "Newton's English",
+  newtonNote: "Newton's manuscript, in our words",
   modern: MODERN_LABEL,
 });
 
 const CITES = {
   latin1541: "De Alchemia (Petreius, 1541)",
-  newtonLatin: "Keynes MS 28",
-  newtonEnglish: "Keynes MS 28",
+  newtonNote: "Keynes MS 28",
   modern: null,
 };
 
@@ -49,7 +46,8 @@ export function caption(key, layer) {
 function cell(passage, key) {
   const layer = passage.layers?.[key];
   if (!layer) return null;
-  return { key, label: SHORT_LABELS[key], caption: caption(key, layer), text: String(layer.text ?? "") };
+  const link = typeof layer.link === "string" && layer.link ? layer.link : null;
+  return { key, label: SHORT_LABELS[key], caption: caption(key, layer), text: String(layer.text ?? ""), link };
 }
 
 function plainSense(passage) {
@@ -80,8 +78,7 @@ export function modeViewModel(mode) {
   return {
     mode: deepStudy ? "deep" : "everyday",
     deepStudy,
-    layerKeys: deepStudy ? ["latin1541", WITNESS_LAYER, "newtonEnglish", "modern"] : [...PRIMARY_LAYERS],
-    showWitness: deepStudy,
+    layerKeys: [...PRIMARY_LAYERS],
     showFullCitations: deepStudy,
     showTabletInterpretations: deepStudy,
     toggleLabel: deepStudy ? "Deep study: on" : "Deep study: off",
@@ -109,7 +106,6 @@ export function scrollViewModel(tabletData, mode = "everyday") {
       number: p.number,
       numeral: romanNumeral(p.number),
       cells: PRIMARY_LAYERS.map((key) => cell(p, key)).filter(Boolean),
-      witness: m.showWitness ? cell(p, WITNESS_LAYER) : null,
     })),
   };
 }
@@ -191,6 +187,7 @@ export function compareViewModel(tabletData, allowList, state) {
       heading: `Passage ${t.passage}: ${SHORT_LABELS[t.layer]}`,
       label: SHORT_LABELS[t.layer],
       text: String(layer.text ?? ""),
+      link: typeof layer.link === "string" && layer.link ? layer.link : null,
       provenance: provenanceOf(allowList, layer),
     });
   }

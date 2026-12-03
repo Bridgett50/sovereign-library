@@ -3,7 +3,7 @@
 // data/tablet.json and data/rights-allowlist.json (see .kiro/steering/lumina-voice.md).
 //
 // Data shape (canonical, from scripts/build-data.mjs):
-//   tablet.passages[]: { number, layers: { latin1541|newtonLatin|newtonEnglish|modern: { text, sourceId, locator } },
+//   tablet.passages[]: { number, layers: { latin1541|newtonNote|modern: { text, sourceId, locator, link? } },
 //                        plainSense?: { text, sourceId, locator }, notes: [{ id, kind, text, sourceIds, isModernReading? }] }
 //   allowList.sources[]: { id, what, rights, whereVerified }
 // Mode is the mode-store value: "deep" or anything else (treated as "everyday").
@@ -91,8 +91,6 @@ export const TRUTH_NOTES = Object.freeze({
     short: "The famous phrase isn't there",
     evidence: Object.freeze([
       { layer: "latin1541", quote: "Quod est inferius, est sicut quod est superius" },
-      { layer: "newtonLatin", quote: "Quod est inferius est sicut id quod est superius" },
-      { layer: "newtonEnglish", quote: "That which is below is like that which is above" },
     ]),
   }),
   3: Object.freeze({
@@ -100,15 +98,14 @@ export const TRUTH_NOTES = Object.freeze({
     headline: "Meditation or mediation?",
     detail:
       "Both Latin witnesses read “meditatione”, which means “by meditation”. " +
-      "Newton's English says “by the mediation of one”. " +
-      "Newton's Latin also adds “et consilio” (“and counsel”). " +
+      "Newton's English has the word “mediation” instead. " +
+      "Newton's Latin copy also adds “et consilio” (“and counsel”). " +
       "Whether Newton read a source that said “mediatione” is not documented.",
     short: "Meditation or mediation?",
     alsoKind: LABEL.translationNote,
     evidence: Object.freeze([
       { layer: "latin1541", quote: "meditatione unius" },
-      { layer: "newtonLatin", quote: "meditatione et consilio unius" },
-      { layer: "newtonEnglish", quote: "by the mediation of one" },
+      { layer: "newtonNote", quote: "mediation" },
     ]),
   }),
 });
@@ -167,6 +164,7 @@ function layerStatement(passage, key) {
     origin: key === "modern" ? MODERN_LABEL : SHORT_LABELS[key],
     locator: nonEmpty(layer.locator) ? layer.locator : null,
     layerKey: key,
+    link: nonEmpty(layer.link) ? layer.link : null,
   });
 }
 
@@ -188,7 +186,7 @@ function truthNoteStatement(passage, deep) {
   if (!note) return null;
   const evidence = [];
   for (const e of config.evidence) {
-    if (!deep && e.layer !== "newtonEnglish") continue; // Latin witness lines are deep-study only
+    if (!deep && e.layer !== "newtonNote") continue; // Latin witness lines are deep-study only
     const layer = passage.layers && passage.layers[e.layer];
     if (!isObject(layer) || typeof layer.text !== "string" || !layer.text.includes(e.quote)) continue;
     evidence.push({
@@ -282,7 +280,7 @@ export function explain(tabletData, allowList, passageNumber, options = {}) {
   const p = findPassage(tabletData, passageNumber);
   const deep = isDeep(options);
   const statements = [layerStatement(p, "modern"), plainSenseStatement(p)];
-  if (deep) statements.push(layerStatement(p, "latin1541"), layerStatement(p, "newtonLatin"), layerStatement(p, "newtonEnglish"));
+  if (deep) statements.push(layerStatement(p, "latin1541"), layerStatement(p, "newtonNote"));
   statements.push(truthNoteStatement(p, deep));
   return finish("explain", passageNumber, allowList, options, statements);
 }
@@ -302,7 +300,7 @@ export function factVsSpeculation(tabletData, allowList, passageNumber, options 
   const p = findPassage(tabletData, passageNumber);
   const deep = isDeep(options);
   const notes = noteStatements(p, deep);
-  const layerKeys = deep ? ["modern", "latin1541", "newtonLatin", "newtonEnglish"] : ["modern", "newtonEnglish"];
+  const layerKeys = deep ? ["modern", "latin1541", "newtonNote"] : ["modern", "newtonNote"];
   const documented = [...notes.documented, ...layerKeys.map((k) => layerStatement(p, k))].filter(Boolean);
   const plain = plainSenseStatement(p);
   const interpretation = [...(plain ? [plain] : []), ...notes.interpretation];

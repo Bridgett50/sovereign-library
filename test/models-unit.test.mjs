@@ -9,23 +9,23 @@ const tablet = realTablet();
 
 test("layer labels follow Requirements 4.7 to 4.9", () => {
   assert.equal(LAYER_LABELS.modern, "Modern rendering (original to this project)");
-  assert.match(LAYER_LABELS.newtonEnglish, /^Newton's wording from Keynes MS 28/);
-  assert.match(LAYER_LABELS.newtonEnglish, /normalized spelling/);
+  assert.match(LAYER_LABELS.newtonNote, /^Newton's manuscript, Keynes MS 28, in our own words/);
+  assert.match(LAYER_LABELS.newtonNote, /linked, not copied/);
   assert.match(LAYER_LABELS.latin1541, /1541 Petreius page/);
   assert.match(LAYER_LABELS.latin1541, /abbreviations expanded/);
 });
 
-test("the real data gives four records for each of passages 1 to 15", () => {
+test("the real data gives three records for each of passages 1 to 15", () => {
   for (let n = 1; n <= 15; n++) {
     const out = getProvenance(tablet, allow, n);
     assert.equal(out.passage, n);
     assert.equal(out.message, null);
-    assert.deepEqual(out.records.map((r) => r.layerKey), ["latin1541", "newtonLatin", "newtonEnglish", "modern"]);
+    assert.deepEqual(out.records.map((r) => r.layerKey), ["latin1541", "newtonNote", "modern"]);
     for (const r of out.records) {
       assert.ok(r.what && r.rights && r.whereVerified && r.locator && r.label);
       assert.equal(r.disclosure !== null, r.layerKey === "modern");
     }
-    assert.ok(out.notes.length >= 3);
+    assert.ok(out.notes.length >= 1);
   }
 });
 
@@ -54,7 +54,8 @@ test("the two seeded images carry their credit, rights and extra caption sentenc
   assert.equal(petreius.rightsStatus, "Public domain");
   assert.equal(petreius.role, "source-page");
   assert.match(petreius.extraCaption, /signature "Z" and the catchword "Hortula="/);
-  assert.match(petreius.extraCaption, /does not use the following text/);
+  assert.match(petreius.extraCaption, /stops at the end of the tablet/);
+  assert.doesNotMatch(petreius.extraCaption, /does not use|do not claim|label as/i, "no builder notes in reader-facing captions");
   assert.equal(petreius.source.id, "petreius-1541");
   assert.equal(petreius.source.whereVerified, allow.sources[0].whereVerified);
   assert.match(khunrath.credit, /Typ 620\.09\.482, Houghton Library, Harvard University/);

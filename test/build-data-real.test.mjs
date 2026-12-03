@@ -27,23 +27,25 @@ function sourceLine(n, prefix) {
   return line.slice(line.indexOf("): ") + 3);
 }
 
-test("real build: 15 passages, four layers, literal locators and text from sources.md", () => {
+test("real build: 15 passages, three layers, literal locators and text from sources.md, Newton notes link to their folio", () => {
   const { data } = buildReal();
   assert.equal(data.passages.length, 15);
   for (const p of data.passages) {
-    assert.deepEqual(Object.keys(p.layers), ["latin1541", "newtonLatin", "newtonEnglish", "modern"]);
+    assert.deepEqual(Object.keys(p.layers), ["latin1541", "newtonNote", "modern"]);
     assert.equal(p.layers.latin1541.locator, "p. 363");
-    assert.equal(p.layers.newtonLatin.locator, "f. 6r");
-    assert.equal(p.layers.newtonEnglish.locator, "f. 2r–v");
+    assert.equal(p.layers.newtonNote.locator, p.number <= 13 ? "f. 2r" : "f. 2v");
+    assert.equal(p.layers.newtonNote.link, `https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f${p.number <= 13 ? "2r" : "2v"}`);
     assert.equal(p.layers.modern.locator, "this project, 2026");
     assert.equal(p.layers.latin1541.text, sourceLine(p.number, "- Latin (petreius-1541)"));
-    assert.equal(p.layers.newtonLatin.text, sourceLine(p.number, "- Latin (newton-keynes-28"));
-    assert.equal(p.layers.newtonEnglish.text, sourceLine(p.number, "- English (newton-keynes-28"));
+    assert.equal(p.layers.newtonNote.text, sourceLine(p.number, "- Newton's manuscript (newton-keynes-28"));
     assert.equal(p.layers.modern.text, sourceLine(p.number, "- Modern rendering (original-2026)"));
   }
 });
 
-test("real build: nine Documented/Translation notes, one passage-specific and three tablet-level Interpretations per passage", () => {
+// Which passages each tablet-level reading is offered on (research/sources.md, "Interpretations the app may offer").
+const READINGS = { alch: [2, 3, 13], cosmo: [2, 9], psych: [3, 8] };
+
+test("real build: nine Documented/Translation notes, one passage-specific Interpretation per passage plus only the tablet-level readings that fit it", () => {
   const { data } = buildReal();
   const facts = data.passages.flatMap((p) => p.notes.filter((n) => n.kind !== "Interpretation"));
   assert.equal(facts.length, 9);
@@ -51,10 +53,11 @@ test("real build: nine Documented/Translation notes, one passage-specific and th
   assert.match(facts.find((n) => n.kind === "Documented").text, /As above, so below/);
   for (const p of data.passages) {
     const interps = p.notes.filter((n) => n.kind === "Interpretation");
-    assert.equal(interps.length, 4);
-    assert.deepEqual(interps.map((n) => n.id), [`p${p.number}-interp-passage`, `p${p.number}-interp-alch`, `p${p.number}-interp-cosmo`, `p${p.number}-interp-psych`]);
+    // The tablet-level readings are scoped to the passages sources.md names, so they are no longer repeated on all 15.
+    const wanted = ["passage", ...Object.entries(READINGS).filter(([, ns]) => ns.includes(p.number)).map(([k]) => k)];
+    assert.deepEqual(interps.map((n) => n.id), wanted.map((k) => `p${p.number}-interp-${k}`));
     assert.ok(interps.every((n) => n.sourceIds.length === 1 && n.sourceIds[0] === "original-2026"));
-    assert.deepEqual(interps.map((n) => n.isModernReading === true), [false, false, false, true]);
+    assert.deepEqual(interps.map((n) => n.isModernReading === true), wanted.map((k) => k === "psych"));
     // Facts come before any Interpretation.
     const firstInterp = p.notes.findIndex((n) => n.kind === "Interpretation");
     assert.ok(p.notes.slice(firstInterp).every((n) => n.kind === "Interpretation"));

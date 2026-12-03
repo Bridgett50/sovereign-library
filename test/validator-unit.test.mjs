@@ -40,7 +40,7 @@ test("the real repository passes with exit 0", () => {
 });
 
 const cases = [
-  ["3.3 layer without sourceId", (c) => delete c.tablet.passages[3].layers.newtonLatin.sourceId, "tablet.sourceId-missing"],
+  ["3.3 layer without sourceId", (c) => delete c.tablet.passages[3].layers.newtonNote.sourceId, "tablet.sourceId-missing"],
   ["3.3 image without sourceId", (c) => delete c.tablet.images[0].sourceId, "tablet.sourceId-missing"],
   ["3.4 unknown sourceId", (c) => (c.tablet.images[0].sourceId = "hortulanus-1931"), "tablet.sourceId-unknown"],
   ["3.5 layer mapped to the wrong source", (c) => (c.tablet.passages[0].layers.modern.sourceId = "newton-keynes-28"), "source.layer-mapping"],

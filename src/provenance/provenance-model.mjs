@@ -6,13 +6,12 @@ import { resolveSource } from "../shared/sources.mjs";
 
 export const UNKNOWN_PASSAGE_MESSAGE = UNKNOWN_PASSAGE;
 
-// Canonical record order. The panel shows the first three by default, and newtonLatin in deep-study mode.
-export const LAYER_KEYS = ["latin1541", "newtonLatin", "newtonEnglish", "modern"];
+// Canonical record order.
+export const LAYER_KEYS = ["latin1541", "newtonNote", "modern"];
 
 export const LAYER_LABELS = {
   latin1541: "Transcription of the 1541 Petreius page (printer's abbreviations expanded)",
-  newtonLatin: "Newton's Latin copy, Keynes MS 28 (normalized spelling)",
-  newtonEnglish: "Newton's wording from Keynes MS 28 (normalized spelling)",
+  newtonNote: "Newton's manuscript, Keynes MS 28, in our own words (his wording is linked, not copied)",
   modern: "Modern rendering (original to this project)",
 };
 
@@ -47,6 +46,7 @@ export function getProvenance(tabletData, allowList, passageNumber) {
       rights: source.rights,
       whereVerified: source.whereVerified,
       locator: String(layer.locator ?? ""),
+      link: typeof layer.link === "string" ? layer.link : null,
       disclosure: source.id === MODERN_SOURCE ? MODERN_DISCLOSURE : null,
     });
   }

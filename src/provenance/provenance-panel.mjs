@@ -5,11 +5,10 @@
 import { el } from "../shared/dom.mjs";
 import { OFFLINE_ASSET } from "../shared/ghost-messages.mjs";
 import { getProvenance } from "./provenance-model.mjs";
-import { DECORATIVE_SOURCE_IDS } from "../shared/sources.mjs";
+import { DECORATIVE_SOURCE_IDS, sourceLabel } from "../shared/sources.mjs";
 
 export const EMPTY_PROMPT = "Select a passage from 1 to 15 to see its provenance.";
-const DEFAULT_LAYERS = ["latin1541", "newtonEnglish", "modern"];
-const DEEP_LAYER = "newtonLatin";
+const DEFAULT_LAYERS = ["latin1541", "newtonNote", "modern"];
 const URL_SHAPED = /^https?:\/\//;
 
 // A whereVerified value: a safe link when URL-shaped, otherwise plain text.
@@ -28,12 +27,12 @@ function field(name, valueNode) {
 export function renderLayerEntry(record) {
   const children = [
     el("dt", { attrs: { class: "layer-label" }, text: record.label }),
-    field("Source ID", el("span", { text: record.sourceId })),
-    field("Source", el("span", { text: record.what })),
+    field("Source", el("span", { text: `${sourceLabel(record.sourceId)}: ${record.what}` })),
     field("Rights", el("span", { text: record.rights })),
     field("Locator", el("span", { text: record.locator })),
     field("Verified at", renderVerified(record.whereVerified)),
   ];
+  if (record.link) children.push(field("Newton's own wording", renderVerified(record.link)));
   if (record.disclosure) {
     children.push(el("dd", { attrs: { class: "disclosure" } }, [el("span", { attrs: { class: "field-name" }, text: "Disclosure: " }), el("span", { text: record.disclosure })]));
   }
@@ -51,7 +50,7 @@ export function renderNote(note) {
     kids.push(el("span", { text: " " }), el("span", { attrs: { class: "modern-reading" }, text: "modern reading" }));
   }
   if (note.sources && note.sources.length) {
-    kids.push(el("span", { attrs: { class: "note-sources" }, text: ` (Sources: ${note.sources.map((s) => s.id).join(", ")})` }));
+    kids.push(el("span", { attrs: { class: "note-sources" }, text: ` (Source: ${note.sources.map((s) => sourceLabel(s.id)).join(", ")})` }));
   }
   return el("li", { attrs: { class: "note" } }, kids);
 }
@@ -68,7 +67,7 @@ export function renderCitations(allowList) {
       { attrs: { class: "citation-list" } },
       sources.map((s) =>
         el("li", {}, [
-          el("strong", { text: String(s.id) }),
+          el("strong", { text: sourceLabel(s.id) }),
           el("span", { text: `: ${s.what}. ${s.rights} ` }),
           renderVerified(String(s.whereVerified)),
         ]),
@@ -101,8 +100,7 @@ export function createProvenancePanel(container, data = null, { citationBlock } 
       setBody([el("p", { attrs: { class: "ghost" }, text: prov.message })]);
       return;
     }
-    const wanted = deepStudy ? [...DEFAULT_LAYERS, DEEP_LAYER] : DEFAULT_LAYERS;
-    const records = prov.records.filter((r) => wanted.includes(r.layerKey));
+    const records = prov.records.filter((r) => DEFAULT_LAYERS.includes(r.layerKey));
     const nodes = [
       el("h3", { text: `Passage ${prov.passage}` }),
       el("dl", { attrs: { class: "layers" } }, records.map(renderLayerEntry)),

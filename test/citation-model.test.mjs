@@ -13,9 +13,11 @@ const BASE = "https://example.org/library/index.html?lang=en";
 const link = (n) => `${BASE}#passage-${n}`;
 const ctxFor = (n) => ({ tabletData, allowList, deepLink: link(n) });
 const PASSAGES = Array.from({ length: 15 }, (_, i) => i + 1);
-const ORDER = ["latin1541", "newtonEnglish", "newtonLatin", "modern"];
+const ORDER = ["latin1541", "newtonNote", "modern"];
 const PROJECT_FIELDS = ["The Sovereign Library: First Working Shelf", "Loving Grace Technologies", "2026"];
-const NEWTON_URL = allowList.sources.find((s) => s.id === "newton-keynes-28").whereVerified;
+const NEWTON_PAGE = allowList.sources.find((s) => s.id === "newton-keynes-28").whereVerified;
+// Each passage's Newton note links to its own folio on the Indiana page.
+const newtonLink = (n) => tabletData.passages.find((p) => p.number === n).layers.newtonNote.link;
 const NEWTON_WHAT = allowList.sources.find((s) => s.id === "newton-keynes-28").what;
 const sourcesMd = readRepoFile("research/sources.md");
 
@@ -31,7 +33,7 @@ test("the styles are chicago and mla, and the exported lists are frozen", () => 
   assert.equal(SOURCE_CONSTANTS.length, 11);
 });
 
-test("Req 4.1: four entries per passage and style, in the canonical order, joined by blank lines", () => {
+test("Req 4.1: three entries per passage and style, in the canonical order, joined by blank lines", () => {
   each((n, style, r) => {
     assert.equal(r.style, style);
     assert.deepEqual(r.lines.map((l) => l.layerKey), ORDER, `passage ${n} ${style}`);
@@ -52,22 +54,20 @@ test("Req 4.2, 4.3: 1541 Latin cites De Alchemia (Nuremberg: Johannes Petreius, 
   });
 });
 
-test("Req 4.2, 4.4: both Newton entries carry Keynes MS 28, the transcription credit and the newton-keynes-28 URL", () => {
+test("Req 4.2, 4.4: the Newton entry names our summary, Keynes MS 28, the folio, and links his wording instead of quoting it", () => {
   each((n, style, r) => {
-    for (const [key, label, loc] of [["newtonEnglish", "English translation", "f. 2r–v"], ["newtonLatin", "Latin copy", "f. 6r"]]) {
-      const text = entry(r, key);
-      const where = `${n} ${style} ${key}`;
-      assert.ok(text.includes("Isaac Newton"), where);
-      assert.ok(text.includes(label), where);
-      assert.ok(text.includes("Keynes MS 28, King's College Library, Cambridge"), where);
-      assert.ok(text.includes(locators(n)[key]), where);
-      assert.ok(text.includes(loc), where);
-      assert.ok(text.includes("The Chymistry of Isaac Newton, ed. William R. Newman, Indiana University, 2010, normalized text"), where);
-      assert.ok(text.includes(NEWTON_URL), where);
-      assert.equal(text.split(NEWTON_URL).length - 1, 1, where);
-    }
-    assert.ok(!entry(r, "newtonEnglish").includes("Latin copy"));
-    assert.ok(!entry(r, "newtonLatin").includes("English translation"));
+    const text = entry(r, "newtonNote");
+    const where = `${n} ${style}`;
+    assert.ok(text.includes("Isaac Newton"), where);
+    assert.ok(text.includes("Summary of Newton's manuscript"), where);
+    assert.ok(text.includes("Keynes MS 28, King's College Library, Cambridge"), where);
+    assert.ok(text.includes(locators(n).newtonNote), where);
+    assert.ok(text.includes(n <= 13 ? "f. 2r" : "f. 2v"), where);
+    assert.ok(text.includes("Newton's wording: The Chymistry of Isaac Newton, ed. William R. Newman, Indiana University, 2010"), where);
+    assert.ok(text.includes(newtonLink(n)), where);
+    assert.ok(newtonLink(n).startsWith(NEWTON_PAGE), where);
+    assert.equal(text.split(newtonLink(n)).length - 1, 1, where);
+    assert.doesNotMatch(text, /normalized text|transcri/i, where);
   });
 });
 
@@ -78,17 +78,17 @@ test("Req 4.5: the modern entry is labelled, names the project, owner and 2026, 
     for (const field of PROJECT_FIELDS) assert.ok(text.includes(field), `${field} in ${n} ${style}`);
     assert.ok(text.endsWith(link(n)), `${n} ${style}`);
     assert.doesNotMatch(text, /accessed/i);
-    assert.ok(!text.includes(NEWTON_URL));
+    assert.ok(!text.includes(NEWTON_PAGE));
   });
 });
 
 test("Req 4.6: every non-modern entry ends with the literal `accessed [date]`, and no date is generated", () => {
   each((n, style, r) => {
-    for (const key of ["latin1541", "newtonEnglish", "newtonLatin"]) {
+    for (const key of ["latin1541", "newtonNote"]) {
       assert.ok(entry(r, key).endsWith("accessed [date]"), `${n} ${style} ${key}`);
       assert.equal(entry(r, key).split("accessed").length - 1, 1);
     }
-    const bare = r.text.split(link(n)).join("").split(NEWTON_URL).join("");
+    const bare = r.text.split(link(n)).join("").split(newtonLink(n)).join("");
     for (const year of bare.match(/\b\d{4}\b/g) ?? []) assert.ok(["1541", "2010", "2026"].includes(year), `year ${year} in ${n} ${style}`);
     assert.doesNotMatch(r.text, /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d/);
   });
@@ -103,7 +103,7 @@ test("Req 4.9, 5.3: no Khunrath, Hortulanus, translator or editor words other th
   each((n, style, r) => {
     assert.doesNotMatch(r.text, /Khunrath|khunrath-1609|Hortulanus/i);
     assert.doesNotMatch(r.text, /trans\.|translator|edited by/i);
-    assert.equal(r.text.split("ed. ").length - 1, 2, "ed. appears once per Newton entry");
+    assert.equal(r.text.split("ed. ").length - 1, 1, "ed. appears once, in the Newton entry");
   });
 });
 
@@ -118,7 +118,7 @@ function unmappedFragments(text, n) {
   const p = getProvenance(tabletData, allowList, n);
   const protectedValues = [
     ...p.records.map((r) => r.locator).filter((l) => l !== "this project, 2026"),
-    NEWTON_URL,
+    newtonLink(n),
     link(n),
     ...SOURCE_CONSTANTS,
     ...PROJECT_FIELDS,
@@ -144,13 +144,13 @@ test("Req 5.4: every fragment of every entry maps to a template token, source co
 });
 
 test("Req 5.4: the checker rejects a phrase that is in research/sources.md but in none of the closed lists", () => {
-  const phrase = "John A. Johnson";
+  const phrase = "Houghton Library";
   assert.ok(sourcesMd.includes(phrase), "the phrase really is in sources.md");
   for (const style of CITATION_STYLES) {
     const r = buildCitation(3, style, ctxFor(3));
-    const bad = entry(r, "newtonEnglish").replace("Indiana University", `${phrase}, Indiana University`);
+    const bad = entry(r, "newtonNote").replace("Indiana University", `${phrase}, Indiana University`);
     const found = unmappedFragments(bad, 3);
-    assert.ok(found.some((f) => f.includes("Johnson")), `${style}: ${JSON.stringify(found)}`);
+    assert.ok(found.some((f) => f.includes("Houghton")), `${style}: ${JSON.stringify(found)}`);
   }
 });
 

@@ -6,7 +6,7 @@ import { realAllowList, realTablet, readRepoFile } from "./fixtures/repo.mjs";
 const tablet = realTablet();
 const sources = readRepoFile("research/sources.md");
 const allowIds = new Set(realAllowList().sources.map((s) => s.id));
-const LAYERS = ["latin1541", "newtonLatin", "newtonEnglish", "modern"];
+const LAYERS = ["latin1541", "newtonNote", "modern"];
 
 test("exactly 15 passages numbered 1 to 15", () => {
   assert.deepEqual(tablet.passages.map((p) => p.number), Array.from({ length: 15 }, (_, i) => i + 1));
@@ -42,13 +42,14 @@ test("all nine difference notes attach to a passage from 1 to 15", () => {
   assert.equal(facts.filter((n) => n.passage === 3).length, 2);
 });
 
-test("every Interpretation is labelled and cites only original-2026; the psychological one is marked modern", () => {
+test("every Interpretation is labelled and cites only original-2026; the contemplative one is marked modern", () => {
   for (const p of tablet.passages) {
     const interps = p.notes.filter((n) => n.kind === "Interpretation");
     assert.ok(interps.length >= 1);
     assert.ok(interps.every((n) => n.sourceIds.length === 1 && n.sourceIds[0] === "original-2026"));
-    assert.ok(interps.find((n) => /^Psychological/.test(n.text)).isModernReading);
-    assert.ok(interps.every((n) => sources.includes(n.text) || /^Psychological|^Alchemical|^Cosmological/.test(n.text)));
+    // Only the contemplative reading is marked modern, and only where sources.md offers it.
+    assert.ok(interps.every((n) => (n.isModernReading === true) === /^Contemplative/.test(n.text)));
+    assert.ok(interps.every((n) => sources.includes(n.text) || /^Contemplative|^Alchemical|^Cosmological/.test(n.text)));
   }
 });
 

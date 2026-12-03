@@ -120,7 +120,7 @@ test("the credit line and note occur in no file under src/ and not in index.html
 test("the credit strings carry no passage text, Greek letters or 'As above'", () => {
   const latinWords = new Set();
   for (const p of realTablet().passages) {
-    for (const key of ["latin1541", "newtonLatin"]) {
+    for (const key of ["latin1541"]) {
       for (const w of p.layers[key].text.toLowerCase().match(/\p{L}{5,}/gu) ?? []) latinWords.add(w);
     }
   }

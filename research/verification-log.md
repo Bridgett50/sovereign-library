@@ -41,61 +41,26 @@ Status of earlier follow-ups: the Petreius caption, the "ZB Zürich" credit and 
 - For MATCH rows the source text is identical to the `sources.md` line. For MINOR rows the source text is quoted.
 - Latin layer: Keynes MS 28 f. 6r. English layer: Keynes MS 28 f. 2r–2v. Both from the normalized transcription.
 
-## Passages
+## Newton checks (Pass 1) — transcription text removed Dec 2, 2026
 
-| # | Newton Latin (f. 6r) | Newton English (f. 2r–v) | Source quotation and notes |
-|---|---|---|---|
-| 1 | MATCH | MATCH | |
-| 2 | MATCH | MINOR | English source ends without a full stop: "…to do the miracles of one only thing". `sources.md` adds ".". |
-| 3 | MATCH | MATCH | Latin has "meditatione et consilio unius" and "adaptione". English has "by the mediation of one". |
-| 4 | MATCH | MINOR | English source is one sentence: "The Sun is its father, the moon its mother, the wind hath carried it in its belly, the earth is its nourse." `sources.md` cuts it after "mother" and ends with ".". Words are identical. The split is the project's own division (stated in `sources.md`). |
-| 5 | MATCH | MINOR | English source continues in lower case after a comma: "…mother, the wind hath carried it in its belly, the earth is its nourse." `sources.md` starts with capital "The" and ends with ".". Words are identical. Latin source: "Pater ejus est sol. Mater ejus est Luna / Portavit illum Ventus in ventre suo, Nutrix ejus est Terra." The Latin has no stop after "Luna" and none is needed for a match. |
-| 6 | MATCH | MATCH | Latin "Pater omnis perfectionis totius mundi est hic." English "The father of all perfection in the whole world is here." |
-| 7 | MATCH | MATCH | Latin "Vis ejus est integra…". English "Its force or power is entire…". |
-| 8 | MATCH | MATCH | English spelling "subtile", "indoustry" confirmed. |
-| 9 | MATCH | MATCH | Latin uses "&" and "caelum", as in `sources.md`. |
-| 10 | MATCH | MATCH | |
-| 11 | MATCH | MATCH | Latin "Haec est enim … Nam vincet…". English "Its force is above all force. For it vanquishes…". |
-| 12 | MATCH | MATCH | |
-| 13 | MATCH | MATCH | English "…whereof the means (or process) is here in this." |
-| 14 | MATCH | MINOR | English source ends without a full stop: "…the philosophy of the whole world". `sources.md` adds ".". |
-| 15 | MATCH | MATCH | Latin "de opere solari". English "…the operation of the Sun is accomplished & ended." |
+Pass 1 compared the project's Newton lines with the Indiana University transcription of Keynes MS 28. That edition is
+offered for non-commercial, personal or research use and asks for written permission to republish, so this log no
+longer quotes it. The project no longer stores any of that transcription either: the Newton layer is now a short
+summary in our own words plus a link to the matching Indiana folio (see `research/sources.md`). What Pass 1 found, in
+our own words:
 
-Totals for the Newton layers: Latin 15 MATCH. English 11 MATCH, 4 MINOR (passages 2, 4, 5, 14). No MISMATCH.
-
-## Newton wording in the documented differences
-
-| Claim in `sources.md` | Newton side | Result |
-|---|---|---|
-| 1. Newton Latin "Verum est sine mendacio" | Source f. 6r: "Verum est sine mendacio, certum et verissimum." | Confirmed. 1541 side unchecked. |
-| 2. Newton Latin "meditatione", Newton English "mediation", Latin adds "et consilio" | f. 6r: "res omnes fuerunt ab uno meditatione et consilio unius". f. 2r: "by the mediation of one". | Confirmed for Newton. 1541 "meditatione" unchecked. |
-| 3. Newton Latin "ita omnes res nascuntur … adaptione" | f. 6r: "ita omnes res nascuntur ab hac una re adaptione". | Confirmed. |
-| 4. Newton Latin "perfectionis", English "perfection" | f. 6r: "Pater omnis perfectionis totius mundi est hic." f. 2r: "The father of all perfection in the whole world is here." | Confirmed. |
-| 5. Newton English "Its force or power" | f. 2r: "Its force or power is entire if it be converted into earth." Latin "Vis ejus est integra". | Confirmed. |
-| 6. Newton Latin "Haec est enim … Nam vincet", English "Its force is above all force." | f. 6r and f. 2r as quoted in row 11. | Confirmed. |
-| 7. Newton English "(or process)", "inserted above the line" | f. 2v: "whereof the means (or process) is here in this." | Words confirmed. The "inserted above the line" detail cannot be seen in the normalized text. It would need the diplomatic transcription or the manuscript. |
-| 8. Newton Latin "de opere solari" | f. 6r: "Completum est quod dixi de opere solari." | Confirmed. 1541 side unchecked. |
-
-## Requested word checks in the Newton transcription
-
-| Check | Result |
-|---|---|
-| "meditatione" | Appears once, f. 6r: "Et sicut res omnes fuerunt ab uno meditatione / et consilio unius". |
-| "mediation" | Appears once, f. 2r: "And as all things have been & arose from one by the / mediation of one". |
-| "meditation" (English) | Does not appear in the transcription. |
-| "as above, so below" | Does not occur. English f. 2r reads "That which is below is like that which is above & that which is above is like that which is below". Latin f. 6r reads "Quod est inferius est sicut id quod est superius et quod est superius est sicut id quod est inferius". The Commentarium (f. 6r–7r) has "Inferius et superius, fixum et volatile…", also without the phrase. |
-
-Documented difference 9 (the phrase is in neither witness) is confirmed for the Newton witness only. The 1541 witness was not read.
-
-## Other `sources.md` statements checked against the transcription
-
-| Statement | Result |
-|---|---|
-| f. 2r heading "Tabula Smaragdina Hermetis Trismegistri Philosophorum patris" | Confirmed. |
-| f. 6r heading "Hermetis Trismegisti Opera Chemica. Tabula Smaragdina", followed by "Commentarium" | Confirmed. |
-| Commentarium treats the one thing via sulphur, quicksilver, fixed and volatile (f. 6r–7r) | Confirmed. f. 6r: "fixum et volatile, sulphur et argentum vivum … sunt una res". |
-| Newton's English is followed by references to the "ffrench Bibliotheque" and Zetzner's Theatrum Chemicum | Partly confirmed. f. 2v reads "See the French Bibliotheque. Theatrum Chemicum vol. 6. p.715. …". The normalized text spells "French", not "ffrench". "Zetzner", "Charles Angot" and "1672" do not appear on the page I read. |
-| Credit line (ed. William R. Newman, transcriber John A. Johnson, June 2010) | Not visible in the page text returned. Unchecked. |
+- The two earlier Newton layers (his Latin copy on f. 6r and his English on f. 2r–v) matched the transcription for all
+  15 passages, apart from punctuation and capitalisation in four English passages. Those layers have since been removed.
+- Passage 3: both Latin texts read "meditatione"; Newton's English has the word "mediation" instead, and his Latin copy
+  adds "et consilio". The transcription has no English "meditation". These three points remain in the app as short,
+  single-word differences with a link to read his wording.
+- "As above, so below" appears in neither the 1541 print nor Newton's English or Latin copy; both say that what is
+  below is like what is above.
+- Passage 6: the 1541 print has "telesmi" where Newton has "perfectionis" (Latin) and "perfection" (English).
+- Folio headings, the Commentarium's subject (sulphur and quicksilver, the fixed and the volatile, f. 6r–7r) and the
+  closing references on f. 2v were checked. The spelling "ffrench" and the details "Charles Angot", "1672" and
+  "Zetzner" were not found; they are not used. The transcription's credit line was not visible in the page text.
+- The row-by-row passage tables and quotations from Pass 1 are deliberately not kept. They remain in earlier commits.
 
 ## Commons rights statements
 

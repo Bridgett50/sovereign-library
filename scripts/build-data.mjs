@@ -9,21 +9,27 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const EXPECTED_PASSAGES = 15;
-export const LAYER_KEYS = ["latin1541", "newtonLatin", "newtonEnglish", "modern"];
+export const LAYER_KEYS = ["latin1541", "newtonNote", "modern"];
 export const LAYER_SOURCE = {
   latin1541: "petreius-1541",
-  newtonLatin: "newton-keynes-28",
-  newtonEnglish: "newton-keynes-28",
+  newtonNote: "newton-keynes-28", // our own summary of the manuscript; none of the Indiana transcription is stored
   modern: "original-2026",
 };
 export const MODERN_LOCATOR = "this project, 2026";
+
+// Where a reader can see Newton's own wording: the matching folio on the Indiana page (we link, we do not copy).
+// The page address lives in research/sources.md on a "Newton page:" line; the folio comes from each passage's locator
+// ("f. 2r" -> "#f2r").
+const NEWTON_PAGE_LINE = /^Newton page: (\S+)\s*$/;
+export function newtonLink(page, locator) {
+  return `${page}#f${String(locator).replace(/^f\.\s*/, "").replace(/\s+/g, "")}`;
+}
 
 // Layer bullet line shapes in research/sources.md. Group 1 = locator parenthetical
 // (when present), group 2 = text after the first "): ".
 const LAYER_LINES = {
   latin1541: /^- Latin \(petreius-1541(?:, ([^),]+)[^)]*)?\): (.*)$/,
-  newtonLatin: /^- Latin \(newton-keynes-28, ([^),]+)[^)]*\): (.*)$/,
-  newtonEnglish: /^- English \(newton-keynes-28, ([^),]+)[^)]*\): (.*)$/,
+  newtonNote: /^- Newton's manuscript \(newton-keynes-28, ([^),]+)[^)]*\): (.*)$/,
   modern: /^- Modern rendering \(original-2026\): (.*)$/,
 };
 
@@ -80,7 +86,7 @@ export const IMAGES = [
     rightsStatus: "Public domain",
     role: "source-page",
     extraCaption:
-      "The foot of the page carries the signature \"Z\" and the catchword \"Hortula=\". This build does not use the following text.",
+      "The foot of the page carries the signature \"Z\" and the catchword \"Hortula=\", the first word of the text that follows. This shelf stops at the end of the tablet.",
   },
   {
     id: "khunrath-engraving-1609",
@@ -188,6 +194,9 @@ export function parseSourcesDoc(markdownText, { expectedPassages } = {}) {
   const found = [...sections.keys()];
   const total = expectedPassages ?? (found.length ? Math.max(...found) : 0);
   const petreiusLocator = findPetreiusLocator(lines);
+  const pageLine = lines.map((l) => NEWTON_PAGE_LINE.exec(l)).find(Boolean);
+  const newtonPage = pageLine ? pageLine[1] : null;
+  if (!newtonPage) problems.push('Missing the "Newton page:" line in research/sources.md (the address the Newton notes link to)');
 
   const passages = [];
   for (let n = 1; n <= total; n++) {
@@ -265,16 +274,20 @@ export function parseSourcesDoc(markdownText, { expectedPassages } = {}) {
   const interpretations = collectItems(
     sectionLines(lines, "Interpretations the app may offer"),
     /^- (.*)$/,
-  ).map((it) => ({ text: stripEmphasis(it.text) }));
+  ).map((it) => {
+    const m = /^([^(:]*?)\s*\(passages ([\d, ]+)\):\s*(.*)$/.exec(stripEmphasis(it.text));
+    if (!m) return { text: stripEmphasis(it.text), passages: null };
+    return { text: `${m[1]}: ${m[3]}`, passages: m[2].split(",").map((s) => Number(s.trim())) };
+  });
 
   if (problems.length) throw new BuildError(problems);
-  return { passages, differences, interpretations };
+  return { passages, differences, interpretations, newtonPage };
 }
 
 function interpretationKey(text, index) {
   if (/^Alchemical/i.test(text)) return "alch";
   if (/^Cosmological/i.test(text)) return "cosmo";
-  if (/^Psychological/i.test(text)) return "psych";
+  if (/^(Psychological|Contemplative)/i.test(text)) return "psych";
   return `n${index + 1}`;
 }
 
@@ -293,6 +306,7 @@ export function buildTabletData(parsed) {
         sourceId: LAYER_SOURCE[key],
         locator: p.layers[key].locator,
       };
+      if (key === "newtonNote") layers[key].link = newtonLink(parsed.newtonPage, p.layers[key].locator);
     }
     const notes = [];
     for (const d of parsed.differences.filter((x) => x.passage === p.number)) {
@@ -313,6 +327,7 @@ export function buildTabletData(parsed) {
       });
     }
     parsed.interpretations.forEach((it, i) => {
+      if (it.passages && !it.passages.includes(p.number)) return;
       const key = interpretationKey(it.text, i);
       const note = {
         id: `p${p.number}-interp-${key}`,

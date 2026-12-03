@@ -16,8 +16,7 @@ const fixture = {
       number: 1,
       layers: {
         latin1541: { text: "L1", sourceId: "petreius-1541", locator: "p. 363" },
-        newtonLatin: { text: "NL1", sourceId: "newton-keynes-28", locator: "f. 6r" },
-        newtonEnglish: { text: "NE1", sourceId: "newton-keynes-28", locator: "f. 2r–v" },
+        newtonNote: { text: "NE1", sourceId: "newton-keynes-28", locator: "f. 2r", link: "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r" },
         modern: { text: "M1", sourceId: "original-2026", locator: "this project, 2026" },
       },
       plainSense: { text: "P1", sourceId: "original-2026", locator: "this project, 2026" },
@@ -33,8 +32,7 @@ const fixture = {
       number: 2,
       layers: {
         latin1541: { text: "L2", sourceId: "petreius-1541", locator: "p. 363" },
-        newtonLatin: { text: "NL2", sourceId: "newton-keynes-28", locator: "f. 6r" },
-        newtonEnglish: { text: "NE2", sourceId: "newton-keynes-28", locator: "f. 2r–v" },
+        newtonNote: { text: "NE2", sourceId: "newton-keynes-28", locator: "f. 2r", link: "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r" },
         modern: { text: "M2", sourceId: "original-2026", locator: "this project, 2026" },
       },
       notes: [{ id: "p2-doc-9", kind: "Documented", text: "D2", sourceIds: ["newton-keynes-28"] }],
@@ -50,18 +48,19 @@ function stateAt(n, steps) {
   return p.getState();
 }
 
-test("scrollViewModel: three aligned layers per passage, witness only in deep study", () => {
+test("scrollViewModel: three aligned layers per passage; the Newton note carries its link", () => {
   const m = vm.scrollViewModel(fixture);
-  assert.deepEqual(m.columns.map((c) => c.key), ["latin1541", "newtonEnglish", "modern"]);
+  assert.deepEqual(m.columns.map((c) => c.key), ["latin1541", "newtonNote", "modern"]);
   assert.deepEqual(m.passages.map((p) => p.cells.map((c) => c.text)), [["L1", "NE1", "M1"], ["L2", "NE2", "M2"]]);
-  assert.ok(m.passages.every((p) => p.witness === null));
-  assert.equal(vm.scrollViewModel(fixture, "deep").passages[0].witness.text, "NL1");
+  assert.ok(m.passages.every((p) => !("witness" in p)), "no second Newton transcription layer is built");
+  assert.deepEqual(m.passages[0].cells.map((c) => c.link), [null, "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r", null]);
+  assert.equal(m.columns.find((c) => c.key === "newtonNote").label, "Newton's manuscript, in our words");
 
   const r = vm.scrollViewModel(real);
   assert.equal(r.passages.length, 15);
   r.passages.forEach((p, i) => {
     assert.equal(p.number, i + 1);
-    assert.deepEqual(p.cells.map((c) => c.key), ["latin1541", "newtonEnglish", "modern"]);
+    assert.deepEqual(p.cells.map((c) => c.key), ["latin1541", "newtonNote", "modern"]);
     assert.ok(p.cells.every((c) => c.text.length > 0));
   });
   assert.deepEqual(r.passages.map((p) => p.numeral).slice(0, 5), ["I", "II", "III", "IV", "V"]);
@@ -78,11 +77,11 @@ test("the modern layer always carries the exact project label", () => {
 test("hologramViewModel: null until revealed, then the three primary layers and the plain sense", () => {
   assert.equal(vm.hologramViewModel(fixture, stateAt(1, () => {})), null);
   const h = vm.hologramViewModel(fixture, stateAt(1, (p) => p.reveal()));
-  assert.deepEqual(h.layers.map((l) => [l.key, l.text]), [["latin1541", "L1"], ["newtonEnglish", "NE1"], ["modern", "M1"]]);
+  assert.deepEqual(h.layers.map((l) => [l.key, l.text]), [["latin1541", "L1"], ["newtonNote", "NE1"], ["modern", "M1"]]);
   assert.deepEqual(h.plainSense, { label: "Plain sense (original to this project)", text: "P1", sourceId: "original-2026" });
   assert.equal(h.zoom.scale, 1);
   const deep = vm.hologramViewModel(fixture, stateAt(1, (p) => p.reveal()), "deep");
-  assert.deepEqual(deep.layers.map((l) => l.key), ["latin1541", "newtonLatin", "newtonEnglish", "modern"]);
+  assert.deepEqual(deep.layers.map((l) => l.key), ["latin1541", "newtonNote", "modern"]);
   assert.equal(vm.hologramViewModel(fixture, stateAt(2, (p) => p.reveal())).plainSense, null);
 });
 
@@ -117,11 +116,11 @@ test("examine on the real data: every passage has its own Interpretation and an 
   }
 });
 
-test("modeViewModel: everyday hides the witness and full citations, deep study shows them", () => {
+test("modeViewModel: everyday hides the full citations, deep study shows them", () => {
   const e = vm.modeViewModel("everyday");
-  assert.deepEqual([e.showWitness, e.showFullCitations, e.layerKeys.includes("newtonLatin")], [false, false, false]);
+  assert.deepEqual([e.showFullCitations, e.layerKeys.includes("newtonLatin")], [false, false]);
   const d = vm.modeViewModel("deep");
-  assert.deepEqual([d.showWitness, d.showFullCitations, d.layerKeys.includes("newtonLatin")], [true, true, true]);
+  assert.deepEqual([d.showFullCitations, d.layerKeys], [true, ["latin1541", "newtonNote", "modern"]]);
   assert.equal(vm.modeViewModel("anything else").mode, "everyday");
 
   const x = vm.examineViewModel(fixture, allow, stateAt(1, (p) => p.examine()), "deep");
@@ -137,7 +136,7 @@ test("compareViewModel: both targets with provenance, in canonical order", () =>
   assert.deepEqual(c.targets.map((t) => [t.layer, t.text, t.provenance.sourceId]), [["latin1541", "L1", "petreius-1541"], ["modern", "M1", "original-2026"]]);
   assert.deepEqual(c.notes.map((n) => n.text), ["T1"]);
 
-  p.compare({ mode: "passages", layer: "newtonEnglish", passageA: 2, passageB: 1 });
+  p.compare({ mode: "passages", layer: "newtonNote", passageA: 2, passageB: 1 });
   const c2 = vm.compareViewModel(fixture, allow, p.getState());
   assert.deepEqual(c2.targets.map((t) => [t.passage, t.text]), [[1, "NE1"], [2, "NE2"]]);
   assert.ok(c2.targets.every((t) => t.provenance.rights.length > 0));

@@ -3,6 +3,7 @@
 // projector: select a passage -> LUMINA explains -> optional Explore / Fact vs speculation / Compare.
 
 import { el } from "../shared/dom.mjs";
+import { sourceLabel } from "../shared/sources.mjs";
 import {
   LABEL,
   TRUTH_NOTE_TAG,
@@ -48,15 +49,15 @@ export const ACTION_BUTTONS = Object.freeze([
 
 // ---------- pure: Response -> RenderModel ----------
 
-const LANG = { latin1541: "la", newtonLatin: "la", newtonEnglish: "en", modern: "en" };
+const LANG = { latin1541: "la", newtonNote: "en", modern: "en" };
 
 function sourceLine(s) {
   const where = s.locator ? `, ${s.locator}` : "";
-  return `Source: ${s.sourceIds.join(", ")}${where}`;
+  return `Source: ${s.sourceIds.map(sourceLabel).join(", ")}${where}`;
 }
 
 function citationLines(s) {
-  return Array.isArray(s.citations) ? s.citations.map((c) => `${c.sourceId}${c.locator ? `, ${c.locator}` : ""}: ${c.what}`) : [];
+  return Array.isArray(s.citations) ? s.citations.map((c) => `${sourceLabel(c.sourceId)}${c.locator ? `, ${c.locator}` : ""}: ${c.what}`) : [];
 }
 
 function itemModel(s, showPassage) {
@@ -73,6 +74,7 @@ function itemModel(s, showPassage) {
     source: s.placeholder ? null : sourceLine(s),
     tags,
     lang: s.layerKey ? LANG[s.layerKey] : null,
+    link: typeof s.link === "string" ? s.link : null,
     passage: showPassage ? (s.passage ?? null) : null,
     placeholder: s.placeholder === true,
     citations: citationLines(s),
@@ -83,7 +85,7 @@ function itemModel(s, showPassage) {
     base.evidence = s.evidence.map((e) => ({
       label: e.label,
       quote: e.quote,
-      cite: `${e.locator}${e.locator ? " · " : ""}${e.sourceId}`,
+      cite: `${e.locator}${e.locator ? " · " : ""}${sourceLabel(e.sourceId)}`,
       lang: LANG[e.layerKey],
     }));
   }
@@ -188,6 +190,7 @@ function itemNode(item) {
   return el("li", { attrs: { class: "lumina-item", "data-label": item.labelText.toLowerCase().replace(/\s+/g, "-") } }, [
     el("p", { attrs: { class: "item-line" } }, [...head, el("span", { attrs: { class: "item-text", ...(item.lang ? { lang: item.lang } : {}) }, text: `${prefix}${item.text}` })]),
     meta ? el("p", { attrs: { class: "item-meta" }, text: meta }) : null,
+    item.link ? el("p", { attrs: { class: "item-meta" } }, [el("a", { attrs: { class: "wording-link", href: item.link, target: "_blank", rel: "noopener noreferrer" }, text: "Read Newton's own wording at Indiana University" })]) : null,
     ...item.citations.map((c) => el("p", { attrs: { class: "item-citation" }, text: `Citation: ${c}` })),
   ]);
 }

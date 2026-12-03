@@ -9,15 +9,11 @@
           "sourceId": "petreius-1541",
           "locator": "p. 363"
         },
-        "newtonLatin": {
-          "text": "Verum est sine mendacio, certum et verissimum.",
+        "newtonNote": {
+          "text": "Newton's English opens with the same three-part assurance of truth. His Latin copy on f. 6r adds one small word, “est”, that the 1541 print does not have.",
           "sourceId": "newton-keynes-28",
-          "locator": "f. 6r"
-        },
-        "newtonEnglish": {
-          "text": "Tis true without lying, certain & most true.",
-          "sourceId": "newton-keynes-28",
-          "locator": "f. 2r–v"
+          "locator": "f. 2r",
+          "link": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r"
         },
         "modern": {
           "text": "It is true, without falsehood, certain and most true.",
@@ -34,7 +30,7 @@
         {
           "id": "p1-tn-1",
           "kind": "Translation note",
-          "text": "1541 reads \"Verum sine mendacio\"; Newton's Latin copy reads \"Verum est sine mendacio\".",
+          "text": "both Latin witnesses open with the same three-part assurance of truth; Newton's Latin copy adds the small word \"est\" (f. 6r).",
           "sourceIds": [
             "petreius-1541",
             "newton-keynes-28"
@@ -47,31 +43,6 @@
           "sourceIds": [
             "original-2026"
           ]
-        },
-        {
-          "id": "p1-interp-alch",
-          "kind": "Interpretation",
-          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work (this is how Newton's own Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p1-interp-cosmo",
-          "kind": "Interpretation",
-          "text": "Cosmological reading: correspondence between the heavens and the earth.",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p1-interp-psych",
-          "kind": "Interpretation",
-          "text": "Psychological / contemplative reading: inner transformation (a modern reading; label as modern).",
-          "sourceIds": [
-            "original-2026"
-          ],
-          "isModernReading": true
         }
       ],
       "sourceRegion": {
@@ -92,15 +63,11 @@
           "sourceId": "petreius-1541",
           "locator": "p. 363"
         },
-        "newtonLatin": {
-          "text": "Quod est inferius est sicut id quod est superius et quod est superius est sicut id quod est inferius ad perpetranda miracula rei unius.",
+        "newtonNote": {
+          "text": "Newton's English keeps the two-way likeness of below and above and closes on a single thing. Like the 1541 page, it never says “as above, so below”.",
           "sourceId": "newton-keynes-28",
-          "locator": "f. 6r"
-        },
-        "newtonEnglish": {
-          "text": "That which is below is like that which is above & that which is above is like that which is below to do the miracles of one only thing.",
-          "sourceId": "newton-keynes-28",
-          "locator": "f. 2r–v"
+          "locator": "f. 2r",
+          "link": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r"
         },
         "modern": {
           "text": "What is below is like what is above, and what is above is like what is below, to accomplish the wonders of the one thing.",
@@ -134,7 +101,7 @@
         {
           "id": "p2-interp-alch",
           "kind": "Interpretation",
-          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work (this is how Newton's own Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).",
+          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work. Newton's own Latin Commentarium (Keynes MS 28, ff. 6v–7r) treats it this way, writing of sulphur and quicksilver and of the fixed and the volatile.",
           "sourceIds": [
             "original-2026"
           ]
@@ -146,15 +113,6 @@
           "sourceIds": [
             "original-2026"
           ]
-        },
-        {
-          "id": "p2-interp-psych",
-          "kind": "Interpretation",
-          "text": "Psychological / contemplative reading: inner transformation (a modern reading; label as modern).",
-          "sourceIds": [
-            "original-2026"
-          ],
-          "isModernReading": true
         }
       ],
       "sourceRegion": {
@@ -175,15 +133,11 @@
           "sourceId": "petreius-1541",
           "locator": "p. 363"
         },
-        "newtonLatin": {
-          "text": "Et sicut res omnes fuerunt ab uno meditatione et consilio unius: ita omnes res nascuntur ab hac una re adaptione.",
+        "newtonNote": {
+          "text": "Newton's English has the word “mediation” where both Latin texts have “meditatione” (“by meditation”). His Latin copy adds “et consilio” (“and counsel”) and ends the passage with a slightly different verb and spelling.",
           "sourceId": "newton-keynes-28",
-          "locator": "f. 6r"
-        },
-        "newtonEnglish": {
-          "text": "And as all things have been & arose from one by the mediation of one: so all things have their birth from this one thing by adaptation.",
-          "sourceId": "newton-keynes-28",
-          "locator": "f. 2r–v"
+          "locator": "f. 2r",
+          "link": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r"
         },
         "modern": {
           "text": "And as all things came from one, through the meditation of one, so all things were born from this one thing by adaptation.",
@@ -200,7 +154,7 @@
         {
           "id": "p3-tn-2",
           "kind": "Translation note",
-          "text": "both Latin witnesses read meditatione (\"by meditation\"); Newton's English says \"by the mediation of one\". Newton's Latin adds \"et consilio\" (\"and counsel\"). (Whether Newton read a source with \"mediatione\" is NOT documented here; do not claim it.)",
+          "text": "both Latin witnesses read meditatione (\"by meditation\"); Newton's English has the word mediation instead. Newton's Latin copy also adds \"et consilio\" (\"and counsel\"). Whether Newton read a source that said \"mediatione\" is not documented.",
           "sourceIds": [
             "petreius-1541",
             "newton-keynes-28"
@@ -209,7 +163,7 @@
         {
           "id": "p3-tn-3",
           "kind": "Translation note",
-          "text": "1541 \"sic omnes res natae fuerunt ... adaptatione\"; Newton's Latin \"ita omnes res nascuntur ... adaptione\".",
+          "text": "Newton's Latin copy ends the passage with a different verb form and spelling (\"nascuntur\", \"adaptione\") from the 1541 print (\"natae fuerunt\", \"adaptatione\").",
           "sourceIds": [
             "petreius-1541",
             "newton-keynes-28"
@@ -226,15 +180,7 @@
         {
           "id": "p3-interp-alch",
           "kind": "Interpretation",
-          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work (this is how Newton's own Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p3-interp-cosmo",
-          "kind": "Interpretation",
-          "text": "Cosmological reading: correspondence between the heavens and the earth.",
+          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work. Newton's own Latin Commentarium (Keynes MS 28, ff. 6v–7r) treats it this way, writing of sulphur and quicksilver and of the fixed and the volatile.",
           "sourceIds": [
             "original-2026"
           ]
@@ -242,7 +188,7 @@
         {
           "id": "p3-interp-psych",
           "kind": "Interpretation",
-          "text": "Psychological / contemplative reading: inner transformation (a modern reading; label as modern).",
+          "text": "Contemplative reading: inner transformation, offered as a modern reading.",
           "sourceIds": [
             "original-2026"
           ],
@@ -267,15 +213,11 @@
           "sourceId": "petreius-1541",
           "locator": "p. 363"
         },
-        "newtonLatin": {
-          "text": "Pater ejus est sol. Mater ejus est Luna",
+        "newtonNote": {
+          "text": "Newton's English gives the Sun as father and the Moon as mother, as the 1541 Latin does. He writes this and the next lines as one running sentence, where this shelf splits them into passages 4 and 5.",
           "sourceId": "newton-keynes-28",
-          "locator": "f. 6r"
-        },
-        "newtonEnglish": {
-          "text": "The Sun is its father, the moon its mother.",
-          "sourceId": "newton-keynes-28",
-          "locator": "f. 2r–v"
+          "locator": "f. 2r",
+          "link": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r"
         },
         "modern": {
           "text": "The Sun is its father, the Moon is its mother.",
@@ -296,31 +238,6 @@
           "sourceIds": [
             "original-2026"
           ]
-        },
-        {
-          "id": "p4-interp-alch",
-          "kind": "Interpretation",
-          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work (this is how Newton's own Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p4-interp-cosmo",
-          "kind": "Interpretation",
-          "text": "Cosmological reading: correspondence between the heavens and the earth.",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p4-interp-psych",
-          "kind": "Interpretation",
-          "text": "Psychological / contemplative reading: inner transformation (a modern reading; label as modern).",
-          "sourceIds": [
-            "original-2026"
-          ],
-          "isModernReading": true
         }
       ],
       "sourceRegion": {
@@ -341,15 +258,11 @@
           "sourceId": "petreius-1541",
           "locator": "p. 363"
         },
-        "newtonLatin": {
-          "text": "Portavit illum Ventus in ventre suo, Nutrix ejus est Terra.",
+        "newtonNote": {
+          "text": "The same pairing as on the 1541 page: the wind carries it, the earth feeds it. In Newton's English this sits in one sentence with passage 4 and runs straight on into passages 6 and 7.",
           "sourceId": "newton-keynes-28",
-          "locator": "f. 6r"
-        },
-        "newtonEnglish": {
-          "text": "The wind hath carried it in its belly, the earth is its nourse.",
-          "sourceId": "newton-keynes-28",
-          "locator": "f. 2r–v"
+          "locator": "f. 2r",
+          "link": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r"
         },
         "modern": {
           "text": "The wind carried it in its belly; the earth is its nurse.",
@@ -370,31 +283,6 @@
           "sourceIds": [
             "original-2026"
           ]
-        },
-        {
-          "id": "p5-interp-alch",
-          "kind": "Interpretation",
-          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work (this is how Newton's own Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p5-interp-cosmo",
-          "kind": "Interpretation",
-          "text": "Cosmological reading: correspondence between the heavens and the earth.",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p5-interp-psych",
-          "kind": "Interpretation",
-          "text": "Psychological / contemplative reading: inner transformation (a modern reading; label as modern).",
-          "sourceIds": [
-            "original-2026"
-          ],
-          "isModernReading": true
         }
       ],
       "sourceRegion": {
@@ -415,15 +303,11 @@
           "sourceId": "petreius-1541",
           "locator": "p. 363"
         },
-        "newtonLatin": {
-          "text": "Pater omnis perfectionis totius mundi est hic.",
+        "newtonNote": {
+          "text": "Newton's Latin copy reads “perfectionis” (“of perfection”) where the 1541 print reads “telesmi”, and his English follows with the word “perfection”. So “perfection” traces to the Latin he copied.",
           "sourceId": "newton-keynes-28",
-          "locator": "f. 6r"
-        },
-        "newtonEnglish": {
-          "text": "The father of all perfection in the whole world is here.",
-          "sourceId": "newton-keynes-28",
-          "locator": "f. 2r–v"
+          "locator": "f. 2r",
+          "link": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r"
         },
         "modern": {
           "text": "Here is the father of every telesma in the whole world.",
@@ -440,7 +324,7 @@
         {
           "id": "p6-tn-4",
           "kind": "Translation note",
-          "text": "1541 reads \"Pater omnis telesmi\"; Newton's Latin reads \"Pater omnis perfectionis\", which matches his English \"The father of all perfection\". So \"perfection\" follows the Latin he copied, not a choice he made about \"telesmi\".",
+          "text": "the 1541 print reads telesmi; Newton's Latin copy reads perfectionis (\"of perfection\"), and his English has the word \"perfection\". So \"perfection\" follows the Latin he copied, not a choice he made about \"telesmi\".",
           "sourceIds": [
             "petreius-1541",
             "newton-keynes-28"
@@ -453,31 +337,6 @@
           "sourceIds": [
             "original-2026"
           ]
-        },
-        {
-          "id": "p6-interp-alch",
-          "kind": "Interpretation",
-          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work (this is how Newton's own Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p6-interp-cosmo",
-          "kind": "Interpretation",
-          "text": "Cosmological reading: correspondence between the heavens and the earth.",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p6-interp-psych",
-          "kind": "Interpretation",
-          "text": "Psychological / contemplative reading: inner transformation (a modern reading; label as modern).",
-          "sourceIds": [
-            "original-2026"
-          ],
-          "isModernReading": true
         }
       ],
       "sourceRegion": {
@@ -498,15 +357,11 @@
           "sourceId": "petreius-1541",
           "locator": "p. 363"
         },
-        "newtonLatin": {
-          "text": "Vis ejus est integra si versa fuerit in terram.",
+        "newtonNote": {
+          "text": "Both Latin texts say “vis” (force, power). Newton's English gives two words for it, a habit that returns at passage 13.",
           "sourceId": "newton-keynes-28",
-          "locator": "f. 6r"
-        },
-        "newtonEnglish": {
-          "text": "Its force or power is entire if it be converted into earth.",
-          "sourceId": "newton-keynes-28",
-          "locator": "f. 2r–v"
+          "locator": "f. 2r",
+          "link": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r"
         },
         "modern": {
           "text": "Its power is whole if it is turned into earth.",
@@ -523,7 +378,7 @@
         {
           "id": "p7-tn-5",
           "kind": "Translation note",
-          "text": "both read \"Vis\" (force/power); Newton's English doubles it: \"Its force or power\".",
+          "text": "both Latin witnesses read \"vis\" (force, power); Newton's English gives two words for it.",
           "sourceIds": [
             "petreius-1541",
             "newton-keynes-28"
@@ -536,31 +391,6 @@
           "sourceIds": [
             "original-2026"
           ]
-        },
-        {
-          "id": "p7-interp-alch",
-          "kind": "Interpretation",
-          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work (this is how Newton's own Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p7-interp-cosmo",
-          "kind": "Interpretation",
-          "text": "Cosmological reading: correspondence between the heavens and the earth.",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p7-interp-psych",
-          "kind": "Interpretation",
-          "text": "Psychological / contemplative reading: inner transformation (a modern reading; label as modern).",
-          "sourceIds": [
-            "original-2026"
-          ],
-          "isModernReading": true
         }
       ],
       "sourceRegion": {
@@ -581,15 +411,11 @@
           "sourceId": "petreius-1541",
           "locator": "p. 363"
         },
-        "newtonLatin": {
-          "text": "Separabis terram ab igne, subtile a spisso suaviter magno cum ingenio.",
+        "newtonNote": {
+          "text": "Newton's English follows the same instruction: separate earth from fire and fine from coarse, gently and with great effort. His Latin copy puts the last phrase in a slightly different word order.",
           "sourceId": "newton-keynes-28",
-          "locator": "f. 6r"
-        },
-        "newtonEnglish": {
-          "text": "Separate thou the earth from the fire, the subtile from the gross sweetly with great indoustry.",
-          "sourceId": "newton-keynes-28",
-          "locator": "f. 2r–v"
+          "locator": "f. 2r",
+          "link": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r"
         },
         "modern": {
           "text": "You shall separate earth from fire, the subtle from the dense, gently and with great skill.",
@@ -612,25 +438,9 @@
           ]
         },
         {
-          "id": "p8-interp-alch",
-          "kind": "Interpretation",
-          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work (this is how Newton's own Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p8-interp-cosmo",
-          "kind": "Interpretation",
-          "text": "Cosmological reading: correspondence between the heavens and the earth.",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
           "id": "p8-interp-psych",
           "kind": "Interpretation",
-          "text": "Psychological / contemplative reading: inner transformation (a modern reading; label as modern).",
+          "text": "Contemplative reading: inner transformation, offered as a modern reading.",
           "sourceIds": [
             "original-2026"
           ],
@@ -655,15 +465,11 @@
           "sourceId": "petreius-1541",
           "locator": "p. 363"
         },
-        "newtonLatin": {
-          "text": "Ascendit a terra in caelum iterumque descendit in terram & recipit vim superiorum & inferiorum.",
+        "newtonNote": {
+          "text": "Newton's English describes the same climb to heaven, the return to earth and the gathering of force from above and below. Against the 1541 print, only spelling and punctuation differ in his Latin copy.",
           "sourceId": "newton-keynes-28",
-          "locator": "f. 6r"
-        },
-        "newtonEnglish": {
-          "text": "It ascends from the earth to the heaven & again it descends to the earth & receives the force of things superior & inferior.",
-          "sourceId": "newton-keynes-28",
-          "locator": "f. 2r–v"
+          "locator": "f. 2r",
+          "link": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r"
         },
         "modern": {
           "text": "It rises from earth to heaven, and again descends to earth, and receives the power of the things above and the things below.",
@@ -686,29 +492,12 @@
           ]
         },
         {
-          "id": "p9-interp-alch",
-          "kind": "Interpretation",
-          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work (this is how Newton's own Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
           "id": "p9-interp-cosmo",
           "kind": "Interpretation",
           "text": "Cosmological reading: correspondence between the heavens and the earth.",
           "sourceIds": [
             "original-2026"
           ]
-        },
-        {
-          "id": "p9-interp-psych",
-          "kind": "Interpretation",
-          "text": "Psychological / contemplative reading: inner transformation (a modern reading; label as modern).",
-          "sourceIds": [
-            "original-2026"
-          ],
-          "isModernReading": true
         }
       ],
       "sourceRegion": {
@@ -729,15 +518,11 @@
           "sourceId": "petreius-1541",
           "locator": "p. 363"
         },
-        "newtonLatin": {
-          "text": "Sic habebis gloriam totius mundi et fugiet a te omnis obscuritas.",
+        "newtonNote": {
+          "text": "Newton joins the glory and the flight of darkness into one sentence, in English and in his Latin copy. The 1541 print has two sentences linked by “Ideo” (“therefore”).",
           "sourceId": "newton-keynes-28",
-          "locator": "f. 6r"
-        },
-        "newtonEnglish": {
-          "text": "By this means you shall have the glory of the whole world & thereby all obscurity shall fly from you.",
-          "sourceId": "newton-keynes-28",
-          "locator": "f. 2r–v"
+          "locator": "f. 2r",
+          "link": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r"
         },
         "modern": {
           "text": "In this way you will have the glory of the whole world. Therefore all obscurity will flee from you.",
@@ -758,31 +543,6 @@
           "sourceIds": [
             "original-2026"
           ]
-        },
-        {
-          "id": "p10-interp-alch",
-          "kind": "Interpretation",
-          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work (this is how Newton's own Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p10-interp-cosmo",
-          "kind": "Interpretation",
-          "text": "Cosmological reading: correspondence between the heavens and the earth.",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p10-interp-psych",
-          "kind": "Interpretation",
-          "text": "Psychological / contemplative reading: inner transformation (a modern reading; label as modern).",
-          "sourceIds": [
-            "original-2026"
-          ],
-          "isModernReading": true
         }
       ],
       "sourceRegion": {
@@ -803,15 +563,11 @@
           "sourceId": "petreius-1541",
           "locator": "p. 363"
         },
-        "newtonLatin": {
-          "text": "Haec est enim totius fortitudinis fortitudo fortis. Nam vincet omnem rem subtilem omnemque solidam penetrabit.",
+        "newtonNote": {
+          "text": "Newton's English squeezes the repeated “strength of strength” into a plain claim that this force beats every other. His Latin copy keeps the repetition but uses different link words from the 1541 print.",
           "sourceId": "newton-keynes-28",
-          "locator": "f. 6r"
-        },
-        "newtonEnglish": {
-          "text": "Its force is above all force. For it vanquishes every subtile thing & penetrates every solid thing.",
-          "sourceId": "newton-keynes-28",
-          "locator": "f. 2r–v"
+          "locator": "f. 2r",
+          "link": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r"
         },
         "modern": {
           "text": "This is the strong force of all strength, for it will overcome every subtle thing and penetrate every solid thing.",
@@ -828,7 +584,7 @@
         {
           "id": "p11-tn-6",
           "kind": "Translation note",
-          "text": "1541 \"Hic est ... quia vincet\"; Newton's Latin \"Haec est enim ... Nam vincet\"; Newton's English compresses it to \"Its force is above all force.\"",
+          "text": "Newton's Latin copy opens with different words and uses \"nam\" where the 1541 print has \"quia\"; Newton's English compresses the line into a plain claim that this force is above all force.",
           "sourceIds": [
             "petreius-1541",
             "newton-keynes-28"
@@ -841,31 +597,6 @@
           "sourceIds": [
             "original-2026"
           ]
-        },
-        {
-          "id": "p11-interp-alch",
-          "kind": "Interpretation",
-          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work (this is how Newton's own Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p11-interp-cosmo",
-          "kind": "Interpretation",
-          "text": "Cosmological reading: correspondence between the heavens and the earth.",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p11-interp-psych",
-          "kind": "Interpretation",
-          "text": "Psychological / contemplative reading: inner transformation (a modern reading; label as modern).",
-          "sourceIds": [
-            "original-2026"
-          ],
-          "isModernReading": true
         }
       ],
       "sourceRegion": {
@@ -886,15 +617,11 @@
           "sourceId": "petreius-1541",
           "locator": "p. 363"
         },
-        "newtonLatin": {
-          "text": "Sic Mundus creatus est.",
+        "newtonNote": {
+          "text": "The same short line in all three: Newton's English, his Latin copy and the 1541 print agree in meaning. His Latin copy capitalises “Mundus”.",
           "sourceId": "newton-keynes-28",
-          "locator": "f. 6r"
-        },
-        "newtonEnglish": {
-          "text": "So was the world created.",
-          "sourceId": "newton-keynes-28",
-          "locator": "f. 2r–v"
+          "locator": "f. 2r",
+          "link": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r"
         },
         "modern": {
           "text": "Thus the world was created.",
@@ -915,31 +642,6 @@
           "sourceIds": [
             "original-2026"
           ]
-        },
-        {
-          "id": "p12-interp-alch",
-          "kind": "Interpretation",
-          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work (this is how Newton's own Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p12-interp-cosmo",
-          "kind": "Interpretation",
-          "text": "Cosmological reading: correspondence between the heavens and the earth.",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p12-interp-psych",
-          "kind": "Interpretation",
-          "text": "Psychological / contemplative reading: inner transformation (a modern reading; label as modern).",
-          "sourceIds": [
-            "original-2026"
-          ],
-          "isModernReading": true
         }
       ],
       "sourceRegion": {
@@ -960,15 +662,11 @@
           "sourceId": "petreius-1541",
           "locator": "p. 363"
         },
-        "newtonLatin": {
-          "text": "Hinc erunt adaptiones mirabiles quarum modus est hic.",
+        "newtonNote": {
+          "text": "Newton's English adds a phrase of his own after the word for the method, “(or process)”, which the manuscript shows written in above the line. Compare passage 7, where he also gives two words for one.",
           "sourceId": "newton-keynes-28",
-          "locator": "f. 6r"
-        },
-        "newtonEnglish": {
-          "text": "From this are & do come admirable adaptations whereof the means (or process) is here in this.",
-          "sourceId": "newton-keynes-28",
-          "locator": "f. 2r–v"
+          "locator": "f. 2r",
+          "link": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r"
         },
         "modern": {
           "text": "From this come wonderful adaptations, whose method is here.",
@@ -985,7 +683,7 @@
         {
           "id": "p13-tn-7",
           "kind": "Translation note",
-          "text": "Newton's English adds his own parenthesis \"(or process)\" (compare passage 7, \"force or power\"). The diplomatic transcription marks it as an insertion (‸).",
+          "text": "Newton's English adds his own parenthesis \"(or process)\" after the word for the method; the manuscript shows it written in above the line. Compare passage 7, where he also gives two words for one.",
           "sourceIds": [
             "newton-keynes-28"
           ]
@@ -1001,27 +699,10 @@
         {
           "id": "p13-interp-alch",
           "kind": "Interpretation",
-          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work (this is how Newton's own Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).",
+          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work. Newton's own Latin Commentarium (Keynes MS 28, ff. 6v–7r) treats it this way, writing of sulphur and quicksilver and of the fixed and the volatile.",
           "sourceIds": [
             "original-2026"
           ]
-        },
-        {
-          "id": "p13-interp-cosmo",
-          "kind": "Interpretation",
-          "text": "Cosmological reading: correspondence between the heavens and the earth.",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p13-interp-psych",
-          "kind": "Interpretation",
-          "text": "Psychological / contemplative reading: inner transformation (a modern reading; label as modern).",
-          "sourceIds": [
-            "original-2026"
-          ],
-          "isModernReading": true
         }
       ],
       "sourceRegion": {
@@ -1042,15 +723,11 @@
           "sourceId": "petreius-1541",
           "locator": "p. 363"
         },
-        "newtonLatin": {
-          "text": "Itaque vocatus sum Hermes Trismegistus habens tres partes philosophiae totius mundi.",
+        "newtonNote": {
+          "text": "Newton's English has the speaker name himself Hermes Trismegist, with the same three parts of the whole world's philosophy as the 1541 Latin. In the manuscript this line opens his second leaf (f. 2v).",
           "sourceId": "newton-keynes-28",
-          "locator": "f. 6r"
-        },
-        "newtonEnglish": {
-          "text": "Hence I am called Hermes Trismegist, having the three parts of the philosophy of the whole world.",
-          "sourceId": "newton-keynes-28",
-          "locator": "f. 2r–v"
+          "locator": "f. 2v",
+          "link": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2v"
         },
         "modern": {
           "text": "Therefore I am called Hermes Trismegistus, holding the three parts of the wisdom of the whole world.",
@@ -1071,31 +748,6 @@
           "sourceIds": [
             "original-2026"
           ]
-        },
-        {
-          "id": "p14-interp-alch",
-          "kind": "Interpretation",
-          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work (this is how Newton's own Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p14-interp-cosmo",
-          "kind": "Interpretation",
-          "text": "Cosmological reading: correspondence between the heavens and the earth.",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p14-interp-psych",
-          "kind": "Interpretation",
-          "text": "Psychological / contemplative reading: inner transformation (a modern reading; label as modern).",
-          "sourceIds": [
-            "original-2026"
-          ],
-          "isModernReading": true
         }
       ],
       "sourceRegion": {
@@ -1116,15 +768,11 @@
           "sourceId": "petreius-1541",
           "locator": "p. 363"
         },
-        "newtonLatin": {
-          "text": "Completum est quod dixi de opere solari.",
+        "newtonNote": {
+          "text": "Newton's English ends here, on f. 2v. His Latin copy has “de opere solari” (“the solar work”) where the 1541 print has “de operatione Solis” (“the operation of the Sun”).",
           "sourceId": "newton-keynes-28",
-          "locator": "f. 6r"
-        },
-        "newtonEnglish": {
-          "text": "That which I have said of the operation of the Sun is accomplished & ended.",
-          "sourceId": "newton-keynes-28",
-          "locator": "f. 2r–v"
+          "locator": "f. 2v",
+          "link": "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2v"
         },
         "modern": {
           "text": "What I have said of the operation of the Sun is complete.",
@@ -1141,7 +789,7 @@
         {
           "id": "p15-tn-8",
           "kind": "Translation note",
-          "text": "1541 \"de operatione Solis\" (\"the operation of the Sun\"); Newton's Latin \"de opere solari\" (\"the solar work\").",
+          "text": "1541 \"de operatione Solis\" (\"the operation of the Sun\"); Newton's Latin copy \"de opere solari\" (\"the solar work\").",
           "sourceIds": [
             "petreius-1541",
             "newton-keynes-28"
@@ -1154,31 +802,6 @@
           "sourceIds": [
             "original-2026"
           ]
-        },
-        {
-          "id": "p15-interp-alch",
-          "kind": "Interpretation",
-          "text": "Alchemical reading: the \"one thing\" as the substance of the alchemical work (this is how Newton's own Commentarium treats it: he writes of sulphur and quicksilver, fixed and volatile; documented in Keynes 28 f.6r–7r).",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p15-interp-cosmo",
-          "kind": "Interpretation",
-          "text": "Cosmological reading: correspondence between the heavens and the earth.",
-          "sourceIds": [
-            "original-2026"
-          ]
-        },
-        {
-          "id": "p15-interp-psych",
-          "kind": "Interpretation",
-          "text": "Psychological / contemplative reading: inner transformation (a modern reading; label as modern).",
-          "sourceIds": [
-            "original-2026"
-          ],
-          "isModernReading": true
         }
       ],
       "sourceRegion": {
@@ -1201,7 +824,7 @@
       "credit": "Wikimedia Commons, marked Public domain, source e-rara (the Commons page does not name the holding library)",
       "rightsStatus": "Public domain",
       "role": "source-page",
-      "extraCaption": "The foot of the page carries the signature \"Z\" and the catchword \"Hortula=\". This build does not use the following text."
+      "extraCaption": "The foot of the page carries the signature \"Z\" and the catchword \"Hortula=\", the first word of the text that follows. This shelf stops at the end of the tablet."
     },
     {
       "id": "khunrath-engraving-1609",

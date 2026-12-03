@@ -47,16 +47,16 @@ const choose = (block, value) => {
   fire(radio(block, value), "change");
 };
 
-test("Req 5.1: Chicago is the default and the four entries come from buildCitation", () => {
+test("Req 5.1: Chicago is the default and the three entries come from buildCitation", () => {
   const { block } = setup();
   block.show(3);
   assert.equal(radio(block, "chicago").hasAttribute("checked"), true);
   assert.equal(radio(block, "mla").hasAttribute("checked"), false);
   assert.deepEqual(entries(block), expected(3, "chicago").lines.map((l) => l.text));
-  assert.equal(entries(block).length, 4);
+  assert.equal(entries(block).length, 3);
 });
 
-test("Req 5.2: choosing MLA changes all four entries and keeps the passage; Chicago brings them back", () => {
+test("Req 5.2: choosing MLA changes all three entries and keeps the passage; Chicago brings them back", () => {
   const { block } = setup();
   block.show(9);
   const chicago = entries(block);
@@ -64,7 +64,7 @@ test("Req 5.2: choosing MLA changes all four entries and keeps the passage; Chic
   const mla = entries(block);
   assert.deepEqual(mla, expected(9, "mla").lines.map((l) => l.text));
   mla.forEach((text, i) => assert.notEqual(text, chicago[i]));
-  assert.ok(mla[3].endsWith("#passage-9"));
+  assert.ok(mla[2].endsWith("#passage-9"));
   choose(block, "chicago");
   assert.deepEqual(entries(block), chicago);
 });
@@ -99,7 +99,7 @@ test("every control has a visible label and an accessible name", () => {
   walk(block.element, (n) => assert.equal(n.getAttribute("tabindex"), null));
 });
 
-test("Req 6.3: Copy citation writes the four entries as plain text and announces 'Citation copied'", async () => {
+test("Req 6.3: Copy citation writes the three entries as plain text and announces 'Citation copied'", async () => {
   const { block, written, said } = setup();
   block.show(5);
   fire(find(block.element, "button"), "click");
@@ -111,7 +111,7 @@ test("Req 6.3: Copy citation writes the four entries as plain text and announces
   fire(find(block.element, "button"), "click");
   await tick();
   assert.equal(written[1], expected(5, "mla").text);
-  assert.equal(written[1].split("\n\n").length, 4);
+  assert.equal(written[1].split("\n\n").length, 3);
 });
 
 test("Req 6.4: a rejecting or missing clipboard shows the labelled textarea, selected and focused, and says so", async () => {
@@ -197,16 +197,16 @@ test("Req 6.1: the block appears after the layer list in both reading modes, wit
     seen.push(entries(block));
   }
   assert.deepEqual(seen[0], seen[1]);
-  assert.equal(seen[0].length, 4);
+  assert.equal(seen[0].length, 3);
 });
 
 test("the provenance panel follows the passage it is asked to show", () => {
   const { block } = setup();
   const { panel } = inPanel({ citationBlock: block });
   panel.show(12);
-  assert.ok(entries(block)[3].endsWith("#passage-12"));
+  assert.ok(entries(block)[2].endsWith("#passage-12"));
   panel.show(2);
-  assert.ok(entries(block)[3].endsWith("#passage-2"));
+  assert.ok(entries(block)[2].endsWith("#passage-2"));
 });
 
 test("a bad passage number shows the ghost message and no block", () => {

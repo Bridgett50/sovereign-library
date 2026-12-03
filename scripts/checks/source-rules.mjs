@@ -5,8 +5,7 @@ import { TABLET_FILE, LAYER_KEYS } from "./tablet-schema.mjs";
 
 export const LAYER_SOURCE = {
   latin1541: "petreius-1541",
-  newtonLatin: "newton-keynes-28",
-  newtonEnglish: "newton-keynes-28",
+  newtonNote: "newton-keynes-28",
   modern: "original-2026",
 };
 const KHUNRATH = "khunrath-1609";

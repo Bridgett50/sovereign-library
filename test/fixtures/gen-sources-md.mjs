@@ -10,12 +10,11 @@ export function genText(rng) {
 
 export const LAYER_LINE_PREFIX = {
   latin1541: () => "- Latin (petreius-1541): ",
-  newtonLatin: (loc) => `- Latin (newton-keynes-28, ${loc}): `,
-  newtonEnglish: (loc) => `- English (newton-keynes-28, ${loc}, normalized): `,
+  newtonNote: (loc) => `- Newton's manuscript (newton-keynes-28, ${loc}): `,
   modern: () => "- Modern rendering (original-2026): ",
 };
 
-export const LAYER_ORDER = ["latin1541", "newtonLatin", "newtonEnglish", "modern"];
+export const LAYER_ORDER = ["latin1541", "newtonNote", "modern"];
 
 // Returns { md, passages } where passages[i] holds the generated texts and locators.
 export function genSourcesMd(rng, count = rng.int(1, 20)) {
@@ -26,8 +25,7 @@ export function genSourcesMd(rng, count = rng.int(1, 20)) {
       texts: Object.fromEntries(LAYER_ORDER.map((k) => [k, genText(rng)])),
       locators: {
         latin1541: "p. 363",
-        newtonLatin: `f. ${rng.int(1, 9)}r`,
-        newtonEnglish: `f. ${rng.int(1, 9)}r–v`,
+        newtonNote: `f. ${rng.int(1, 9)}r`,
         modern: "this project, 2026",
       },
     });
@@ -36,6 +34,7 @@ export function genSourcesMd(rng, count = rng.int(1, 20)) {
     "# Research sources (generated)",
     "",
     "## Witnesses",
+    "Newton page: https://newton.dlib.indiana.edu/text/ALCH00017/normalized",
     "- **petreius-1541** — *Tabula*, in *De Alchemia* (Nuremberg: Johannes Petreius, 1541), p. 363. Page image: x.",
     "- **newton-keynes-28** — Isaac Newton, Keynes MS 28.",
     "",

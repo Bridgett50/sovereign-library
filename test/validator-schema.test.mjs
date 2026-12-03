@@ -10,7 +10,7 @@ const run = (files) => runAllChecks(memorySource(files));
 // Independent reference predicate for the fault families of Property 6.
 function oracleValid(t, allowIds) {
   const str = (v) => typeof v === "string" && v.trim() !== "";
-  const MAP = { latin1541: "petreius-1541", newtonLatin: "newton-keynes-28", newtonEnglish: "newton-keynes-28", modern: "original-2026" };
+  const MAP = { latin1541: "petreius-1541", newtonNote: "newton-keynes-28", modern: "original-2026" };
   const nums = t.passages.map((p) => p.number);
   if (new Set(nums).size !== nums.length) return false;
   for (const p of t.passages) {

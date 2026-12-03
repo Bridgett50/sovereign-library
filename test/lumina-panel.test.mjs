@@ -38,7 +38,7 @@ test("render model: polite live region, a visible text label on every content it
     explain(tablet, allowList, 3),
     explore(tablet, allowList, 3),
     factVsSpeculation(tablet, allowList, 3),
-    compareLayers(tablet, allowList, 3, "latin1541", "newtonEnglish"),
+    compareLayers(tablet, allowList, 3, "latin1541", "newtonNote"),
   ];
   for (const r of responses) {
     const m = toRenderModel(r);
@@ -75,7 +75,7 @@ test("composeResponse maps projector state and action to the right engine call",
   assert.equal(composeResponse({ tabletData: tablet, allowList, state: s, action: "factVsSpeculation", mode: "deep" }).mode, "deep");
   assert.equal(composeResponse({ tabletData: tablet, allowList, state: s, action: "compare", mode: "everyday" }).type, "emptyCompareError");
   assert.equal(composeResponse({ tabletData: tablet, allowList, state: { selectedPassage: null, compare: null }, action: "explain", mode: "everyday" }), null);
-  const layers = { mode: "layers", targets: [{ passage: 3, layer: "latin1541" }, { passage: 3, layer: "newtonEnglish" }] };
+  const layers = { mode: "layers", targets: [{ passage: 3, layer: "latin1541" }, { passage: 3, layer: "newtonNote" }] };
   const c = composeResponse({ tabletData: tablet, allowList, state: { selectedPassage: 3, compare: layers }, action: "compare", mode: "deep" });
   assert.equal(c.type, "compare");
   assert.match(c.heading, /Passage 3/);
@@ -126,28 +126,28 @@ test("selecting passage 3 makes LUMINA explain and feature the Documented truth 
   const t = card[0].textContent;
   assert.ok(t.includes("Documented") && t.includes(TRUTH_NOTE_TAG));
   assert.ok(t.includes("Also a translation note"));
-  assert.ok(t.includes("“meditatione”") && t.includes("“by the mediation of one”"));
-  assert.ok(t.includes("Source: petreius-1541, newton-keynes-28"));
+  assert.ok(t.includes("“meditatione”") && t.includes("“mediation”"));
+  assert.ok(t.includes("Source: De Alchemia (Petreius, 1541), Keynes MS 28 (Newton)") && !t.includes("petreius-1541"));
   assert.ok(find(card[0], "span.label").textContent === "Documented");
   assert.ok(text().includes("Modern rendering (original to this project)"));
   assert.equal(find(panel.element, ".lumina-actions").hasAttribute("hidden"), false);
   assert.equal(panel.getAction(), "explain");
-  // everyday: no Latin witness lines
+  // everyday: the 1541 Latin line is deep-study only, so only the one-word Newton evidence shows
   assert.equal(findAll(card[0], "q.ev-quote").length, 1);
 });
 
-test("passage 2 truth note, and deep study adds the Latin witnesses with locators and citations", () => {
+test("passage 2 truth note, and deep study adds the 1541 Latin with its locator and citations", () => {
   const { projector, panel, modeStore, text } = setup();
   projector.select(2);
   const card = find(panel.element, "section.truth-note");
   assert.ok(card.textContent.includes("“As above, so below” is not in the text."));
   assert.ok(card.textContent.includes("what is below is like what is above"));
-  assert.equal(findAll(card, "q.ev-quote").length, 1);
+  assert.equal(findAll(card, "q.ev-quote").length, 0);
   modeStore.setMode("deep");
   panel.refresh();
   const deepCard = find(panel.element, "section.truth-note");
-  assert.equal(findAll(deepCard, "q.ev-quote").length, 3);
-  assert.ok(deepCard.textContent.includes("p. 363 · petreius-1541"));
+  assert.equal(findAll(deepCard, "q.ev-quote").length, 1);
+  assert.ok(deepCard.textContent.includes("p. 363 · De Alchemia (Petreius, 1541)"));
   assert.ok(findAll(deepCard, "p.item-citation").length === 2);
   assert.ok(text().includes("Citation:"));
   assert.ok(findAll(panel.element, "span.item-text").some((n) => n.getAttribute("lang") === "la"));
@@ -166,7 +166,7 @@ test("Explore, Fact vs speculation and Compare are optional steps from the same 
   assert.equal(button("Explore meanings").getAttribute("aria-pressed"), "true");
   assert.equal(button("Explain").getAttribute("aria-pressed"), "false");
   const items = findAll(panel.element, "li.lumina-item");
-  assert.ok(items.length >= 4);
+  assert.ok(items.length >= 3);
   assert.ok(items.every((li) => find(li, "span.label").textContent === "Interpretation"));
   assert.ok(text().includes("modern reading"));
   assert.equal(findAll(panel.element, "section.truth-note").length, 0, "Explore is interpretation-only");
@@ -183,9 +183,9 @@ test("Explore, Fact vs speculation and Compare are optional steps from the same 
   assert.ok(text().includes(GHOST_ERRORS.emptyCompareError));
   assert.equal(calls.compare, 1);
 
-  projector.compare({ mode: "layers", passage: 3, layerA: "latin1541", layerB: "newtonEnglish" });
+  projector.compare({ mode: "layers", passage: 3, layerA: "latin1541", layerB: "newtonNote" });
   assert.equal(panel.getAction(), "compare");
-  assert.ok(text().includes("Passage 3: Latin, as printed in 1541 and Newton's English"));
+  assert.ok(text().includes("Passage 3: Latin, as printed in 1541 and Newton's manuscript, in our words"));
   assert.equal(findAll(panel.element, "section.truth-note").length, 1);
 
   projector.select(4);

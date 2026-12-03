@@ -7,6 +7,7 @@ import { checkTabletSchema, TABLET_FILE } from "./tablet-schema.mjs";
 import { checkTabletKeys } from "./tablet-keys.mjs";
 import { checkSourceRules } from "./source-rules.mjs";
 import { checkAssets } from "./assets.mjs";
+import { checkIndianaText } from "./indiana-text.mjs";
 
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 
@@ -50,6 +51,7 @@ const CHECKS = [
   ["tablet-keys", TABLET_FILE, checkTabletKeys],
   ["source-rules", TABLET_FILE, checkSourceRules],
   ["assets", "assets", checkAssets],
+  ["indiana-text", "data/tablet.json", checkIndianaText],
 ];
 
 export function runAllChecks(fileSource) {

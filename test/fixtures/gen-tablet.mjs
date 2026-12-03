@@ -31,6 +31,7 @@ export function genTablet(rng, { minPassages = 2, maxImages = 4 } = {}) {
     const layers = {};
     for (const key of LAYERS) {
       layers[key] = { text: randText(rng), sourceId: LAYER_SOURCE[key], locator: randText(rng, 2, 10) };
+      if (key === "newtonNote") layers[key].link = "https://newton.dlib.indiana.edu/text/ALCH00017/normalized#f2r";
     }
     const notes = [];
     for (let i = 0, n = rng.int(1, 4); i < n; i++) {

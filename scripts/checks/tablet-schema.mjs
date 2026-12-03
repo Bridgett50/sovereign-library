@@ -5,10 +5,20 @@
 import { makeViolation } from "./violation.mjs";
 
 export const TABLET_FILE = "data/tablet.json";
-export const LAYER_KEYS = ["latin1541", "newtonLatin", "newtonEnglish", "modern"];
+export const LAYER_KEYS = ["latin1541", "newtonNote", "modern"];
 export const NOTE_KINDS = ["Documented", "Translation note", "Interpretation"];
 export const IMAGE_ROLES = ["source-page", "context", "decorative-art"];
 export const MODERN_SOURCE = "original-2026";
+export const NEWTON_HOST = "newton.dlib.indiana.edu";
+export const NEWTON_PATH = "/text/ALCH00017/";
+function isNewtonFolioLink(link) {
+  try {
+    const u = new URL(link);
+    return u.protocol === "https:" && u.hostname === NEWTON_HOST && u.pathname.startsWith(NEWTON_PATH) && /^#f\d+[rv]$/.test(u.hash);
+  } catch {
+    return false;
+  }
+}
 
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const missing = (v) => v === undefined || v === null || (typeof v === "string" && v.trim() === "");
@@ -85,6 +95,14 @@ export function checkTabletSchema(fileSource, context) {
           str(layer, "locator", lw);
           const sid = str(layer, "sourceId", lw, "sourceId-missing");
           if (sid !== undefined) sourceRef(sid, lw);
+          if (key === "newtonNote") {
+            const link = str(layer, "link", lw);
+            if (link !== undefined && !isNewtonFolioLink(link)) {
+              add("newton-link", `${lw}.link`, `the link must point at a folio on ${NEWTON_HOST}${NEWTON_PATH}`);
+            }
+          } else if (layer.link !== undefined) {
+            add("field-type", `${lw}.link`, `only the newtonNote layer carries a link`);
+          }
         }
       }
 

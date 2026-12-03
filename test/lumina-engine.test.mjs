@@ -291,7 +291,7 @@ test("Feature: lumina-guide, Property 9: content Responses have one fixed, deter
 
 // ---------- Property 10: modes ----------
 
-test("Feature: lumina-guide, Property 10: any mode other than deep behaves as everyday; deep adds the Latin witnesses and citations", () => {
+test("Feature: lumina-guide, Property 10: any mode other than deep behaves as everyday; deep adds the 1541 Latin and citations", () => {
   repeat(100, (rng) => {
     const { tablet, allowList, p } = fixture(rng);
     const garbage = rng.pick([undefined, null, 7, "", "Deep", "deepStudy", {}, "everyday", "x" + rng.int(1, 99)]);
@@ -300,11 +300,11 @@ test("Feature: lumina-guide, Property 10: any mode other than deep behaves as ev
       const a = call(tablet, allowList, p.number, { mode: garbage });
       const b = call(tablet, allowList, p.number, { mode: "everyday" });
       assert.deepEqual({ ...a, mode: 0 }, { ...b, mode: 0 });
-      assert.ok(a.statements.every((s) => s.layerKey !== "latin1541" && s.layerKey !== "newtonLatin" && !s.citations));
+      assert.ok(a.statements.every((s) => s.layerKey !== "latin1541" && !s.citations));
     }
     const deep = explain(tablet, allowList, p.number, { mode: "deep" });
     const keys = deep.statements.map((s) => s.layerKey);
-    assert.ok(keys.includes("latin1541") && keys.includes("newtonLatin"));
+    assert.ok(keys.includes("latin1541") && keys.includes("newtonNote"));
     assert.equal(deep.statements.find((s) => s.layerKey === "latin1541").text, p.layers.latin1541.text);
     assert.ok(deep.statements.every((s) => Array.isArray(s.citations) && s.citations.length === s.sourceIds.length));
     assert.equal(explain(tablet, allowList, p.number).mode, "everyday");
