@@ -7,7 +7,7 @@ manuscript room: the **Emerald Tablet** (*Tabula Smaragdina*) as 15 passages on 
 **projector** you drive with Reveal, Examine and Compare, and **LUMINA**, a scripted guide (not an AI) who labels each
 statement as documented fact, a translation note or an interpretation.
 
-**Live app:** https://sovereign-library.onrender.com  ·  **Repo:** https://github.com/Bridgett50/sovereign-library  ·  **Demo video:** [docs/demo/sovereign-library-demo.mp4](docs/demo/sovereign-library-demo.mp4) (2:48, captioned, no audio; YouTube link added at submission). It was recorded before the final look and rights changes, so some of its frames show the earlier interface.  ·  **License:** MIT
+**Live app:** https://sovereign-library.onrender.com  ·  **Repo:** https://github.com/Bridgett50/sovereign-library  ·  **Demo video:** [docs/demo/sovereign-library-demo.mp4](docs/demo/sovereign-library-demo.mp4) (2:15, recorded from the live site on Dec 2, 2026, with a synthetic text-to-speech voice and captions; YouTube link added at submission)  ·  **License:** MIT
 
 **Who it's for:** curious everyday readers who have met the Emerald Tablet only as a quote ("as above, so below") and want to see what the old texts actually say, plus students and researchers who need the witnesses side by side with sources. **The problem:** ancient texts circulate online as unsourced fragments, with legend and fact blurred together.
 
