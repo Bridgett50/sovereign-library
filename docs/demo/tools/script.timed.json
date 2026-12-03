@@ -1,0 +1,274 @@
+[
+ {
+  "id": "s1",
+  "kind": "app",
+  "text": "This is the Sovereign Library: a sunlit manuscript room, with one old text laid out on the table. It's the Emerald Tablet, fifteen short passages on a papyrus sheet.",
+  "dur": 10.52,
+  "sentences": [
+   [
+    0.0,
+    1.9,
+    "This is the Sovereign Library:"
+   ],
+   [
+    2.18,
+    6.13,
+    "a sunlit manuscript room, with one old text laid out on the table."
+   ],
+   [
+    6.41,
+    10.52,
+    "It's the Emerald Tablet, fifteen short passages on a papyrus sheet."
+   ]
+  ]
+ },
+ {
+  "id": "s2",
+  "kind": "app",
+  "text": "Getting started is one simple path. Choose a passage. Let LUMINA explain it. Then examine the real 1541 page it came from.",
+  "dur": 9.35,
+  "sentences": [
+   [
+    0.0,
+    2.22,
+    "Getting started is one simple path."
+   ],
+   [
+    2.5,
+    3.63,
+    "Choose a passage."
+   ],
+   [
+    3.91,
+    5.47,
+    "Let LUMINA explain it."
+   ],
+   [
+    5.75,
+    9.35,
+    "Then examine the real 1541 page it came from."
+   ]
+  ]
+ },
+ {
+  "id": "s3",
+  "kind": "app",
+  "text": "Every passage has three layers. The Latin, as printed in Nuremberg in 1541. A short summary, in our own words, of what Newton's manuscript shows, with a link to Indiana University's page, where you can read his wording. And a modern rendering we wrote. The brass lamp is just decoration. The working controls are Reveal, Examine and Compare.",
+  "dur": 22.39,
+  "sentences": [
+   [
+    0.0,
+    1.81,
+    "Every passage has three layers."
+   ],
+   [
+    2.09,
+    5.53,
+    "The Latin, as printed in Nuremberg in 1541."
+   ],
+   [
+    5.81,
+    14.53,
+    "A short summary, in our own words, of what Newton's manuscript shows, with a link to Indiana University's page, where you can read his wording."
+   ],
+   [
+    14.81,
+    16.54,
+    "And a modern rendering we wrote."
+   ],
+   [
+    16.82,
+    18.89,
+    "The brass lamp is just decoration."
+   ],
+   [
+    19.17,
+    22.39,
+    "The working controls are Reveal, Examine and Compare."
+   ]
+  ]
+ },
+ {
+  "id": "s4",
+  "kind": "app",
+  "text": "Here's the part that surprised us. Both Latin texts say meditatione, by meditation. Newton's English has mediation, one letter off. And the famous line, as above, so below? It's in neither. The text says that what's below is like what's above.",
+  "dur": 16.16,
+  "sentences": [
+   [
+    0.0,
+    1.83,
+    "Here's the part that surprised us."
+   ],
+   [
+    2.11,
+    5.98,
+    "Both Latin texts say meditatione, by meditation."
+   ],
+   [
+    6.26,
+    9.14,
+    "Newton's English has mediation, one letter off."
+   ],
+   [
+    9.42,
+    11.91,
+    "And the famous line, as above, so below?"
+   ],
+   [
+    12.19,
+    13.22,
+    "It's in neither."
+   ],
+   [
+    13.5,
+    16.16,
+    "The text says that what's below is like what's above."
+   ]
+  ]
+ },
+ {
+  "id": "s5",
+  "kind": "app",
+  "text": "LUMINA is a scripted guide, not an AI. She labels every line as documented, a translation note, or an interpretation.",
+  "dur": 8.34,
+  "sentences": [
+   [
+    0.0,
+    2.84,
+    "LUMINA is a scripted guide, not an AI."
+   ],
+   [
+    3.12,
+    8.34,
+    "She labels every line as documented, a translation note, or an interpretation."
+   ]
+  ]
+ },
+ {
+  "id": "s6",
+  "kind": "phone",
+  "text": "It fits on a phone, too. And every passage has a link you can share, with one tap.",
+  "dur": 4.97,
+  "sentences": [
+   [
+    0.0,
+    1.47,
+    "It fits on a phone, too."
+   ],
+   [
+    1.75,
+    4.97,
+    "And every passage has a link you can share, with one tap."
+   ]
+  ]
+ },
+ {
+  "id": "s7",
+  "kind": "card",
+  "card": "spec",
+  "text": "Kiro wrote the first version of this from specs. Five of them, each with requirements, a design, and a task list.",
+  "dur": 6.77,
+  "sentences": [
+   [
+    0.0,
+    2.5,
+    "Kiro wrote the first version of this from specs."
+   ],
+   [
+    2.78,
+    6.77,
+    "Five of them, each with requirements, a design, and a task list."
+   ]
+  ]
+ },
+ {
+  "id": "s8",
+  "kind": "card",
+  "card": "hook",
+  "text": "Steering files hold the rules, and a hook checks every write. Try to sneak in a source that isn't on the allow-list, and the ghost says no.",
+  "dur": 7.98,
+  "sentences": [
+   [
+    0.0,
+    3.5,
+    "Steering files hold the rules, and a hook checks every write."
+   ],
+   [
+    3.78,
+    7.98,
+    "Try to sneak in a source that isn't on the allow-list, and the ghost says no."
+   ]
+  ]
+ },
+ {
+  "id": "s9",
+  "kind": "card",
+  "card": "agents",
+  "text": "A research agent with a fetch server checked our wording against the sources online, and a second agent reviewed the whole build.",
+  "dur": 6.93,
+  "sentences": [
+   [
+    0.0,
+    6.93,
+    "A research agent with a fetch server checked our wording against the sources online, and a second agent reviewed the whole build."
+   ]
+  ]
+ },
+ {
+  "id": "s10",
+  "kind": "card",
+  "card": "honest",
+  "text": "To be straight about it: Kiro wrote the specs, the first code, and the tests, about three hundred eighty credits in all. The final look, the papyrus, the layout and the rights fixes were hand work, with no Kiro session behind them.",
+  "dur": 13.98,
+  "sentences": [
+   [
+    0.0,
+    1.3,
+    "To be straight about it:"
+   ],
+   [
+    1.58,
+    6.87,
+    "Kiro wrote the specs, the first code, and the tests, about three hundred eighty credits in all."
+   ],
+   [
+    7.15,
+    13.98,
+    "The final look, the papyrus, the layout and the rights fixes were hand work, with no Kiro session behind them."
+   ]
+  ]
+ },
+ {
+  "id": "s11",
+  "kind": "card",
+  "card": "tests",
+  "text": "The suite has three hundred ninety-three tests, and they all pass, with zero dependencies.",
+  "dur": 5.27,
+  "sentences": [
+   [
+    0.0,
+    5.27,
+    "The suite has three hundred ninety-three tests, and they all pass, with zero dependencies."
+   ]
+  ]
+ },
+ {
+  "id": "s12",
+  "kind": "card",
+  "card": "end",
+  "text": "It's open source under the MIT license, built on public-domain sources, and the README has a short lesson plan for teachers. Come take a look.",
+  "dur": 9.56,
+  "sentences": [
+   [
+    0.0,
+    8.21,
+    "It's open source under the MIT license, built on public-domain sources, and the README has a short lesson plan for teachers."
+   ],
+   [
+    8.49,
+    9.56,
+    "Come take a look."
+   ]
+  ]
+ }
+]

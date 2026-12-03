@@ -1,49 +1,90 @@
-import html, subprocess, textwrap
-def card(name, kicker, title, header, body, hi=None, wrap=108):
-    lines=[]
+# Cards for the demo video, rendered from REAL repo files. Warm palette (umber, cream, gold, rubric).
+# usage: python3 mkcards.py <repo-root> <outdir>      (needs google-chrome)
+import html, subprocess, sys, textwrap, json, re
+from pathlib import Path
+repo = Path(sys.argv[1]); out = Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
+CSS = """
+html{background:#f1e6cc}
+body{margin:0;width:1920px;height:1080px;font-family:'Noto Serif','DejaVu Serif',serif;color:#3a2410;
+ background:radial-gradient(circle at 30% 20%,#f8efd9,#eadcb9 60%,#dcc99c)}
+.k{position:absolute;left:90px;top:54px;color:#8c2f17;font-size:30px;letter-spacing:.06em}
+.t{position:absolute;left:90px;top:98px;color:#3a2410;font-size:54px;font-weight:700}
+.panel{position:absolute;top:205px;bottom:70px;border:2px solid #8a6a2e;border-radius:22px;background:#2b1d0e;overflow:hidden}
+.h{background:#4a3318;padding:14px 26px;font:700 25px 'DejaVu Sans Mono',monospace;color:#f3dfae}
+.b{padding:16px 6px;font:26px/1.42 'DejaVu Sans Mono',monospace;color:#f3e7c9}
+.l{padding:1px 24px;white-space:pre}.hi{background:#6b4a1e;color:#fff3cf}
+.note{position:absolute;left:90px;right:90px;bottom:22px;font-size:25px;color:#5a3d1c}
+"""
+def wrap(body, width):
+    lines = []
     for l in body.split("\n"):
-        lines += textwrap.wrap(l, wrap, subsequent_indent="   ") or [""]
-    rows="".join(f'<div class="l{" hi" if hi and i in hi else ""}">{html.escape(l) or "&nbsp;"}</div>' for i,l in enumerate(lines))
-    open(f"/tmp/{name}.html","w").write(f'''<html style="background:#050f0c"><body style="margin:0;background:#050f0c;width:1920px;height:1080px;font-family:DejaVu Serif,serif;color:#e8dfc8">
-<div style="position:absolute;left:90px;top:56px;color:#7fe0b0;font-size:30px">{html.escape(kicker)}</div>
-<div style="position:absolute;left:90px;top:100px;color:#f0c870;font-size:50px;font-weight:700">{html.escape(title)}</div>
-<div style="position:absolute;left:80px;right:80px;top:205px;bottom:80px;border:2px solid #2f6a55;border-radius:22px;background:#0d1714;overflow:hidden">
-<div style="background:#13271f;padding:16px 28px;font:700 27px DejaVu Sans Mono,monospace;color:#cfeee0">{html.escape(header)}</div>
-<div style="padding:18px 8px;font:25px/1.45 DejaVu Sans Mono,monospace">{rows}</div></div>
-<style>.l{{padding:1px 24px;white-space:pre}}.hi{{background:#1f4d3c}}</style></body></html>''')
-    subprocess.run(["google-chrome","--headless=new","--no-sandbox","--disable-gpu","--hide-scrollbars","--window-size=1920,1080",f"--screenshot=cards/{name}.png",f"file:///tmp/{name}.html"],stderr=subprocess.DEVNULL)
+        lines += textwrap.wrap(l, width, subsequent_indent="   ", break_long_words=False, replace_whitespace=False) or [""]
+    return lines
+def pane(x, w, header, body, hi=(), width=None, top=205):
+    width = int((w - 70) / 15.8)
+    rows = "".join(f'<div class="l{" hi" if i in hi else ""}">{html.escape(l) or "&nbsp;"}</div>' for i, l in enumerate(wrap(body, width)))
+    return f'<div class="panel" style="left:{x}px;width:{w}px;top:{top}px"><div class="h">{html.escape(header)}</div><div class="b">{rows}</div></div>'
+def shot(name, inner, extra=""):
+    p = Path(f"/tmp/vid-{name}.html")
+    p.write_text(f"<html><head><meta charset='utf-8'><style>{CSS}{extra}</style></head><body>{inner}</body></html>")
+    subprocess.run(["google-chrome","--headless=new","--no-sandbox","--disable-gpu","--hide-scrollbars","--window-size=1920,1080",f"--screenshot={out}/{name}.png",f"file://{p}"],stderr=subprocess.DEVNULL, check=True)
+def read(rel): return (repo/rel).read_text()
+def head(kicker, title): return f'<div class="k">{html.escape(kicker)}</div><div class="t">{html.escape(title)}</div>'
 
-card("c1-spec","Kiro spec mode · 4 specs · EARS requirements → design → tasks","The spec Kiro wrote before any code",".kiro/specs/scroll-projector/requirements.md",
-"""### Requirement 4: Passage Selection
+# 1. spec card: real requirements text + the five spec folders
+req = read(".kiro/specs/scroll-projector/requirements.md")
+m = re.search(r"### Requirement 4: Passage Selection.*?(?=### Requirement 5)", req, re.S)
+excerpt = re.sub(r"\n\n+", "\n", m.group(0).strip()).replace("#### Acceptance Criteria", "Acceptance criteria")
+specs = sorted(p.name for p in (repo/".kiro/specs").iterdir() if p.is_dir())
+shot("spec", head(f"Kiro spec mode · {len(specs)} specs · requirements → design → tasks", "The spec Kiro wrote before the code")
+  + pane(80, 1130, ".kiro/specs/scroll-projector/requirements.md", excerpt, hi={6,7}, width=74)
+  + pane(1240, 600, ".kiro/specs/", "\n".join(f"{s}/" for s in specs) + "\n\neach one has:\n   requirements.md\n   design.md\n   tasks.md", width=44))
 
-**User Story:** As a visitor, I want to pick any of the 15 passages, so that I can direct the projector at the part of the tablet I am curious about.
+# 2. hook card: real hook config + the real refusal from the Kiro session log
+hook = json.loads(read(".kiro/hooks/rights-guard.json"))["hooks"][0]
+hooktxt = json.dumps({k: hook[k] for k in ("name","trigger","matcher","action")}, indent=2)
+steer = "\n".join(f"{p.name}" for p in sorted((repo/".kiro/steering").glob("*.md")))
+refusal = ('Tool "fs_write" was intercepted by PreToolUse hooks before execution.\n\n'
+ "I'm a ghost, not a pirate. That source isn't on the allow-list.\n"
+ 'data/tablet.json: passage 1 / layer modern: sourceId "steele-singer-1928" is not on the allow-list\n\n'
+ "The tool was NOT executed.")
+shot("hook", head("Steering + hooks · the rights-guard refusal, quoted from the session log", "A hook that checks every write")
+  + pane(80, 760, ".kiro/hooks/rights-guard.json", hooktxt + "\n\nsteering files Kiro loads every session:\n" + steer, width=44)
+  + pane(870, 970, "kiro-logs/impl-4-guard-gap-and-hook-demo.jsonl (hook output)", refusal, hi={3,4}, width=62))
 
-#### Acceptance Criteria
+# 3. agents + MCP, real config
+sv = json.loads(read(".kiro/agents/source-verifier.json"))
+svshow = {k: sv[k] for k in ("name","allowedTools","toolsSettings")}
+mcp = read(".kiro/settings/mcp.json")
+shot("agents", head("Custom agents + MCP", "A verifier agent with a fetch MCP server")
+  + pane(80, 900, ".kiro/agents/source-verifier.json", json.dumps(svshow, indent=2) + "\n(its only write: research/verification-log.md)\nsecond agent: judge-qc (independent review)", width=56)
+  + pane(1000, 840, ".kiro/settings/mcp.json", mcp, width=50))
 
-1. WHEN a Select_Action names a Passage number between 1 and 15, THE Projector_State SHALL set the selected Passage to that number.
-2. IF a Select_Action names a Passage number outside the range 1 to 15, THEN THE Projector_State SHALL reject the Select_Action and retain the previously selected Passage.
-3. THE Projector_State SHALL expose the currently selected Passage number to subscribers, including the LUMINA_Extension_Point.""",hi={8})
-card("c1b-cite","The 4th spec: cite-and-link · written by Kiro, tests first","Deep links and citations, spec to code",".kiro/specs/cite-and-link/requirements.md",
-"""### Requirement 3: Copy a link
+# 4. honest card: real BUILD-REPORT lines
+br = read("BUILD-REPORT.md")
+tot = re.search(r"Total, sessions 1–22:[^\n]*", br).group(0)
+tot = re.sub(r"\*\*", "", tot).split(", plus")[0]
+kiro = "Kiro CLI, sessions 1 to 22 (BUILD-REPORT.md):\n\n" + tot + "\n\nWrote the five specs, the first versions of the code, and the tests."
+hand = ("Hand work, no Kiro session (BUILD-REPORT.md):\n\nThe final look: darker papyrus, the projector beam, the layout.\n"
+        "The rights rework: Indiana's Newton transcription removed, our own summaries plus links.\n"
+        "The review fixes and these docs.")
+shot("honest", head("Honest build note", "Who wrote what")
+  + pane(80, 900, "Kiro", kiro, width=58) + pane(1000, 840, "By hand", hand, width=52)
+  + '<div class="note">The raw Kiro logs are all committed in kiro-logs/. They were recorded before the rights change.</div>')
 
-**User Story:** As a reader, I want a Copy link button, so that I can share the exact passage.
+# 5. tests card: real run
+tests = (Path(sys.argv[3]) if len(sys.argv) > 3 else Path("/workspace/kiroween/video3/testout.txt")).read_text().strip()
+shot("tests", head("Tests run on every save (hook) · zero dependencies", "The test suite")
+  + pane(80, 1760, "$ node --test && node scripts/validate.mjs", tests, hi={0,2}, width=100))
 
-#### Acceptance Criteria
-
-1. THE Deep_Link_Module SHALL build the link as location.origin + location.pathname + location.search + "#passage-N" from explicit arguments, with no read of the window object.
-2. WHEN the reader activates Copy link with passage N selected, THE Library SHALL copy that link to the clipboard and set the Status_Line to "Link copied".
-3. IF the clipboard API is missing or rejects the write, THEN THE Library SHALL show the link in a read-only, focusable, labelled text field that has its text selected.
-4. WHEN no passage is selected, THE Library SHALL disable Copy link and expose the reason in its accessible description.""",hi={7,8})
-card("c6-tests","Tests run on every save (hook) · zero dependencies","Kiro-written test suite","$ node --test && node scripts/validate.mjs",
-"""ℹ tests 318
-ℹ pass 318
-ℹ fail 0
-
-The shelf is clean: allow-list, data and assets all check out.""".replace("ℹ","#"),hi={1,4})
-open("/tmp/c9.html","w").write('''<html style="background:#050f0c"><body style="margin:0;background:#050f0c;width:1920px;height:1080px;font-family:DejaVu Serif,serif;text-align:center;color:#d8d2c0">
-<div style="margin-top:300px;color:#f0c870;font-size:74px;font-weight:700">The Sovereign Library: First Working Shelf</div>
-<div style="margin-top:34px;color:#7fe0b0;font-size:44px">sovereign-library.onrender.com</div>
-<div style="margin-top:34px;font-size:40px">github.com/Bridgett50/sovereign-library &nbsp;·&nbsp; MIT &nbsp;·&nbsp; 318 tests passing</div>
-<div style="margin-top:34px;font-size:36px">Public-domain sources: De Alchemia (1541) · Isaac Newton, Keynes MS 28 · Khunrath (1609)</div>
-<div style="margin-top:34px;font-size:36px">Bridgett Sanders · Loving Grace Technologies · Kiroween 2026</div></body></html>''')
-subprocess.run(["google-chrome","--headless=new","--no-sandbox","--disable-gpu","--hide-scrollbars","--window-size=1920,1080","--screenshot=cards/c9-end.png","file:///tmp/c9.html"],stderr=subprocess.DEVNULL)
+# 6. end card
+n = re.search(r"ℹ tests (\d+)", tests).group(1)
+shot("end", f"""<div style="text-align:center;padding-top:230px">
+<div style="font-size:78px;font-weight:700;color:#3a2410">The Sovereign Library: First Working Shelf</div>
+<div style="margin-top:36px;font-size:46px;color:#8c2f17">sovereign-library.onrender.com</div>
+<div style="margin-top:34px;font-size:38px">github.com/Bridgett50/sovereign-library &nbsp;·&nbsp; MIT &nbsp;·&nbsp; {n} tests passing</div>
+<div style="margin-top:34px;font-size:32px">1541 print and Khunrath engraving: public domain. Newton's wording: linked from Indiana University, not copied.</div>
+<div style="margin-top:14px;font-size:32px">Room and papyrus art: the owner's ChatGPT concept art, decorative only.</div>
+<div style="margin-top:34px;font-size:34px">Bridgett Sanders · Loving Grace Technologies · Kiroween 2026</div>
+<div style="margin-top:22px;font-size:28px;color:#5a3d1c">Narration is a synthetic voice (Kokoro text-to-speech).</div></div>""")
+print("cards done, tests =", n)

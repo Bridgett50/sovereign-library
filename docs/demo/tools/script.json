@@ -1,0 +1,68 @@
+[
+ {
+  "id": "s1",
+  "kind": "app",
+  "text": "This is the Sovereign Library: a sunlit manuscript room, with one old text laid out on the table. It's the Emerald Tablet, fifteen short passages on a papyrus sheet."
+ },
+ {
+  "id": "s2",
+  "kind": "app",
+  "text": "Getting started is one simple path. Choose a passage. Let LUMINA explain it. Then examine the real 1541 page it came from."
+ },
+ {
+  "id": "s3",
+  "kind": "app",
+  "text": "Every passage has three layers. The Latin, as printed in Nuremberg in 1541. A short summary, in our own words, of what Newton's manuscript shows, with a link to Indiana University's page, where you can read his wording. And a modern rendering we wrote. The brass lamp is just decoration. The working controls are Reveal, Examine and Compare."
+ },
+ {
+  "id": "s4",
+  "kind": "app",
+  "text": "Here's the part that surprised us. Both Latin texts say meditatione, by meditation. Newton's English has mediation, one letter off. And the famous line, as above, so below? It's in neither. The text says that what's below is like what's above."
+ },
+ {
+  "id": "s5",
+  "kind": "app",
+  "text": "LUMINA is a scripted guide, not an AI. She labels every line as documented, a translation note, or an interpretation."
+ },
+ {
+  "id": "s6",
+  "kind": "phone",
+  "text": "It fits on a phone, too. And every passage has a link you can share, with one tap."
+ },
+ {
+  "id": "s7",
+  "kind": "card",
+  "card": "spec",
+  "text": "Kiro wrote the first version of this from specs. Five of them, each with requirements, a design, and a task list."
+ },
+ {
+  "id": "s8",
+  "kind": "card",
+  "card": "hook",
+  "text": "Steering files hold the rules, and a hook checks every write. Try to sneak in a source that isn't on the allow-list, and the ghost says no."
+ },
+ {
+  "id": "s9",
+  "kind": "card",
+  "card": "agents",
+  "text": "A research agent with a fetch server checked our wording against the sources online, and a second agent reviewed the whole build."
+ },
+ {
+  "id": "s10",
+  "kind": "card",
+  "card": "honest",
+  "text": "To be straight about it: Kiro wrote the specs, the first code, and the tests, about three hundred eighty credits in all. The final look, the papyrus, the layout and the rights fixes were hand work, with no Kiro session behind them."
+ },
+ {
+  "id": "s11",
+  "kind": "card",
+  "card": "tests",
+  "text": "The suite has three hundred ninety-three tests, and they all pass, with zero dependencies."
+ },
+ {
+  "id": "s12",
+  "kind": "card",
+  "card": "end",
+  "text": "It's open source under the MIT license, built on public-domain sources, and the README has a short lesson plan for teachers. Come take a look."
+ }
+]
