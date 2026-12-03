@@ -10,6 +10,7 @@ import { createCreditsPanel, renderImageFigure } from "./credits/credits-panel.m
 import { getCredits } from "./credits/credits-model.mjs";
 import { createProjectorState } from "./projector/projector-state.mjs";
 import { createModeStore } from "./projector/mode-store.mjs";
+import { wireMaterialMenu } from "./shared/material-menu.mjs";
 import { createHashController } from "./projector/hash-controller.mjs";
 import { creditsViewModel } from "./projector/view-models.mjs";
 import { createShelfUI, creditsSourcesNode, renderDataError } from "./projector/render.mjs";
@@ -49,6 +50,7 @@ const nodes = {
     reveal: $("ctl-reveal"),
     examine: $("ctl-examine"),
     compare: $("ctl-compare"),
+    lumina: $("ctl-lumina"),
     zoomOut: $("ctl-zoom-out"),
     zoomIn: $("ctl-zoom-in"),
     zoomLevel: $("zoom-level"),
@@ -57,6 +59,7 @@ const nodes = {
   },
 };
 const mount = $(MOUNT_ID);
+wireMaterialMenu(document.querySelector(".material-menu"));
 
 function renderAtmosphere(tabletData, allowList, onAssetError) {
   const host = $("atmosphere");

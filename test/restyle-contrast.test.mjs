@@ -3,7 +3,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { COLORS, TEXT_PAIRS, contrastRatio } from "../src/projector/colors.mjs";
-import { readRepoFile } from "./fixtures/repo.mjs";
+import fs from "node:fs";
+import path from "node:path";
+import { REPO, readRepoFile } from "./fixtures/repo.mjs";
 import { declValue, ruleBodies, rgbaLayers, compositeOver } from "./fixtures/css-parse.mjs";
 
 const css = readRepoFile("styles/library.css");
@@ -13,45 +15,70 @@ const grayHex = (g) => `#${hex2(g)}${hex2(g)}${hex2(g)}`;
 const bodyText = () => ruleBodies(css, ".sheet").map((r) => r.body).join("\n");
 const joined = (sel) => ruleBodies(css, sel).map((r) => r.body).join("\n");
 
-test("room: the body paints the sunlit limestone room (bg-chamber.webp) fixed, with no dark veil over it", () => {
+test("room: the fixed room picture is bg-chamber.webp, anchored at the bottom, with no dark veil over it", () => {
   assert.equal(declValue(css, "--veil"), null, "the dark veil is gone");
+  const room = ruleBodies(css, ".room-art").map((r) => r.body).join("\n");
+  assert.match(room, /url\("\.\.\/assets\/art\/bg-chamber\.webp"\)/);
+  assert.match(room, /bottom:\s*0/, "the ledge and linen stay at the bottom of the window");
+  assert.doesNotMatch(room, /rgba\(\s*16\s*,\s*12\s*,\s*8/, "nothing dark is laid over the room");
+  const night = ruleBodies(css, ".night").map((r) => r.body).join("\n");
+  assert.match(night, /position:\s*fixed/);
   const body = ruleBodies(css, "body").map((r) => r.body).join("\n");
-  assert.match(body, /url\("\.\.\/assets\/art\/bg-chamber\.webp"\)/);
-  assert.doesNotMatch(body, /rgba\(\s*16\s*,\s*12\s*,\s*8/, "nothing dark is laid over the room");
-  assert.match(body, /background-attachment:\s*fixed/);
-  assert.match(body, /background-color:\s*var\(--limestone\)/);
+  assert.match(body, /background-color:\s*var\(--limestone\)/, "limestone is the fallback if the picture does not load");
   const limestone = declValue(css, "--limestone");
   assert.ok(limestone && contrastRatio("#2f2113", limestone) >= 7, "wall ink on limestone");
 });
 
-test("wall: header, intro, bench and footer are pale limestone washes with dark ink at AA", () => {
-  for (const sel of [".site-header", ".intro", ".bench", ".site-footer"]) {
+test("wall: header, Source notes panel (intro + projector) and footer are pale washes with dark ink at AA", () => {
+  for (const sel of [".site-header", ".intro", ".projector", ".site-footer"]) {
     const body = joined(sel);
     assert.match(body, /rgba\(\s*24[0-9]\s*,\s*2[0-9]{2}\s*,\s*2[0-9]{2}\s*,/, `${sel} has the pale limestone wash`);
     assert.doesNotMatch(body, /rgba\(\s*16\s*,\s*12\s*,\s*8\s*,/, `${sel} is not dark`);
   }
-  // the thinnest wash is the header's 0.72 at the bottom of its fade; compare against a worst-case darker wall tone.
-  const wall = compositeOver("#cdbd9f", [[[244, 235, 215], 0.72]]);
+  // the thinnest header wash is its 0.55 near the bottom of the fade; compare against a worst-case darker wall tone.
+  const wall = compositeOver("#cdbd9f", [[[244, 236, 220], 0.55]]);
   for (const ink of ["#2f2113", "#4d3820"]) assert.ok(contrastRatio(ink, wall) >= 4.5, `${ink} on the thinnest wall wash`);
   assert.ok(contrastRatio("#862711", "#efe4cf") >= 4.5, "rubric on limestone");
+  // the panel's own text tokens
+  assert.ok(contrastRatio(COLORS.holoText, COLORS.holoBg) >= 7);
+  assert.ok(contrastRatio(COLORS.goldInk, COLORS.holoBg) >= 4.5);
 });
 
-test("papyrus: the sheet is the real fibre texture (papyrus-sheet.webp), ink-safe, with a torn-edge filter and no rollers or CSS grain", () => {
+test("buttons: pale outlined pills with dark ink; the guide pills are dark with cream text, all at AA", () => {
+  const btn = joined(".btn");
+  assert.match(btn, /color:\s*var\(--wall-ink\)/);
+  assert.match(btn, /#fdf8ea/);
+  assert.ok(contrastRatio("#2f2113", "#efe5cd") >= 7, "ink on the darker end of the pale pill");
+  const lumina = joined(".btn-lumina");
+  assert.match(lumina, /#fff3d8/);
+  assert.ok(contrastRatio("#fff3d8", "#35230f") >= 7, "cream on the dark pill");
+  assert.ok(contrastRatio("#f3d98a", "#2a1c0d") >= 7, "gold on the row guide pill");
+});
+
+test("papyrus: the sheet is the mockup's own fragment (papyrus-sheet.webp, alpha tears, tall cut on phones), ink-safe under a light wash", () => {
   const before = ruleBodies(css, ".sheet::before").map((r) => r.body).join("\n");
   assert.match(before, /url\("\.\.\/assets\/art\/papyrus-sheet\.webp"\)/);
-  assert.match(before, /filter:\s*url\(#papyrus-tear\)/);
+  assert.doesNotMatch(before, /filter:\s*url\(/, "the torn edges are in the picture's alpha, not an SVG filter");
+  assert.match(css, /papyrus-tall\.webp/);
+  for (const f of ["papyrus-sheet.webp", "papyrus-tall.webp"]) {
+    const buf = fs.readFileSync(path.join(REPO, "assets/art", f));
+    const vp8x = buf.indexOf("VP8X");
+    assert.ok(vp8x > 0 || buf.indexOf("ALPH") > 0, `${f} is extended WebP`);
+    assert.ok(buf.indexOf("ALPH") > 0 || (vp8x > 0 && (buf[vp8x + 8] & 0x10) !== 0), `${f} carries an alpha channel (real cut-outs)`);
+  }
   const html = readRepoFile("index.html");
-  assert.match(html, /<filter id="papyrus-tear"/);
-  assert.match(html, /<feDisplacementMap/);
+  assert.doesNotMatch(html, /<filter\b|feDisplacementMap/);
   assert.doesNotMatch(html, /roller|class="rod"|class="knob/);
   assert.doesNotMatch(css, /\.roller|\.rod\b|\.knob/);
-  // Fallback colour plus the light wash must keep every ink readable (the file itself averages a little lighter than this).
-  const fallback = declValue(`.x { ${before} }`, "background-color");
-  assert.ok(fallback);
-  const bg = compositeOver(fallback.trim(), [[[255, 244, 214], 0.3]]);
-  assert.ok(contrastRatio(COLORS.ink, bg) >= 7, "ink on papyrus");
-  assert.ok(contrastRatio(COLORS.inkSoft, bg) >= 4.8, "inkSoft on papyrus");
-  assert.ok(contrastRatio(COLORS.rubric, bg) >= 4.5, "rubric on papyrus");
+  // Worst-case papyrus tones measured in the two files (darkest 0.5 percent of the text area), under the thinnest wash (0.38).
+  for (const tone of ["#8d693e", "#8e6a3d"]) {
+    const bg = compositeOver(tone, [[[250, 243, 224], 0.38]]);
+    assert.ok(contrastRatio("#2f2113", bg) >= 4.5, `ink on ${tone}`);
+    assert.ok(contrastRatio("#35240f", bg) >= 4.5, `sheet ink-soft on ${tone}`);
+    assert.ok(contrastRatio("#5e1a0a", bg) >= 4.5, `sheet rubric on ${tone}`);
+  }
+  const wash = ruleBodies(css, ".sheet-inner").map((r) => r.body).join("\n");
+  assert.match(wash, /rgba\(\s*250\s*,\s*243\s*,\s*224\s*,\s*0\.38\)\s*70%/, "the wash holds at least 0.38 across the text area");
   for (const base of ["parchment", "parchmentEdge", "parchmentLit"]) {
     assert.ok(contrastRatio(COLORS.ink, COLORS[base]) >= 7, `ink on ${base}`);
     assert.ok(contrastRatio(COLORS.rubric, COLORS[base]) >= 4.8, `rubric on ${base}`);
@@ -74,14 +101,14 @@ test("palette: every text pair is at least 4.5:1 and there is no emerald/teal to
   assert.equal(COLORS.rubric, "#862711");
 });
 
-test("edge: the papyrus bleeds past the text box so the displaced torn edge never touches the text", () => {
-  const before = ruleBodies(css, ".sheet::before").map((r) => r.body).join("\n");
-  const m = before.match(/inset:\s*(-?[\d.]+)rem\s+(-?[\d.]+)rem/);
-  assert.ok(m, "inset declared");
-  assert.ok(Number(m[1]) < 0 && Number(m[2]) < 0, "negative inset: the sheet is larger than its box");
-  const inner = ruleBodies(css, ".sheet-inner").map((r) => r.body).join("\n");
-  assert.match(inner, /padding:\s*2\.5rem/, "text is inset well inside the torn edge");
+test("layout: menu | papyrus | Source notes on wide screens, tabs and papyrus first on phones, projector device not boxed", () => {
   const html = readRepoFile("index.html");
-  const scale = [...html.matchAll(/<feDisplacementMap[^>]*scale="(\d+)"/g)].map((x) => Number(x[1]));
-  assert.ok(scale.length >= 2 && Math.max(...scale) >= 24, `two displacement passes, wide one >= 24px (${scale})`);
+  assert.match(html, /<nav class="material-menu"/);
+  for (const m of ["papyrus", "parchment", "scroll"]) assert.match(html, new RegExp(`data-material="${m}"`));
+  assert.match(html, /Manuscript study · illustrative facsimile/);
+  assert.match(css, /grid-template-columns:\s*8\.2rem minmax\(0, 1fr\) 21rem/);
+  assert.match(css, /\.projector > \.beam, \.projector-device \{ display: none; \}/, "the panel has no dark device box");
+  const small = css.slice(css.lastIndexOf("@media (max-width: 1099px)"));
+  assert.match(small.slice(0, 1600), /\.scroll \{ order: -1; \}/, "papyrus before the notes on phones");
+  assert.match(small.slice(0, 1600), /\.material-menu \{ order: -2/, "the menu is a tab row above it");
 });

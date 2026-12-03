@@ -115,7 +115,7 @@ test("inert: the projector markup in index.html is unchanged and has no focusabl
   assert.ok(html.includes('<div class="beam" aria-hidden="true"></div>'));
   assert.match(html, /<div class="projector-device" aria-hidden="true">\s*<div class="lens"><\/div>\s*<\/div>/);
   const focusable = html.match(/<(button|a|input|select|textarea)\b|\btabindex\b/g) ?? [];
-  assert.equal(focusable.length, 14, "focusable element count frozen before the restyle");
+  assert.equal(focusable.length, 18, "14 before, plus the three material tabs and Ask LUMINA");
   const at = (id) => html.indexOf(`id="${id}"`);
   assert.ok(at("path") > 0 && at("path") < at("scroll") && at("scroll") < at("projector"));
 });

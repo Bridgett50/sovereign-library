@@ -426,11 +426,23 @@ export function createShelfUI({ doc, win, nodes, baseUrl, tabletData, allowList,
   function askLumina() {
     const guide = doc.getElementById("lumina-mount");
     if (!guide) return;
-    guide.scrollIntoView({ behavior, block: "start" });
+    // On a wide screen the notes panel scrolls inside itself, beside the papyrus: move that, never the page.
+    if (panelScrolls()) nodes.projector.scrollTop = guide.offsetTop ?? 0;
+    else guide.scrollIntoView({ behavior, block: "start" });
     doc.getElementById("lumina-title")?.focus({ preventScroll: true });
   }
 
+  function panelScrolls() {
+    const style = win.getComputedStyle?.(nodes.projector);
+    return style?.overflowY === "auto" || style?.overflowY === "scroll";
+  }
+
   function bringStageIntoView(moveFocus) {
+    if (panelScrolls()) {
+      nodes.projector.scrollTop = 0; // the stage is the top of the panel
+      if (moveFocus) doc.getElementById("view-heading")?.focus({ preventScroll: true });
+      return;
+    }
     const rect = nodes.projector.getBoundingClientRect();
     const visible = rect.top >= 0 && rect.top < (win.innerHeight || 0) * 0.6;
     if (!visible) nodes.projector.scrollIntoView({ behavior, block: "start" });
@@ -498,7 +510,13 @@ export function createShelfUI({ doc, win, nodes, baseUrl, tabletData, allowList,
     nodes.status.classList.remove("is-ghost");
   };
   const copyLink = nodes.toolbar && baseUrl !== undefined ? createCopyLink({ win, baseUrl, announce }) : null;
-  if (copyLink) c.reveal.parentNode.after(copyLink.group);
+  if (copyLink) {
+    // Secondary controls live in the toolbar's "More" tray; fall back to the actions row if there is none.
+    const tray = doc.getElementById("tool-more-body");
+    if (tray) tray.append(copyLink.group);
+    else c.reveal.parentNode.after(copyLink.group);
+  }
+  c.lumina?.addEventListener("click", () => askLumina());
 
   c.reveal.addEventListener("click", () => projector.reveal());
   c.examine.addEventListener("click", () => projector.examine());
