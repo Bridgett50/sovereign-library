@@ -106,9 +106,12 @@ test("lumina-guide tasks no longer say the verification log has not been updated
   assert.doesNotMatch(readRepoFile(".kiro/specs/lumina-guide/tasks.md"), /has not been updated/);
 });
 
-test("video script: caption-copy column, captions-only note", () => {
+test("video script: narration is disclosed as synthetic, captions burned in, no music, no Indiana text claim", () => {
   const t = readRepoFile("docs/video-script.md");
-  assert.doesNotMatch(t, /Narration \(spoken\)/);
-  assert.match(t, /Caption copy \(burned in; the video has no audio\)/);
-  assert.match(t, /captions-only[^\n]*no narration or music/i);
+  assert.match(t, /Narration and caption \(exact words\)/);
+  assert.match(t, /synthetic voice/i);
+  assert.match(t, /burned in as captions/i);
+  assert.match(t, /No music/);
+  assert.match(t, /no Indiana transcription appears on screen/);
+  assert.doesNotMatch(t, /\b373 tests\b/);
 });
