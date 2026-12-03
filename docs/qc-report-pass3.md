@@ -1,3 +1,5 @@
+> **Historical report.** Scored before the manuscript-room redesign and before the rights rework of Dec 2, 2026 (removal of the Indiana transcription). It describes an earlier version of the app and is kept unchanged below as a record. Do not read it as a score of the current site.
+
 # Independent QC report, pass 3
 
 ## Judgment basis

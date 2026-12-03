@@ -1,38 +1,27 @@
 # Promo drafts (NOT posted)
 
-Drafts in Bridgett's voice for her to edit. Nothing here has been posted. Add the YouTube link once the video is uploaded.
+Plain, factual drafts. They are **not** in Bridgett's voice and speak for no one: she should rewrite them in her own words before posting anything, and nothing here has been posted. Add the YouTube link once the video is uploaded.
 
 ## X
 
-I built a library where the scroll is the thing that comes back to life. 📜
+The Sovereign Library: First Working Shelf, a Kiroween 2026 entry from Loving Grace Technologies. Fifteen passages of the Emerald Tablet on a papyrus sheet: the 1541 Latin, a summary of Newton's manuscript with a link to his own words, and a modern rendering. Built with Kiro.
 
-The Sovereign Library: First Working Shelf. Start with the Emerald Tablet, tap a passage, and a little projector lights up the 1541 Latin, Newton's English, and a modern version side by side. Every line shows where it came from.
-
-Kiro helped me build it for #Kiroween. Try it: https://sovereign-library.onrender.com
-
+Live: https://sovereign-library.onrender.com
 Code (MIT): https://github.com/Bridgett50/sovereign-library
 
 ## LinkedIn
 
-I just finished a build I'm really proud of for the Kiroween hackathon at Loving Grace Technologies.
+The Sovereign Library: First Working Shelf is a Kiroween 2026 entry from Loving Grace Technologies. It shows one text, the Emerald Tablet, in 15 passages. Each passage has the Latin printed in Nuremberg in 1541, a short summary of what Newton's manuscript shows (with a link to Indiana University's transcription, which we do not copy), and a modern rendering written for this project. Interpretations are labelled as interpretations. Each passage has a shareable link and a copyable citation.
 
-The Sovereign Library: First Working Shelf brings one ancient text, the Emerald Tablet, back to life as something you can actually explore. You pick a passage and see the 1541 Latin, Isaac Newton's own English, and a plain modern rendering together, with where each one came from. Anything that's a guess or a symbolic reading is labeled as an interpretation, not a fact.
+LUMINA, the on-page guide, is scripted, not an AI. Kiro wrote the specs and the first versions of the code and tests; the final look and the rights rework were done by hand. BUILD-REPORT.md in the repo lists which is which.
 
-A guide called LUMINA helps everyday readers, and there's a deep-study mode for people who want the details. Each passage also has a link you can share and a citation you can copy, so a student or teacher can use it right away.
+One finding from checking the sources: the 1541 Latin says "meditatione" where Newton's English has "mediation", and "as above, so below" is in neither text.
 
-I used Kiro for the specs, steering rules, hooks and tests, and I wrote down honestly which parts Kiro built and which parts I fixed by hand. It even helped us catch a surprise: Newton wrote "mediation" where the Latin says "meditation," and the famous line "as above, so below" isn't in either text.
-
-It's open source. Live: https://sovereign-library.onrender.com
-Code: https://github.com/Bridgett50/sovereign-library
+Live: https://sovereign-library.onrender.com
+Code (MIT): https://github.com/Bridgett50/sovereign-library
 
 ## Instagram caption
 
-A scroll you can switch on. ✨📜
+The Emerald Tablet, one passage at a time: the 1541 Latin, a summary of Newton's manuscript and a modern rendering, each with its source. "As above, so below" is not in the text. Link in bio. Built with Kiro for #Kiroween.
 
-I made The Sovereign Library for #Kiroween: the Emerald Tablet, lit up one passage at a time, with the old Latin, Newton's English and a modern version side by side. And everything tells you where it came from, because I don't want to pass off a legend as a fact.
-
-Fun find while building it: "as above, so below" isn't actually in the text. 👀
-
-Link in bio. Built with Kiro, by Loving Grace Technologies.
-
-#Kiroween #Kiro #AncientKnowledge #EmeraldTablet #OpenSource #LovingGraceTechnologies
+#Kiroween #Kiro #EmeraldTablet #OpenSource #LovingGraceTechnologies

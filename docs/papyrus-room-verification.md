@@ -1,3 +1,5 @@
+> **Superseded.** This record covers the first papyrus-room restyle (a night look with a lantern projector sprite). The look was redone by hand on Dec 2, 2026 (sunlit manuscript room, papyrus sheet, bench projector). Its measurements describe the earlier version.
+
 # Papyrus Reading Room: verification record (Dec 2, 2026)
 
 Method: `python3 -m http.server` plus scripted headless Chrome 156 (DevTools Protocol), at 1280x900 and 375x812, with and

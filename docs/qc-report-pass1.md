@@ -1,3 +1,5 @@
+> **Historical report.** Scored before the manuscript-room redesign and before the rights rework of Dec 2, 2026 (removal of the Indiana transcription). It describes an earlier version of the app and is kept unchanged below as a record. Do not read it as a score of the current site.
+
 # Independent QC report
 
 **Judgment basis.** I judged the repository at `HEAD` as an independent mock judge. I treated the supplied `https://sovereign-library.onrender.com` URL as the deployment URL, and used `docs/video-script.md` for Presentation because no recording is present. I did not give credit for claims that were only planned, unverified, or left as placeholders.
