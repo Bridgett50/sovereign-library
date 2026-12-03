@@ -96,7 +96,7 @@ Only allow-listed sources are used, and the validator and hook enforce it. Every
 | Isaac Newton, Keynes MS 28 (English f. 2r–v; Latin f. 6r) | Public domain text | Transcription: *The Chymistry of Isaac Newton*, ed. W. R. Newman, Indiana University (2010), http://purl.dlib.indiana.edu/iudl/newton/ALCH00017 |
 | Heinrich Khunrath, *Amphitheatrum sapientiae aeternae* (1609), engraving | Public domain in the United States (per Houghton Library, via Wikimedia Commons) | Typ 620.09.482, Houghton Library, Harvard University |
 | Modern rendering, plain-sense lines, interpretations, code | Ours (MIT) | This project |
-| Concept art in `assets/art/` (sunlit limestone room, brass projector, beam haze, papyrus fibre texture with the fake handwriting removed), generated with ChatGPT | Owner-created, decorative only; not public domain, not evidence, not a manuscript | Concept art generated with ChatGPT for Loving Grace Technologies. |
+| Concept art in `assets/art/` (sunlit limestone room, brass projector, beam haze, papyrus fragment cut-out with real torn edges and only faint ghost strokes, an illustrative facsimile), generated with ChatGPT | Owner-created, decorative only; not public domain, not evidence, not a manuscript | Concept art generated with ChatGPT for Loving Grace Technologies. |
 
 Interpretations are offered as possibilities, never as history. Nothing here claims the Tablet's age or authorship
 beyond what the cited sources state.

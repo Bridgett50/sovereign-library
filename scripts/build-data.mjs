@@ -96,7 +96,8 @@ export const IMAGES = [
     ["concept-bg-chamber", "assets/art/bg-chamber.webp", "Limestone reading room background (decorative concept art)"],
     ["concept-brass-projector", "assets/art/brass-projector.webp", "Brass magic-lantern projector (decorative concept art)"],
     ["concept-lantern-beam", "assets/art/lantern-beam.webp", "Lantern beam haze (decorative concept art)"],
-    ["concept-papyrus-sheet", "assets/art/papyrus-sheet.webp", "Weathered papyrus fibre texture, ink-free (decorative concept art)"],
+    ["concept-papyrus-sheet", "assets/art/papyrus-sheet.webp", "Weathered papyrus fragment with torn edges and faint ghost cursive (illustrative facsimile, decorative concept art)"],
+    ["concept-papyrus-tall", "assets/art/papyrus-tall.webp", "Weathered papyrus fragment, tall cut for phones (illustrative facsimile, decorative concept art)"],
   ].map(([id, file, title]) => ({
     id,
     file,

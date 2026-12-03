@@ -7,7 +7,7 @@ import { REPO, readRepoFile, realTablet } from "./fixtures/repo.mjs";
 import { urlsIn, resolveUrl, ruleBody } from "./fixtures/css-parse.mjs";
 
 const ART_DIR = "assets/art";
-const EXPECTED = ["bg-chamber.webp", "brass-projector.webp", "lantern-beam.webp", "papyrus-sheet.webp"];
+const EXPECTED = ["bg-chamber.webp", "brass-projector.webp", "lantern-beam.webp", "papyrus-sheet.webp", "papyrus-tall.webp"];
 const MAX_BYTES = 409600; // 400 KiB
 const SHEETS = ["styles/library.css", "styles/provenance.css"];
 
@@ -42,7 +42,7 @@ test("webpSize reads the three chunk layouts", () => {
   assert.equal(webpSize(Buffer.alloc(32)), null);
 });
 
-test("budget: exactly the four art files, each under 400 KiB and a valid WebP", () => {
+test("budget: exactly the five art files, each under 400 KiB and a valid WebP", () => {
   assert.deepEqual(fs.readdirSync(path.join(REPO, ART_DIR)).sort(), EXPECTED);
   for (const name of EXPECTED) {
     const buf = read(`${ART_DIR}/${name}`);
@@ -54,7 +54,7 @@ test("budget: exactly the four art files, each under 400 KiB and a valid WebP", 
 test("budget: the files equal the images[].file values with role decorative-art", () => {
   const decorative = realTablet().images.filter((i) => i.role === "decorative-art").map((i) => i.file);
   assert.deepEqual([...decorative].sort(), EXPECTED.map((n) => `${ART_DIR}/${n}`));
-  assert.equal(new Set(decorative).size, 4);
+  assert.equal(new Set(decorative).size, 5);
 });
 
 test("references: each art file is the target of some url() in the stylesheets", () => {

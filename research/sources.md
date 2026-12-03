@@ -30,10 +30,11 @@ permitted source of facts for the app. If a fact is not here, the app must not s
   Dec 2, 2026 only where the 1541 Latin differs.
 
 ## Decorative art (not a witness)
-- **concept-art-chatgpt-2026** — four owner-supplied concept images made with ChatGPT for Loving Grace Technologies,
-  Dec 2026: `assets/art/bg-chamber.webp` (sunlit limestone manuscript room), `assets/art/brass-projector.webp` (brass
-  magic-lantern projector), `assets/art/lantern-beam.webp` (faint light-beam haze), `assets/art/papyrus-sheet.webp`
-  (weathered golden-brown papyrus fibre texture, with the concept art's baked-in fake handwriting removed). Decorative background and
+- **concept-art-chatgpt-2026** — five owner-supplied concept images made with ChatGPT for Loving Grace Technologies,
+  Dec 2026: `assets/art/bg-chamber.webp` (sunlit limestone manuscript room with the brass projector, stone ledge and linen), `assets/art/brass-projector.webp` (brass
+  magic-lantern projector), `assets/art/lantern-beam.webp` (faint light-beam haze), `assets/art/papyrus-sheet.webp` and `assets/art/papyrus-tall.webp`
+  (the concept art's weathered golden-brown papyrus fragment, cut out with real torn edges and holes as alpha; its baked-in
+  cursive is faded to faint ghost strokes, so it is an "illustrative facsimile", never a transcription). Decorative background and
   projector imagery only. Not historical evidence and not a manuscript. They contain no readable text. Not verified
   against any public source, because they make no historical claim.
 

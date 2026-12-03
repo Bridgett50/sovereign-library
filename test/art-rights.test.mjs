@@ -20,7 +20,7 @@ const OWNER = {
   rights: "Owner-created concept art for this project, used as decorative background and projector imagery only; not historical evidence and not a manuscript",
   whereVerified: "owner's ChatGPT library, Dec 2026",
 };
-const ART_FILES = ["assets/art/bg-chamber.webp", "assets/art/brass-projector.webp", "assets/art/lantern-beam.webp", "assets/art/papyrus-sheet.webp"];
+const ART_FILES = ["assets/art/bg-chamber.webp", "assets/art/brass-projector.webp", "assets/art/lantern-beam.webp", "assets/art/papyrus-sheet.webp", "assets/art/papyrus-tall.webp"];
 
 test("the allow-list has the concept-art row, cell for cell the owner's strings", () => {
   const row = realAllowList().sources.find((s) => s.id === ID);
@@ -39,9 +39,9 @@ test("the steering table has the same row (identical after normalizeCell) and a 
   assert.match(note, /cannot back text/i);
 });
 
-test("data/tablet.json has six images, the last four decorative with the exact credit and note", () => {
+test("data/tablet.json has seven images, the last five decorative with the exact credit and note", () => {
   const { images } = realTablet();
-  assert.equal(images.length, 6);
+  assert.equal(images.length, 7);
   assert.equal(typeof build.CONCEPT_ART_CREDIT, "string");
   assert.equal(typeof build.CONCEPT_ART_NOTE, "string");
   const art = images.slice(2);
