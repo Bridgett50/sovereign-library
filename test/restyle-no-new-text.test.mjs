@@ -1,5 +1,6 @@
 // R6: the restyle adds no visible text of its own. The credit line and note are the only new strings,
 // and they reach the page through data (images[].credit / extraCaption), never through src/ or index.html.
+import { sourceLabel } from "../src/shared/sources.mjs";
 import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -178,5 +179,5 @@ test("the 'Text and image sources' list gains one item, built from the allow-lis
   assert.equal(items(full).length, items(plain).length + 1);
   assert.deepEqual(minus(items(plain), items(full)), []);
   const row = allow.sources.find((s) => s.id === "concept-art-chatgpt-2026");
-  assert.deepEqual(gained, [`${row.id}: ${row.what}. Rights: ${row.rights} Used for: image. Verified at: ${row.whereVerified}`]);
+  assert.deepEqual(gained, [`${sourceLabel(row.id)}: ${row.what}. Rights: ${row.rights} Used for: image. Verified at: ${row.whereVerified}`]);
 });

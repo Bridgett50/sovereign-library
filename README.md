@@ -32,7 +32,7 @@ the **Emerald Tablet** (*Tabula Smaragdina*) as a living parchment scroll in a n
 ## Cite and link
 - **Deep links.** `#passage-N` (N from 1 to 15, no leading zero) opens that passage, revealed. Selecting a passage updates
   the address and adds one history entry; Back and Forward re-select the passage. An invalid hash such as `#passage-99`
-  is ignored and LUMINA's "Even ghosts get lost in the stacks" line appears. Going Back to an address with no hash leaves
+  is ignored and LUMINA's "That passage isn't on this shelf" line appears. Going Back to an address with no hash leaves
   the current selection as it is.
 - **Copy link** (projector toolbar, enabled once a passage is selected) copies the full address, for example
   `https://sovereign-library.onrender.com/#passage-3`.

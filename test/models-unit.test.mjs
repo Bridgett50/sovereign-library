@@ -38,7 +38,7 @@ test("the modern rendering disclosure comes from research/sources.md", () => {
 test("unknown passage gives the ghost message and no records", () => {
   const out = getProvenance(tablet, allow, 16);
   assert.equal(out.message, UNKNOWN_PASSAGE_MESSAGE);
-  assert.equal(UNKNOWN_PASSAGE_MESSAGE, "Even ghosts get lost in the stacks. That passage isn't on this shelf — try 1 to 15.");
+  assert.equal(UNKNOWN_PASSAGE_MESSAGE, "That passage isn't on this shelf. Try 1 to 15.");
   assert.deepEqual([out.records, out.notes], [[], []]);
 });
 

@@ -316,10 +316,10 @@ test("Feature: lumina-guide, Property 10: any mode other than deep behaves as ev
 
 test("the four ghost errors use the exact words from lumina-voice.md", () => {
   const voice = readRepoFile(".kiro/steering/lumina-voice.md");
-  const unknown = "Even ghosts get lost in the stacks. That passage isn't on this shelf — try 1 to 15.";
+  const unknown = "That passage isn't on this shelf. Try 1 to 15.";
   const blocked = "I'm a ghost, not a pirate. That source isn't on the allow-list.";
-  const empty = "Comparing a scroll to nothing is very zen, but pick two passages first.";
-  const offline = "The candle flickered and a page didn't load. Refresh and I'll relight it.";
+  const empty = "Pick two passages to compare.";
+  const offline = "A page didn't load. Refresh and try again.";
   for (const t of [unknown, blocked, empty, offline]) assert.ok(voice.includes(t), t);
   assert.deepEqual(GHOST_ERRORS, { unknownPassageError: unknown, blockedSourceError: blocked, emptyCompareError: empty, offlineAssetError: offline });
   const r = explain({ passages: [] }, { sources: [] }, 4, { assetUnavailable: true });

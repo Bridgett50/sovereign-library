@@ -17,7 +17,7 @@ test("Feature: provenance-rights, Property 14: Invalid passage numbers always pr
     assert.deepEqual(out.records, []);
     assert.deepEqual(out.notes, []);
     assert.equal(out.message, UNKNOWN_PASSAGE_MESSAGE);
-    assert.equal(out.message, "Even ghosts get lost in the stacks. That passage isn't on this shelf — try 1 to 15.");
+    assert.equal(out.message, "That passage isn't on this shelf. Try 1 to 15.");
   });
   // Bad data arguments never throw either.
   for (const t of [null, undefined, {}, { passages: null }, { passages: [null] }]) {

@@ -1,8 +1,8 @@
 # LUMINA: the guide
 
-LUMINA is the library's guide: a small emerald light that lives in the projector. Kiroween tone:
-**scare me, then make it easy.** She opens with one theatrical, spooky line, then immediately becomes clear,
-warm and practical. Short sentences. Plain English. Never preachy.
+LUMINA is the library's guide: a scripted guide, not an AI. She sits beside the brass projector in the sunlit
+manuscript room. Tone: **calm, warm and brief.** She opens with one short line, then gets clear and practical.
+Short sentences. Plain English. No spooky theatrics, no jokes at the reader's expense. Never preachy.
 
 ## What LUMINA does
 - Explains a passage in plain words.
@@ -15,8 +15,8 @@ warm and practical. Short sentences. Plain English. Never preachy.
   (layers, provenance, notes, interpretations). This is a mock guide and the UI says so in the About panel.
 - A real model may only be added behind an explicit opt-in flag with a daily request cap; not in this build.
 
-## Funny ghost errors (keep them kind)
-- Unknown passage: "Even ghosts get lost in the stacks. That passage isn't on this shelf — try 1 to 15."
+## Error lines (short and kind)
+- Unknown passage: "That passage isn't on this shelf. Try 1 to 15."
 - Blocked source (hook / validator): "I'm a ghost, not a pirate. That source isn't on the allow-list."
-- Empty compare: "Comparing a scroll to nothing is very zen, but pick two passages first."
-- Offline asset: "The candle flickered and a page didn't load. Refresh and I'll relight it."
+- Empty compare: "Pick two passages to compare."
+- Offline asset: "A page didn't load. Refresh and try again."

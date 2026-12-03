@@ -675,7 +675,7 @@ export function creditsSourcesNode(model) {
       { attrs: { class: "citation-list" } },
       model.sources.map((s) =>
         el("li", {}, [
-          el("strong", { text: s.id }),
+          el("strong", { text: sourceLabel(s.id) }),
           el("span", { text: `: ${s.what}. Rights: ${s.rights} Used for: ${s.usedFor.join(", ")}. Verified at: ` }),
           renderVerified(s.whereVerified),
         ]),

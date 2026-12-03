@@ -10,8 +10,8 @@ after(installFakeDom());
 
 const allowList = realAllowList();
 const tabletData = realTablet();
-const OFFLINE = "The candle flickered and a page didn't load. Refresh and I'll relight it.";
-const UNKNOWN = "Even ghosts get lost in the stacks. That passage isn't on this shelf — try 1 to 15.";
+const OFFLINE = "A page didn't load. Refresh and try again.";
+const UNKNOWN = "That passage isn't on this shelf. Try 1 to 15.";
 
 function provenance() {
   const host = document.createElement("div");

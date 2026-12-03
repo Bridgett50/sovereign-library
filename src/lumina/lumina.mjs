@@ -39,12 +39,12 @@ export function makeGhostError(type) {
 // ---------- opening lines and intros ----------
 
 export const OPENING_LINES = Object.freeze([
-  "The candles lean in. Something old wants to be read.",
-  "A cold draft turns the page. Listen closely.",
-  "The lamp flickers green. The tablet is awake.",
-  "Dust lifts from the shelf. Old eyes are watching.",
-  "Something whispers from the margin. I will translate the whisper.",
-  "The scroll creaks. Do not worry, I am holding the light.",
+  "Something old is on the table. Let's read it together.",
+  "The room is quiet. Start with the words.",
+  "Dust in the sunlight, ink on the page. Listen closely.",
+  "Old words, plain light. I'll translate.",
+  "Another small mystery, kept clear.",
+  "The sheet is warm in the afternoon sun. Here is what it says.",
 ]);
 
 export const ACTIONS = Object.freeze(["explain", "explore", "compare", "factVsSpeculation"]);
