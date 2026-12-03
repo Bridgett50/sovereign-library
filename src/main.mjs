@@ -67,6 +67,11 @@ function renderAtmosphere(tabletData, allowList, onAssetError) {
   if (!host || !record) return;
   const figure = renderImageFigure(record);
   figure.classList.add("atmosphere-figure");
+  // A short caption here; the full credit, rights line and verification link are in the Credits dialog.
+  figure.querySelector("figcaption").replaceChildren(
+    el("strong", { attrs: { class: "image-title" }, text: record.title }),
+    el("span", { text: ` ${record.credit}. ${record.rightsStatus}. Context only; the full credit is in Credits.` }),
+  );
   const img = figure.querySelector("img");
   img.setAttribute("decoding", "async");
   img.setAttribute("width", "2000");

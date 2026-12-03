@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="The Emerald Tablet (Tabula Smaragdina) resurrected as a scroll you can unroll, light up and examine: the 1541 Latin, Newton's English and a modern rendering, with every source shown.">
+  <meta name="description" content="The Emerald Tablet (Tabula Smaragdina) resurrected as a scroll you can unroll, light up and examine: the 1541 Latin, a summary of Newton's manuscript and a modern rendering, with every source shown.">
   <title>The Sovereign Library: First Working Shelf</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles/provenance.css">
@@ -52,16 +52,17 @@
     <section class="scroll-wrap" aria-labelledby="scroll-title">
       <nav class="material-menu" aria-label="Sheet material">
         <button type="button" class="menu-item" data-material="papyrus" aria-pressed="true">Papyrus</button>
-        <button type="button" class="menu-item" data-material="parchment" aria-pressed="false">Parchment</button>
-        <button type="button" class="menu-item" data-material="scroll" aria-pressed="false">Scroll</button>
+        <button type="button" class="menu-item" data-material="parchment" aria-pressed="false">Parchment <span class="menu-soon">soon</span></button>
+        <button type="button" class="menu-item" data-material="scroll" aria-pressed="false">Scroll <span class="menu-soon">soon</span></button>
         <p id="menu-note" class="menu-note" role="status" hidden></p>
       </nav>
 
       <div class="intro">
-        <h2 class="notes-title">Source notes</h2>
-        <p class="eyebrow">The first scroll on the shelf</p>
-        <h2 id="scroll-title">The Emerald Tablet <span lang="la">· Tabula Smaragdina</span></h2>
-        <p class="lede">Fifteen short passages, each in three layers: the Latin printed in Nuremberg in 1541, Isaac Newton's own English from his manuscript, and a plain modern rendering written for this project. Touch a passage to light it up.</p>
+        <div class="intro-text">
+          <h2 class="notes-title">Source notes</h2>
+          <h2 id="scroll-title">The Emerald Tablet <span lang="la">· Tabula Smaragdina</span></h2>
+          <p class="lede">Fifteen passages in three layers: the 1541 Latin, a summary of Newton's manuscript with a link to his own words, and a modern rendering. Touch one to light it up.</p>
+        </div>
         <div id="path" class="path" role="group" aria-label="Where to start"></div>
       </div>
 
@@ -72,9 +73,9 @@
               <p class="sheet-title" lang="la">Tabula Smaragdina Hermetis Trismegisti</p>
               <p class="sheet-sub">De Alchemia, Nuremberg 1541 · Keynes MS 28 · Modern rendering (original to this project)</p>
             </header>
-            <div id="column-heads" class="column-heads" aria-hidden="true"></div>
+            <div id="column-heads" class="column-heads"></div>
             <ol id="passages" class="passages">
-              <li class="loading">Unrolling the scroll…</li>
+              <li class="loading">Loading the passages…</li>
             </ol>
             <p class="sheet-foot" lang="la">Completum est.</p>
           </div>
@@ -144,7 +145,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Every text and image here is public domain or written for this project. Open <strong>Credits</strong> for each source and its rights.</p>
+    <p>The 1541 printed book is public domain, and so is Khunrath's 1609 engraving in the United States. Newton's wording is linked from Indiana University's page, not reproduced here. The room and papyrus pictures are the owner's ChatGPT concept art: decoration, not a source and not public domain. Open <strong>Credits</strong> for each source and its rights.</p>
   </footer>
 
   <script type="module" src="src/main.mjs"></script>

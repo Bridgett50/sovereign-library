@@ -70,15 +70,24 @@ test("papyrus: the sheet is the mockup's own fragment (papyrus-sheet.webp, alpha
   assert.doesNotMatch(html, /<filter\b|feDisplacementMap/);
   assert.doesNotMatch(html, /roller|class="rod"|class="knob/);
   assert.doesNotMatch(css, /\.roller|\.rod\b|\.knob/);
-  // Worst-case papyrus tones measured in the two files (darkest 0.5 percent of the text area), under the thinnest wash (0.38).
-  for (const tone of ["#8d693e", "#8e6a3d"]) {
-    const bg = compositeOver(tone, [[[250, 243, 224], 0.38]]);
-    assert.ok(contrastRatio("#2f2113", bg) >= 4.5, `ink on ${tone}`);
-    assert.ok(contrastRatio("#35240f", bg) >= 4.5, `sheet ink-soft on ${tone}`);
-    assert.ok(contrastRatio("#5e1a0a", bg) >= 4.5, `sheet rubric on ${tone}`);
-  }
+  // The tones come from the real WebP files: scripts/papyrus-tone.py decodes them (node cannot) and writes
+  // test/fixtures/papyrus-tone.json; test/restyle-papyrus-tone.test.mjs fails if a file changes without a re-measure.
+  // The wash is read from the stylesheet, and the ink colours from the .sheet rule, so editing any of them is tested.
   const wash = ruleBodies(css, ".sheet-inner").map((r) => r.body).join("\n");
-  assert.match(wash, /rgba\(\s*250\s*,\s*243\s*,\s*224\s*,\s*0\.38\)\s*70%/, "the wash holds at least 0.38 across the text area");
+  const tones = JSON.parse(readRepoFile("test/fixtures/papyrus-tone.json")).files;
+  const washStops = [...wash.matchAll(/rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\)\s*(\d+%)?/g)].map((m) => ({ rgb: [+m[1], +m[2], +m[3]], alpha: +m[4], at: m[5] }));
+  const holding = washStops.filter((s) => s.at !== "100%");
+  assert.ok(holding.length >= 2, "the wash has stops that cover the text area");
+  const thinnest = holding.reduce((a, b) => (b.alpha < a.alpha ? b : a));
+  const sheetBody = ruleBodies(css, ".sheet").map((r) => r.body).join("\n");
+  const inks = { ink: declValue(css, "--ink"), "ink-soft": sheetBody.match(/--ink-soft:\s*(#[0-9a-f]{6})/i)[1], rubric: sheetBody.match(/--rubric:\s*(#[0-9a-f]{6})/i)[1] };
+  for (const [file, info] of Object.entries(tones)) {
+    const bg = compositeOver(info.darkest, [[thinnest.rgb, thinnest.alpha]]);
+    for (const [name, ink] of Object.entries(inks)) {
+      assert.ok(contrastRatio(ink, bg) >= 4.5, `${name} ${ink} on the darkest 0.5% of ${file} (${info.darkest}) under the ${thinnest.alpha} wash is ${contrastRatio(ink, bg).toFixed(2)}:1`);
+    }
+  }
+  assert.ok(thinnest.alpha <= 0.34, "the wash is light: the papyrus keeps its golden-brown colour behind the text");
   for (const base of ["parchment", "parchmentEdge", "parchmentLit"]) {
     assert.ok(contrastRatio(COLORS.ink, COLORS[base]) >= 7, `ink on ${base}`);
     assert.ok(contrastRatio(COLORS.rubric, COLORS[base]) >= 4.8, `rubric on ${base}`);
@@ -109,6 +118,7 @@ test("layout: menu | papyrus | Source notes on wide screens, tabs and papyrus fi
   assert.match(css, /grid-template-columns:\s*8\.2rem minmax\(0, 1fr\) 21rem/);
   assert.match(css, /\.projector > \.beam, \.projector-device \{ display: none; \}/, "the panel has no dark device box");
   const small = css.slice(css.lastIndexOf("@media (max-width: 1099px)"));
-  assert.match(small.slice(0, 1600), /\.scroll \{ order: -1; \}/, "papyrus before the notes on phones");
-  assert.match(small.slice(0, 1600), /\.material-menu \{ order: -2/, "the menu is a tab row above it");
+  assert.match(small.slice(0, 2600), /\.scroll \{ order: -2; \}/, "papyrus before the notes on phones");
+  assert.match(small.slice(0, 2600), /\.intro \.path \{ order: -3;/, "the 1-2-3 path sits above the sheet on phones");
+  assert.match(small.slice(0, 2600), /\.material-menu \{ order: 2;/, "the material tabs step back to after the sheet on phones");
 });

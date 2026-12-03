@@ -1,4 +1,4 @@
-/* The Sovereign Library: night library, parchment scroll, warm lantern projector.
+/* The Sovereign Library: a sunlit limestone manuscript room, a papyrus sheet, a brass projector.
    System serif stacks only. Colors mirrored in src/projector/colors.mjs (contrast-tested). */
 
 :root {
@@ -29,13 +29,6 @@
   --glow-ivory: rgba(245, 232, 200, 0.55);
   --zoom: 1;
   --radius: 0.6rem;
-  /* Visible papyrus fibres. Budget is checked in test/restyle-contrast.test.mjs (max 0.28). */
-  --papyrus-grain:
-    repeating-linear-gradient(0deg, rgba(110, 75, 30, 0.05) 0 1px, transparent 1px 5px),
-    repeating-linear-gradient(0deg, rgba(90, 58, 22, 0.04) 0 2px, transparent 2px 9px),
-    repeating-linear-gradient(90deg, rgba(100, 68, 28, 0.04) 0 1px, transparent 1px 6px),
-    repeating-linear-gradient(90deg, rgba(80, 50, 20, 0.03) 0 1px, transparent 1px 13px),
-    repeating-linear-gradient(0deg, transparent 0 2.15rem, rgba(90, 58, 22, 0.04) 2.15rem calc(2.15rem + 3px));
   --papyrus-rim: inset 0 0 0 3px rgba(90, 55, 22, 0.35);
   /* Projector rig. The sprite (brass-projector.webp, 385x350) is at the top-right corner of the panel with its
      lens at 4.2% / 43.9% of the picture. --lens-x and --lens-y are that lens measured in the panel, so the beam
@@ -89,86 +82,15 @@ body {
   box-shadow: 0 0 0 6px rgba(201, 162, 74, 0.28);
 }
 
-/* ---------- the night library (decorative, fixed behind everything) ---------- */
+/* ---------- the room (decorative, fixed behind everything; the picture itself is further down) ---------- */
 
 .night { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-
-.shelves {
-  position: absolute; inset: -2% -2% 0;
-  display: none; /* the room art already has its own shelves */
-  opacity: 0;
-  background:
-    /* shelf boards */
-    repeating-linear-gradient(180deg, transparent 0 148px, #1b120a 148px 160px, #0a0705 160px 164px),
-    /* book spines: three overlapping rhythms read as uneven books */
-    repeating-linear-gradient(90deg, #1a0f08 0 11px, #2b1a0d 11px 13px, #140c06 13px 27px, #24150a 27px 30px, #0f0905 30px 41px),
-    repeating-linear-gradient(90deg, transparent 0 37px, rgba(120, 82, 34, 0.25) 37px 39px, transparent 39px 83px),
-    repeating-linear-gradient(90deg, transparent 0 61px, rgba(120, 60, 30, 0.35) 61px 75px, transparent 75px 131px);
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, transparent 30%, #000 85%);
-  mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, transparent 30%, #000 85%);
-  filter: blur(1.2px) saturate(0.8);
-}
-.night::after { /* dark-only vignette under the candles and shelves: it can only add contrast */
+.night::after { /* a faint warm vignette that only adds contrast at the edges */
   content: "";
   position: absolute; inset: 0;
   z-index: -1;
   background: radial-gradient(ellipse 80% 70% at 50% 40%, transparent 60%, rgba(70, 48, 24, 0.16));
 }
-.shelves::after {
-  content: "";
-  position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(16, 12, 8, 0.15), rgba(16, 12, 8, 0.55) 70%, var(--night));
-}
-
-.moon-window {
-  position: absolute;
-  top: 5vh; right: 9vw;
-  width: 9rem; height: 13rem;
-  border-radius: 4.5rem 4.5rem 0.3rem 0.3rem;
-  display: none; /* the room art already has a sunlit window */
-  background: none;
-  box-shadow: none;
-  opacity: 0;
-}
-
-.candle {
-  position: absolute;
-  bottom: 0;
-  width: 1.1rem; height: 7rem;
-  background: linear-gradient(90deg, #b59b70, #efe0bb 45%, #a88d62);
-  border-radius: 0.3rem 0.3rem 0 0;
-  opacity: 0.9;
-}
-.candle-left { left: 2.5vw; height: 9rem; display: none; }
-.candle-right { right: 3vw; height: 6rem; }
-.candle::before { /* halo */
-  content: "";
-  position: absolute;
-  left: 50%; top: -6rem;
-  width: 18rem; height: 18rem;
-  transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(255, 190, 100, 0.28), rgba(255, 160, 70, 0.08) 40%, transparent 70%);
-  animation: halo 4.5s ease-in-out infinite;
-}
-.flame {
-  position: absolute;
-  left: 50%; top: -1.9rem;
-  width: 0.8rem; height: 1.7rem;
-  margin-left: -0.4rem;
-  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
-  background: radial-gradient(ellipse at 50% 75%, #fff6d8 0 20%, #ffcf6b 45%, rgba(255, 120, 40, 0.8) 70%, transparent 72%);
-  filter: blur(0.4px);
-  transform-origin: 50% 90%;
-  animation: flicker 2.6s ease-in-out infinite;
-}
-.candle-right .flame { animation-duration: 3.1s; animation-delay: -1.2s; }
-@keyframes flicker {
-  0%, 100% { transform: scale(1, 1) rotate(-1deg); opacity: 0.95; }
-  20% { transform: scale(0.94, 1.08) rotate(2deg); }
-  45% { transform: scale(1.05, 0.93) rotate(-2deg); opacity: 0.85; }
-  70% { transform: scale(0.97, 1.05) rotate(1deg); opacity: 1; }
-}
-@keyframes halo { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
 
 .motes {
   position: absolute; inset: 0;
@@ -290,6 +212,9 @@ body {
   text-align: left;
 }
 .menu-item:hover { border-color: rgba(77, 56, 32, 0.4); }
+/* Parchment and Scroll are not built yet: they stay available but step back behind the active papyrus. */
+.menu-item:not([aria-pressed="true"]) { min-height: 2.3rem; padding-inline: 0.6rem; font-size: 0.9rem; white-space: nowrap; color: var(--wall-ink-soft); }
+.menu-soon { margin-left: 0.1rem; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wall-ink-soft); opacity: 0.85; }
 .menu-item[aria-pressed="true"] { color: #fff3d8; background: linear-gradient(180deg, #5b3d1c, #35230f); border-color: #35230f; box-shadow: 0 0.3rem 0.8rem rgba(70, 44, 16, 0.3); }
 .menu-note { flex: 1 1 100%; margin: 0.2rem 0 0; padding: 0.4rem 0.6rem; font-size: 0.86rem; font-style: italic; color: var(--wall-ink); background: rgba(247, 240, 224, 0.9); border: 1px solid var(--limestone-edge); border-radius: 0.5rem; }
 .menu-note[hidden] { display: none; }
@@ -322,7 +247,7 @@ body {
   color: var(--wall-ink);
   border-bottom: 1px solid rgba(77, 56, 32, 0.35);
 }
-.intro .eyebrow { margin-bottom: 0.1rem; }
+.intro-text > :first-child { margin-top: 0; }
 .intro h2#scroll-title {
   margin: 0.1rem 0 0.25rem;
   font-family: var(--display);
@@ -378,8 +303,6 @@ body {
     scrollbar-color: rgba(111, 74, 14, 0.5) transparent;
   }
   .atmosphere-wrap { margin-top: 1.2rem; }
-  .intro .eyebrow { display: none; }
-  .lede { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .intro .path-progress { display: none; }
   body[data-view="examine"] .library,
   body[data-view="compare"] .library { grid-template-columns: 8.2rem minmax(0, 1fr) 24rem; }
@@ -404,7 +327,7 @@ body {
   height: 100%;
   color: var(--ink);
   --ink-soft: #35240f;
-  --rubric: #5e1a0a;
+  --rubric: #46110a;
   animation: lay-out 1.2s ease-out 0.1s both;
 }
 /* The picture: a golden-brown papyrus with strong fibre strips, a few holes and ragged tears, faint ghost cursive. */
@@ -424,7 +347,7 @@ body {
   height: 100%;
   /* a soft translucent light wash behind the real text; the papyrus still shows around it */
   background:
-    radial-gradient(ellipse 92% 94% at 50% 50%, rgba(250, 243, 224, 0.44), rgba(250, 243, 224, 0.38) 70%, rgba(250, 243, 224, 0) 100%);
+    radial-gradient(ellipse 92% 94% at 50% 50%, rgba(250, 243, 224, 0.3), rgba(250, 243, 224, 0.26) 70%, rgba(250, 243, 224, 0) 100%);
   padding: clamp(2.6rem, 7vh, 3.6rem) clamp(2rem, 5.2%, 3.6rem) clamp(2.4rem, 6vh, 3.2rem);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -432,6 +355,26 @@ body {
   scrollbar-color: rgba(110, 70, 28, 0.55) transparent;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 1.6rem, #000 calc(100% - 2rem), transparent 100%);
           mask-image: linear-gradient(180deg, transparent 0, #000 1.6rem, #000 calc(100% - 2rem), transparent 100%);
+}
+/* The projector's light on the sheet: a warm wedge that starts at the brass lens (just left of the sheet's lower edge)
+   and fades across the papyrus. It sits under the text and its wash, so the ink stays at AA. Wide screens only, where the
+   projector in the room picture is beside the sheet. */
+@media (min-width: 1100px) and (min-height: 600px) {
+  .sheet::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    pointer-events: none;
+    background: conic-gradient(from 0deg at -1% 84%, rgba(255, 222, 140, 0) 22deg, rgba(255, 224, 150, 0.8) 40deg, rgba(255, 214, 130, 0.8) 62deg, rgba(255, 214, 130, 0) 88deg);
+    -webkit-mask-image: radial-gradient(circle at -1% 84%, #000 0, rgba(0, 0, 0, 0.75) 32%, transparent 78%);
+            mask-image: radial-gradient(circle at -1% 84%, #000 0, rgba(0, 0, 0, 0.75) 32%, transparent 78%);
+    mix-blend-mode: screen;
+    opacity: 0.8;
+    transition: opacity 0.6s ease;
+  }
+  body[data-selection="chosen"] .sheet::after { opacity: 0.9; }
+  body:not([data-view="none"]) .sheet::after { opacity: 1; }
 }
 @keyframes lay-out { from { opacity: 0; transform: translateY(0.6rem); } to { opacity: 1; transform: none; } }
 @media (min-width: 721px) and (max-width: 1099px) {
@@ -524,7 +467,8 @@ body {
 .scroll :focus-visible { outline-color: var(--rubric); box-shadow: 0 0 0 6px rgba(134, 39, 17, 0.18); }
 
 .cell-label {
-  display: none;
+  /* On wide screens the column heads carry the layer names for sight; each cell still names its layer for screen readers. */
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -572,11 +516,12 @@ body {
 
 /* single breakpoint: stacked layers */
 @media (max-width: 720px) {
-  .column-heads { display: none; }
+  /* The heads stay in the page for screen readers (visually hidden, not display:none) and the cells show their own labels. */
+  .column-heads { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .passage { grid-template-columns: minmax(0, 1fr); row-gap: 0.4rem; padding: 0.9rem 0.6rem; }
   .passage-num { display: flex; align-items: center; gap: 0.6rem; }
   .cells { display: grid; gap: 0.65rem; }
-  .cell-label { display: block; margin-bottom: 0.1rem; }
+  .cell-label { position: static; display: block; width: auto; height: auto; margin: 0 0 0.1rem; overflow: visible; clip: auto; white-space: normal; }
   .row-actions { grid-column: 1; }
   .sheet-inner { padding: 2rem 1.35rem 1.7rem; }
   .sheet::before { inset: -0.7rem -0.6rem; }
@@ -1108,11 +1053,12 @@ body:not([data-view="none"]) .beam { opacity: 0.90; } /* revealed, examined or c
 .atmosphere-wrap { max-width: 62rem; margin: 1rem auto 0; text-align: center; }
 .atmosphere-figure {
   margin: 0.5rem 0 0;
-  padding: clamp(0.6rem, 2vw, 1.1rem);
-  background: linear-gradient(135deg, #5c4616, var(--gold) 20%, var(--gold-deep) 50%, #f0d78b 75%, #5c4616);
-  border: 0;
-  border-radius: 0.3rem;
-  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.65), 0 0 4rem rgba(255, 170, 80, 0.12);
+  padding: clamp(0.5rem, 1.6vw, 0.9rem);
+  color: var(--wall-ink);
+  background: rgba(247, 241, 227, 0.94);
+  border: 1px solid var(--limestone-edge);
+  border-radius: 0.7rem;
+  box-shadow: 0 0.6rem 1.4rem rgba(90, 62, 30, 0.2);
 }
 .atmosphere-figure img {
   display: block;
@@ -1120,21 +1066,20 @@ body:not([data-view="none"]) .beam { opacity: 0.90; } /* revealed, examined or c
   height: auto;
   margin: 0;
   aspect-ratio: 2000 / 1679;
-  background: #2a2216;
-  box-shadow: inset 0 0 2rem rgba(0, 0, 0, 0.7);
-  filter: sepia(0.35) brightness(0.88) contrast(1.05);
+  background: #d9c9a6;
+  border-radius: 0.35rem;
+  filter: sepia(0.22) brightness(0.98) contrast(1.02);
 }
 .atmosphere-figure figcaption {
-  margin: 0.6rem -0.2rem -0.2rem;
-  padding: 0.7rem 0.9rem;
+  margin: 0.5rem 0.15rem 0.1rem;
+  padding: 0;
   text-align: left;
   font-size: 0.88rem;
-  color: var(--text);
-  background: var(--night);
-  border-radius: 0.2rem;
+  line-height: 1.4;
+  color: var(--wall-ink);
 }
-.atmosphere-figure figcaption .image-title { display: block; color: var(--gold); font-style: italic; font-weight: 400; }
-.atmosphere-figure figcaption > span { color: var(--muted); }
+.atmosphere-figure figcaption .image-title { display: block; color: var(--rubric); font-style: italic; font-weight: 400; }
+.atmosphere-figure figcaption > span { color: var(--wall-ink-soft); }
 
 /* ---------- Credits dialog (restyled) ---------- */
 
@@ -1193,8 +1138,6 @@ body:not([data-view="none"]) .beam { opacity: 0.90; } /* revealed, examined or c
   .tool-group.link { width: 100%; justify-content: center; }
   .tool-group.actions { width: 100%; justify-content: center; }
   .tool-group.actions .btn { flex: 1 1 0; padding-inline: 0.4rem; }
-  .moon-window { display: none; }
-  .candle { opacity: 0.5; }
 }
 @media (max-width: 340px) {
   /* too narrow for the sprite: hide it and start the beam at the top centre */
@@ -1206,7 +1149,7 @@ body:not([data-view="none"]) .beam { opacity: 0.90; } /* revealed, examined or c
 
 @media (prefers-reduced-motion: reduce) {
   .sheet, .materialize { animation: none !important; max-height: none; }
-  .btn-begin, .flame, .candle::before, .motes, .lens, .lumina-orb, .truth-note, .lumina-enter, .beam, .stage::after, .region-box, .passage.is-selected::before { animation: none !important; }
+  .btn-begin, .motes, .lens, .lumina-orb, .truth-note, .lumina-enter, .beam, .stage::after, .region-box, .passage.is-selected::before { animation: none !important; }
   .beam, .beam::before, .lens { animation: none !important; transition: none !important; }
   .stage::after { display: none; }
   .library { transition: none; }
@@ -1328,20 +1271,28 @@ body[data-selection="none"] .bench .toolbar .actions .btn.btn-lumina:hover { col
 
 @media (min-width: 1100px) and (min-height: 600px) {
   .bench { align-self: end; margin-inline: -3rem; }
-  .bench .btn { padding-block: 0.3rem; min-height: 2.75rem; }
+  .bench .btn { padding-block: 0.3rem; padding-inline: 0.6rem; min-height: 2.75rem; font-size: 0.92rem; }
+  .bench .btn-icon { min-width: 2.2rem; padding-inline: 0.4rem; }
+  .bench .toolbar, .bench .tool-group { gap: 0.3rem; }
+  .bench #ctl-passage { width: 3.2rem; }
 }
 
 /* ---------- small screens: papyrus first, the menu becomes tabs, the room backs off ---------- */
 
 @media (max-width: 1099px) {
   .library { display: flex; flex-direction: column; gap: 0.8rem; }
-  .material-menu { order: -2; flex-wrap: nowrap; gap: 0.25rem; padding: 0.2rem 0.3rem; background: rgba(247, 241, 227, 0.88); border: 1px solid var(--limestone-edge); border-radius: 999px; align-self: center; }
-  .menu-item { border-radius: 999px; padding: 0.3rem 0.95rem; }
-  .material-menu { flex-wrap: wrap; justify-content: center; border-radius: 1.4rem; }
-  .scroll { order: -1; }
-  .facsimile { order: 0; }
+  /* The one clear path (Choose, LUMINA, Examine) sits above the sheet; the Source notes text drops below it. */
+  .intro { display: contents; }
+  .intro .path { order: -3; align-self: stretch; margin: 0; padding: 0.55rem 0.8rem; justify-items: center; background: rgba(247, 241, 227, 0.92); border: 1px solid var(--limestone-edge); border-radius: 0.7rem; box-shadow: 0 0.4rem 1rem rgba(90, 62, 30, 0.18); }
+  .intro-text { order: 2; padding: 0.7rem 1.1rem 0.8rem; color: var(--wall-ink); background: rgba(247, 241, 227, 0.95); border: 1px solid var(--limestone-edge); border-bottom-color: rgba(77, 56, 32, 0.3); border-radius: 0.7rem 0.7rem 0 0; box-shadow: 0 0.6rem 1.4rem rgba(90, 62, 30, 0.2); }
+  .intro .path-cue, .intro .path-progress:not([hidden]) { display: flex; }
+  .intro .path-cue { display: block; text-align: center; }
+  /* The other materials are not built yet: small, quiet tabs after the sheet. */
+  .material-menu { order: 2; flex-wrap: wrap; justify-content: center; gap: 0.2rem; padding: 0.1rem 0.3rem; background: rgba(247, 241, 227, 0.82); border: 1px solid var(--limestone-edge); border-radius: 1.4rem; align-self: center; }
+  .menu-item { border-radius: 999px; padding: 0.25rem 0.8rem; font-size: 0.88rem; }
+  .scroll { order: -2; }
+  .facsimile { order: -1; }
   .bench { order: 1; }
-  .intro { order: 2; border-radius: 0.7rem 0.7rem 0 0; }
   .projector { order: 3; border-top: 0; border-radius: 0 0 0.7rem 0.7rem; }
   .jump-link { order: 1; }
   .tool-more-body { right: auto; left: 50%; transform: translateX(-50%); }
@@ -1366,7 +1317,6 @@ body[data-selection="none"] .bench .toolbar .actions .btn.btn-lumina:hover { col
   .site-header h1 { font-size: 0.82rem; }
   .credits-button { padding-inline: 0.7rem; font-size: 0.9rem; }
   .library { padding-inline: 0.5rem; }
-  .intro .eyebrow, .intro .path-progress, .intro .path-cue { display: none; }
   .bench .tool-group.actions { width: 100%; }
   .bench .toolbar { justify-content: center; }
 }

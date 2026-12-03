@@ -56,7 +56,7 @@ function labelChip(text) {
 // Newton's own wording is not stored here: each Newton note links to the folio on the Indiana University page.
 function wordingLink(link) {
   return link
-    ? el("a", { attrs: { class: "wording-link", href: link, target: "_blank", rel: "noopener noreferrer" }, text: "Read his wording at Indiana University" })
+    ? el("a", { attrs: { class: "wording-link", href: link, target: "_blank", rel: "noopener noreferrer" }, text: "Read Newton's wording at Indiana University" })
     : null;
 }
 
@@ -102,8 +102,8 @@ function viewHeading(text, extraClass = "") {
 function idleNode() {
   return el("div", { attrs: { class: "holo holo-idle" } }, [
     el("p", { attrs: { class: "holo-kicker" }, text: "The projector is dark" }),
-    viewHeading("Choose a passage on the scroll"),
-    el("p", { attrs: { class: "holo-hint" }, text: "Press Begin, or select any of the 15 passages. Then Reveal it as a hologram, Examine where its words come from, or Compare two layers side by side." }),
+    viewHeading("Choose a passage on the sheet"),
+    el("p", { attrs: { class: "holo-hint" }, text: "Press Begin, or pick any of the 15 passages. Then Reveal it, Examine where its words come from, or Compare two layers." }),
   ]);
 }
 
@@ -515,9 +515,9 @@ export function createShelfUI({ doc, win, nodes, baseUrl, tabletData, allowList,
   };
   const copyLink = nodes.toolbar && baseUrl !== undefined ? createCopyLink({ win, baseUrl, announce }) : null;
   if (copyLink) {
-    // Secondary controls live in the toolbar's "More" tray; fall back to the actions row if there is none.
-    const tray = doc.getElementById("tool-more-body");
-    if (tray) tray.append(copyLink.group);
+    // Copy link is a main control: it sits in the toolbar beside the passage picker, not in the "More" tray.
+    const picker = doc.querySelector(".passage-picker");
+    if (picker) picker.after(copyLink.group);
     else c.reveal.parentNode.after(copyLink.group);
   }
   c.lumina?.addEventListener("click", () => askLumina());

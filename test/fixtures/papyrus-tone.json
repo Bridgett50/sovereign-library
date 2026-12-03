@@ -1,0 +1,31 @@
+{
+  "textArea": {
+    "left": 0.1,
+    "right": 0.9,
+    "top": 0.15,
+    "bottom": 0.85
+  },
+  "darkFraction": 0.005,
+  "files": {
+    "assets/art/papyrus-sheet.webp": {
+      "sha256": "29b19b12022103d43160526f6078a82bb8be45b4234681b0a7b0df0d74ec50b4",
+      "size": [
+        1240,
+        940
+      ],
+      "opaqueShare": 0.994,
+      "darkest": "#896437",
+      "mean": "#b39266"
+    },
+    "assets/art/papyrus-tall.webp": {
+      "sha256": "bb497d1aba8f528c41610e8d2b3e65452fb9d6027b41ffb53dd99eda552a70f2",
+      "size": [
+        660,
+        1260
+      ],
+      "opaqueShare": 1.0,
+      "darkest": "#8c6638",
+      "mean": "#b08f63"
+    }
+  }
+}
